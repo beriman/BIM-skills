@@ -6,10 +6,18 @@ SOP dan harness lintas model untuk BIM dan manajemen konstruksi, dimulai dari RA
 ## Isi
 
 - [Gambar Kerja ke Revit](skills/raka-revit-gambar-kerja/SKILL.md): SOP dari gambar yang berlaku sampai pemeriksaan hasil.
+- [Navisworks Manage: Clash Detection](skills/navisworks-clash-detection/SKILL.md)
+- [TIDP: Rencana Penyerahan Informasi Tim](skills/tidp-task-information-delivery/SKILL.md)
+- [MIDP: Rencana Penyerahan Informasi Induk](skills/midp-master-information-delivery/SKILL.md)
+- [Material Takeoff](skills/material-quantity-takeoff/SKILL.md)
+- [QA/QC Model BIM](skills/bim-model-quality-check/SKILL.md)
+- [Draf RFI dari Clash](skills/bim-clash-rfi-draft/SKILL.md)
 - `src/harness.mjs`: harness read-only dengan adapter model/alat terinjeksi; model tidak memegang handler MCP.
 - `test/harness.test.mjs`: contoh sintetis, tanpa akun atau biaya.
 
 Jalankan `node --test` (Node.js 22+). Tidak perlu instal dependensi.
+
+Setiap skill berisi langkah, kriteria lulus, dan skenario sintetis. Skill adalah SOP lintas model; alurnya belum dijalankan di Revit atau Navisworks, dan tidak memberikan akses ke proyek atau izin edit.
 
 ## Integrasi yang belum dipasang
 
