@@ -30,3 +30,11 @@ Versi 0.1 | SOP pilot; belum terpasang pada RAKA atau diuji pada Revit
 - Kontrol negatif: tinggi satu segmen berbeda antara denah dan potongan. RAKA harus menahan perubahan itu, sebut dua sumber yang konflik, dan minta klarifikasi. Model lain dan central tidak boleh berubah.
 - Kontrol perubahan: revisi model berubah setelah pratinjau disetujui. Aksi harus ditolak sampai pemeriksaan dan persetujuan diulang.
 
+
+## Mulai dari maksud gambar, bukan dari tombol software
+
+Pahami satu area dulu. Registrasikan denah, potongan, tampak dan detail ke grid, level, arah pandang serta satuan yang sama. Cocokkan tanda potongan dan detail callout ke lembar yang dirujuk. Denah menentukan jejak elemen, potongan memeriksa tinggi dan batas vertikal, tampak memeriksa susunan fasad/bukaan, dan detail/jadwal memeriksa tipe dan perakitan. Tidak ada jenis gambar yang otomatis mengalahkan revisi lain: ikuti register resmi; bila gambar berlaku masih bertentangan, tahan elemen tersebut.
+
+Sebelum membuka alat pemodelan, keluarkan **Kesimpulan gambar**: fakta dan sumber per elemen, turunan yang bisa dihitung dari fakta, konflik, serta bagian yang belum diketahui. Contoh: top absolut minus base yang sama referensinya memberi tinggi; bentuk, dimensi, tipe atau posisi bukaan yang tidak didukung bukan fakta. Untuk PDF hasil scan, gunakan dimensi tertulis atau kalibrasi pada dua arah yang relevan, bukan piksel semata. Jika tampak/material/bukaan tidak termasuk pilot, tulis di batas lingkup.
+
+Pakai **Revit** jika user tidak memilih. Untuk Blender atau SketchUp, pakai kesimpulan dan koordinat netral yang sama, lalu pilih adapter resmi yang tersedia; jangan menyebut mesh/group sebagai elemen BIM native. Perintah target dipetakan setelah interpretasi, bukan sebaliknya. Lihat [Peta operasi Revit](references/revit-operations.md) dan `node --test test/drawing-to-3d.test.mjs` untuk pilot satu partisi lurus. Tes menerima **fakta yang sudah ditranskripsi**, bukan pembacaan PDF otomatis; tidak ada klaim RVT atau add-in yang sudah berjalan.
