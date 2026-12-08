@@ -48,3 +48,43 @@ test('synthetic end-to-end preview creates a closed prism only for valid evidenc
   assert.equal(edges.size,12);assert.ok([...edges.values()].every(n=>n===2));assert.match(obj,/Units: mm, Z up/);
   assert.throws(()=>neutralMesh(trial(true)),/No valid drawing conclusion/);
 });
+
+test('metric inputs normalize to mm without creating false conflicts',()=>{
+  const d=demo(),v=view('A-202','elevation',[['top',6.1]]);v.units='m';
+  d.views.push(v);d.published.push({sheet:v.sheet,revision:v.revision});
+  assert.equal(run(d).intent.top,6100);
+});
+function withConflict(){
+  const d=demo(),v=view('A-202','elevation',[['top',620]]);v.units='cm';
+  d.views.push(v);d.published.push({sheet:v.sheet,revision:v.revision});
+  for(const sheet of d.views) for(const row of sheet.observations) if(row.field==='top') row.imageRef=sheet.sheet+'/crop-1';
+  return d;
+}
+test('shows both dated source crops, literal units and normalized values before deciding',()=>{
+  const r=run(withConflict()),i=r.issues[0];
+  assert.equal(r.status,'needs_clarification');
+  assert.deepEqual(i.values.map(x=>[x.value,x.unit,x.normalized,x.imageRef]),[[6100,'mm',6100,'A-201/crop-1'],[620,'cm',6200,'A-202/crop-1']]);
+  assert.deepEqual(r.operations,[]);
+});
+test('authorized choice of source or custom number permits only a new proposal',()=>{
+  const d=withConflict(),issue=run(d).issues[0];
+  const {sheet,revision,detail,imageRef,value,unit}=issue.values[1];
+  d.decisions={top:{token:issue.token,method:'source',sheet,revision,detail,imageRef,value,unit}};
+  assert.equal(run(d).status,'needs_clarification','host must confirm');
+  const evalUser=()=>planStraightWall(d,{canRead:()=>true,confirmedByUser:()=>true});
+  assert.equal(evalUser().intent.height,2800);
+  d.decisions.top={token:issue.token,method:'custom',value:6.15,unit:'m',reason:'Confirmed dimension from issued clarification'};
+  const r=evalUser();
+  assert.equal(r.intent.top,6150);assert.equal(r.resolutions.top.unitInput,'m');
+  assert.deepEqual(r.operations,[]);
+  delete d.decisions.top.unit;assert.equal(evalUser().status,'needs_clarification');
+});
+test('decision expires if an option changes or an approved crop is missing',()=>{
+  const d=withConflict(),issue=run(d).issues[0];
+  d.decisions={top:{token:issue.token,method:'custom',value:615,unit:'cm',reason:'Confirmed'}};
+  d.views[3].observations[0].value=630;
+  const host={canRead:()=>true,confirmedByUser:()=>true};
+  assert.equal(planStraightWall(d,host).status,'needs_clarification');
+  delete d.views[3].observations[0].imageRef;
+  assert.equal(planStraightWall(d,host).issues[0].needsImages,true);
+});
