@@ -1,0 +1,12 @@
+{
+  "id": "bim-delivery",
+  "version": 1,
+  "mode": "read-only",
+  "stages": [
+    {"id":"plan","skills":["tidp-task-information-delivery","midp-master-information-delivery"]},
+    {"id":"model","skills":["raka-revit-gambar-kerja","bim-model-quality-check"]},
+    {"id":"coordinate","skills":["navisworks-clash-detection","bim-clash-rfi-draft"]},
+    {"id":"quantity","skills":["material-quantity-takeoff"]},
+    {"id":"handoff","skills":[]}
+  ]
+}
