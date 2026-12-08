@@ -1,4 +1,4 @@
-import { isDeepStrictEqual } from 'node:util';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { evaluateContractorWorkflow } from '../src/contractor-workflow.mjs';
 
@@ -150,7 +150,13 @@ export function syntheticPackage(scenario = 'complete') {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { input, host } = syntheticPackage(process.argv[2]);
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: { stage: { type: 'string' } },
+  });
+  if (positionals.length > 1) throw new Error('Masukkan paling banyak satu skenario');
+  const { input, host } = syntheticPackage(positionals[0]);
+  if (values.stage !== undefined) input.requestedStages = [values.stage];
   const report = await evaluateContractorWorkflow(input, host);
   console.log(JSON.stringify(report, null, 2));
   process.exitCode = report.status === 'ready_for_review' ? 0 : 1;

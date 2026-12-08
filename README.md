@@ -1,24 +1,12 @@
 # BIM-skills
 
+SOP dan harness read-only untuk workflow BIM kontraktor, dari penerimaan paket sampai TIDP, MIDP, dan 3D–7D. Skill dapat dibaca GPT, Qwen, atau LLM lain. Contoh menggunakan data sintetis dan berjalan tanpa CDE atau akun.
 
-SOP dan harness lintas model untuk BIM dan manajemen konstruksi, dimulai dari RAKA. Skill bisa dibaca GPT, Qwen, atau LLM lain; harness memegang batas tindakan. Repo contoh ini tidak tersambung ke CDE mana pun dan tidak menyimpan data proyek.
+- [Katalog skill dalam urutan kerja](skills/README.md)
+- [Workflow, manifest, dan contoh sintetis per tahap](workflows/kontraktor-paket-awal.md)
+- [Harness dengan adapter model dan alat](src/harness.mjs)
 
-## Isi
-
-- [Penerimaan Paket BIM Kontraktor](skills/bim-kontraktor-paket-awal/SKILL.md) · [Workflow dan contoh TIDP → MIDP serta 3D–7D](workflows/kontraktor-paket-awal.md)
-- [Gambar Kerja ke Revit](skills/raka-revit-gambar-kerja/SKILL.md): SOP dari gambar yang berlaku sampai pemeriksaan hasil.
-- [Navisworks Manage: Clash Detection](skills/navisworks-clash-detection/SKILL.md)
-- [TIDP: Rencana Penyerahan Informasi Tim](skills/tidp-task-information-delivery/SKILL.md)
-- [MIDP: Rencana Penyerahan Informasi Induk](skills/midp-master-information-delivery/SKILL.md)
-- [Material Takeoff](skills/material-quantity-takeoff/SKILL.md)
-- [QA/QC Model BIM](skills/bim-model-quality-check/SKILL.md)
-- [Draf RFI dari Clash](skills/bim-clash-rfi-draft/SKILL.md)
-- `src/harness.mjs`: harness read-only dengan adapter model/alat terinjeksi; model tidak memegang handler MCP.
-- `test/harness.test.mjs`: contoh sintetis, tanpa akun atau biaya.
-
-Jalankan `node --test` (Node.js 22+). Tidak perlu instal dependensi.
-
-Setiap skill berisi langkah, kriteria lulus, dan skenario sintetis. Skill adalah SOP lintas model; alurnya belum dijalankan di Revit atau Navisworks, dan tidak memberikan akses ke proyek atau izin edit.
+Jalankan contoh lengkap dengan `node examples/contractor-package.mjs`, atau satu tahap dengan `node examples/contractor-package.mjs --stage 4D`. Jalankan `node --test` untuk seluruh tes. Contoh dan tes memakai Node.js 22+ tanpa instalasi dependensi.
 
 ## Integrasi yang belum dipasang
 

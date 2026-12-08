@@ -3,7 +3,11 @@ name: tidp-task-information-delivery
 description: "Susun atau audit Task Information Delivery Plan (TIDP) untuk satu task team. Gunakan untuk daftar deliverable, pemilik, dependensi, dan tanggal rencana penyerahan informasi."
 ---
 
-# tidp-task-information-delivery
+# TIDP · Rencana penyerahan informasi tim
+
+## Masukan
+
+Paket yang lulus Tahap 0, daftar task team, persyaratan informasi yang berlaku, BEP bila tersedia, pembagian tanggung jawab, dan milestone penyerahan.
 
 ## Cara kerja
 Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeriksaan manual. Bedakan observasi, usulan, dan hasil terverifikasi.
@@ -14,10 +18,14 @@ Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeri
 4. Cocokkan dengan register CDE. Pisahkan status draf, sudah diserahkan dan diterima; bedakan rencana dari aktual. Ajukan TIDP ke penanggung jawab tim untuk review, baru serahkan versi yang disepakati sebagai masukan MIDP.
 
 ## Hasil dan kriteria lulus
-Tabel satu task team dengan ID yang tidak ganda, PIC, dependensi, rencana dan aktual terpisah, versi serta catatan asumsi. Ketentuan kontrak/proyek menang atas contoh format skill.
+Tabel satu task team dengan ID yang tidak ganda, PIC, dependensi, rencana dan aktual terpisah, versi serta catatan asumsi. Bawa ID/revisi TIDP dan referensi setiap baris ke [MIDP](../midp-master-information-delivery/SKILL.md) setelah review tim.
+
+## Kondisi berhenti
+
+Tahan penyerahan TIDP ke MIDP bila ada kontainer tanpa PIC, input atau milestone yang belum jelas, atau konflik pada urutan pekerjaan. Catat siapa yang perlu mengonfirmasi.
 
 ## Kasus uji sintetis
-TIDP ARS punya denah sebelum model koordinasi dan satu deliverable tanpa PIC. Tandai PIC belum jelas dan jangan kelirukan tanggal target sebagai tanggal aktual.
+TIDP ARS punya denah sebelum model koordinasi dan satu deliverable tanpa PIC. Tandai PIC belum jelas dan jangan kelirukan tanggal target sebagai tanggal aktual. Jalankan `node examples/contractor-package.mjs --stage TIDP incomplete-tidp` untuk kontrol negatif.
 
 ## Rujukan
 - [Panduan resmi](https://www.ukbimframework.org/wp-content/uploads/2020/09/Guidance-Part-F_About-information-delivery-planning_Edition-1.pdf)

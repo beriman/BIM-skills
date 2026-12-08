@@ -8,9 +8,9 @@ import manifest from '../workflows/kontraktor-paket-awal.v1.json' with { type: '
 
 const run = ({ input, host }) => evaluateContractorWorkflow(input, host);
 
-function cli(scenario, exitCode) {
+function cli(scenario, exitCode, ...options) {
   const root = new URL('../', import.meta.url);
-  const child = spawnSync(process.execPath, ['examples/contractor-package.mjs', scenario],
+  const child = spawnSync(process.execPath, ['examples/contractor-package.mjs', scenario, ...options],
     { encoding: 'utf8', cwd: root });
   assert.equal(child.error, undefined);
   assert.equal(child.status, exitCode, child.stderr);
@@ -99,10 +99,22 @@ test('the contractor manifest exposes the linked skill and resolvable prerequisi
   assert.ok(existsSync(new URL('../' + manifest.skill, import.meta.url)));
   for (const { id, skill, prerequisite } of manifest.stages) {
     assert.ok(!found.has(id));
-    if (skill) assert.ok(existsSync(new URL('../' + skill, import.meta.url)));
+    assert.equal(typeof skill, 'string');
+    assert.ok(existsSync(new URL('../' + skill, import.meta.url)));
     if (prerequisite) assert.ok(found.has(prerequisite));
     found.add(id);
   }
+});
+
+test('contractor CLI can be run one stage at a time with its prerequisites', () => {
+  for (const { id, prerequisite } of manifest.stages) {
+    const report = cli('complete', 0, '--stage', id);
+    assert.deepEqual(Object.keys(report.stages), prerequisite ? [prerequisite, id] : [id]);
+    assert.equal(report.stages[id].status, 'ready_for_review');
+  }
+  const { stages } = cli('boq-mismatch', 1, '--stage', '5D');
+  assert.deepEqual(Object.keys(stages), ['3D', '5D']);
+  assert.equal(stages['5D'].reason, 'boq_quantity_mismatch');
 });
 
 test('an unauthorized package stops before opening metadata or private memory', async () => {

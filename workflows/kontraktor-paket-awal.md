@@ -1,6 +1,6 @@
 # Workflow paket awal dari sisi kontraktor
 
-Mulai dari [skill penerimaan paket](../skills/bim-kontraktor-paket-awal/SKILL.md) dan [manifest rute](kontraktor-paket-awal.v1.json). Gunakan TIDP per task team untuk menyiapkan MIDP. Rute 3D berjalan dari register dan pemeriksaan sumber, lalu 4D, 5D, 6D dan 7D menggunakan usulan 3D dari evaluasi yang sama. Jalur perencanaan penyerahan informasi dan pemeriksaan geometri dapat ditinjau secara terpisah. Semua rute memakai Tahap 0.
+Mulai dari [katalog skill dalam urutan kerja](../skills/README.md). [Manifest rute](kontraktor-paket-awal.v1.json) menautkan setiap tahap ke skill dan prasyaratnya. Semua rute memakai Tahap 0.
 
 ## Jalankan contoh sintetis
 
@@ -13,6 +13,14 @@ node examples/contractor-package.mjs incomplete-tidp
 node examples/contractor-package.mjs midp-mismatch
 node examples/contractor-package.mjs missing-prerequisite
 node --test
+```
+
+Untuk berlatih bertahap, tambahkan `--stage` dan pilih `TIDP`, `MIDP`, `3D`, `4D`, `5D`, `6D`, atau `7D`. CLI juga akan menjalankan prasyarat tahap yang dipilih. Argumen skenario tetap opsional.
+
+```sh
+node examples/contractor-package.mjs --stage TIDP
+node examples/contractor-package.mjs --stage MIDP
+node examples/contractor-package.mjs --stage 5D boq-mismatch
 ```
 
 Contoh menghasilkan JSON di stdout. Kode keluar 0 berarti semua rute yang diminta siap untuk review. Kode keluar 1 menandai kasus yang perlu klarifikasi. Pada kasus lengkap, usulan P1 pada Lantai 02 berdimensi 3.200 × 2.700 × 100 mm, terhubung ke WBS `L02.PARTISI` / aktivitas `A220` pada baseline `BL-L2-R02`. Kuantitas 8,64 m² dipetakan ke `AR-014`. Estimasi Rp2.160.000 memakai rate internal tertanggal 2 Oktober 2026, dengan nilai item kontrak sintetis Rp1.900.000 dicatat terpisah. Profil **contoh** memakai 6D untuk kinerja/keberlanjutan dan 7D untuk operasi/serah terima. Untuk proyek lain, isi tujuan dan atribut berdasarkan kebutuhan proyek yang berlaku. Semua pihak, isi kontrak, tanggal dan nilai pada contoh bersifat sintetis.
