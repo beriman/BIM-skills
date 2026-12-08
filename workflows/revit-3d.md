@@ -1,6 +1,6 @@
 # Workflow 3D proyek di Revit
 
-Mulai dari Tahap 0 dan [interpretasi gambar kerja](../skills/raka-revit-gambar-kerja/SKILL.md). Tiga subskill melanjutkan hasilnya menjadi [pembagian model](../skills/bim-3d-pembagian-model/SKILL.md), [batch Revit](../skills/bim-3d-eksekusi-revit/SKILL.md), dan [pengukuran performa](../skills/bim-3d-kinerja-revit/SKILL.md).
+Mulai dari Tahap 0 dan [interpretasi gambar kerja](../skills/raka-revit-gambar-kerja/SKILL.md). Gunakan subskill [pembagian model](../skills/bim-3d-pembagian-model/SKILL.md), [notasi gambar teknik](../skills/bim-3d-notasi-gambar/SKILL.md), [batch Revit](../skills/bim-3d-eksekusi-revit/SKILL.md), dan [pengukuran performa](../skills/bim-3d-kinerja-revit/SKILL.md).
 
 ## Bagaimana membagi model
 
@@ -36,6 +36,13 @@ Untuk setiap dinding, minta acuan dari denah, detail, legend, schedule dan RKS y
 
 Untuk Basic Wall pilot, baca `GetCompoundStructure().GetLayers()` dari tipe, lalu cek urutan, fungsi, `MaterialId` dan lebar lapisannya. Inventarisasi properti material yang dibutuhkan dan baca parameter tipe serta instans dari dokumen. Adapter menormalisasi satuan dan presisi sebelum mengirim hasil baca balik. [Autodesk CompoundStructure](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Revit_Geometric_Elements/Walls_Floors_Ceilings_Roofs_and_Openings/Revit_API_Revit_API_Developers_Guide_Revit_Geometric_Elements_Walls_Floors_Ceilings_Roofs_and_Openings_CompoundStructure_html.html) · [Autodesk Parameter API](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/333ff41b-e6a7-d959-60bf-c3bfae495581.htm)
 
+### Notasi, warna dan tekstur
+
+- [Pembaca notasi PDF vektor](../src/pdf-notation-evidence.mjs) bekerja pada region yang ditunjuk dan mengembalikan kandidat tag, grid, level, callout, kode finish, arsiran, warna atau identitas tekstur. Pilih format berlabel, kode tunggal, atau callout bertumpuk sesuai tata gambar proyek. Simpan crop PNG dan hash sumber/crop untuk review. Gunakan pembaca dimensi untuk nilai elevasi dan satuan. Simbol yang berupa garis atau gambar memerlukan interpretasi crop terhadap legenda terbit. Jika sumber scan, gunakan OCR/pemeriksaan manusia yang disetujui sebelum transkripsi dipakai.
+- `wall.notations` mengikat tag ke kunci elemen, grid/level ke inventaris, detail ke lembar dan revisi tujuan, dan tag finishing ke `snapshot.finishLegend`. Host memeriksa relasi leader, area, arah pandang dan isi legenda. Rujukan antarlembar dengan ID detail yang salah ditahan meskipun kedua lembar dapat dibaca.
+- Kode finish harus menunjuk material yang tepat. Profil material menetapkan `requiredAppearance`. Periksa `shadedColor` dan `renderColor` secara terpisah bila diwajibkan, serta `surfacePattern`/`cutPattern` dengan target model atau drafting. `renderTexture` berisi ID aset, hash bitmap, ukuran pengulangan dan rotasi. Host menginventarisasi sifat ini dari material dan aset yang disetujui. Warna markup atau gambar referensi tanpa standar visual terbit tetap ditandai untuk review. Add-in perlu membaca `Material` dan `AppearanceAssetElement` sesuai mode shading/render dan memverifikasi bitmap dari pustaka berizin. [Autodesk Material Graphics and Appearance](https://help.autodesk.com/cloudhelp/2025/ENU/Revit-Customize/files/GUID-8E88F590-4864-4C60-9433-4A70AC066605.htm) · [Autodesk AppearanceAssetId](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/d02d0677-341a-8d1a-d3eb-35ff82f01695.htm)
+- Saat uji native, siapkan denah/potongan dengan overlay sumber dan view realistis dengan template tampilan yang diketahui. Periksa centerline atau muka sesuai acuan dimensi, sambungan dan clearance yang termasuk lingkup, sisi finishing, arah/motif dan skala tekstur. Bawa view bukti, ringkasan deviasi dan status penyelesaian ke review model.
+
 ### Kontrak adapter pilot
 
 [Planner](../src/revit-wall-batch.mjs) menerima fakta gambar yang sudah ditranskripsi, daftar revisi resmi dan inventaris host. Cakupan pilot adalah partisi nonstruktural lurus, centerline, satu level, tipe yang sudah ada dan satu salinan kerja ARS/INT. Sumbu dan datum vertikal input harus sudah cocok dengan model. Offset dasar dihitung sebagai elevasi dasar bukti dikurangi elevasi level. Add-in harus memeriksa elevasi dasar setelah pembuatan agar offset diterapkan tepat satu kali.
@@ -43,7 +50,7 @@ Untuk Basic Wall pilot, baca `GetCompoundStructure().GetLayers()` dari tipe, lal
 - `prepareRevitWallBatch` memeriksa cakupan, Tahap 0, fakta/revisi, salinan model dan tipe native. Host menyimpan payload pratinjau, `evidenceRevision` yang mewakili snapshot bukti proyek, dan ID digest. `verifyWallEvidence` memeriksa seluruh fakta per elemen, termasuk bukti RKS, garis lokasi, datum dan keputusan terkait.
 - Snapshot host menyediakan `requiredParameterKeys`, `parameterBindings` serta katalog dan properti `materials`. Rujukan kebutuhan menunjuk `{kind, id, revision, locator}`, dengan `kind` berupa `drawing` atau `specification`. Salah satu sisi lapisan pertama (`left`/`right`) dan seluruh lapisan wajib memiliki rujukan. Gunakan `unit: null` untuk parameter tanpa satuan. `materialProperties` memuat properti yang benar-benar disyaratkan, menggunakan kunci dengan arti/satuan yang telah dikonfigurasi, misalnya `densityKgM3`. Tipe dengan lapisan vertikal/variabel berada di luar pilot.
 - `applyApprovedRevitWallBatch` memeriksa ID dan persetujuan yang diambil dari penyimpanan host. `commitWallBatch` milik add-in harus memakai snapshot yang mendeteksi perubahan tersimpan maupun yang belum disimpan, serta memverifikasi ulang izin/revisi sumber, resolusi level/tipe, konflik geometris, kepemilikan salinan dan otorisasi pengguna. Serialisasikan batch per dokumen. Gunakan satu transaksi yang dapat di-rollback saat QA gagal dan simpan receipt berdasarkan ID batch, versi model, kunci elemen dan UniqueId. Pada hasil tidak pasti, periksa receipt atau inventaris sebelum retry.
-- Jalankan pemeriksaan setara [`reviewRevitWallReadback`](../src/revit-wall-specification.mjs) di adapter sebelum commit, dengan data yang benar-benar dibaca dari Revit. Perbedaan tipe/instans, material, sisi pemasangan atau geometri menghentikan seluruh batch. Persetujuan pratinjau lama memerlukan pratinjau dan review ulang dengan skema yang mencakup spesifikasi.
+- Jalankan pemeriksaan setara [`reviewRevitWallReadback`](../src/revit-wall-specification.mjs) di adapter sebelum commit, dengan data yang benar-benar dibaca dari Revit. Perbedaan tipe/instans, material, warna/pola/tekstur, sisi atau geometri menghentikan seluruh batch. Batch lama memerlukan pratinjau dan review ulang dengan skema terbaru.
 - Gunakan handler dan tes terpisah untuk perluasan. STR perlu keputusan tipe, level dan kebutuhan analitis yang disetujui. MEP perlu sistem, connector, elevasi, slope dan fitting sesuai lingkup. INT perlu bukti lokasi, orientasi, host dan batas kepemilikan terhadap ARS.
 
 ## Menjaga RVT tetap efektif
@@ -61,8 +68,11 @@ node examples/revit-wall-batch.mjs stale
 node examples/revit-wall-batch.mjs rollback
 node examples/revit-wall-batch.mjs material-mismatch
 node examples/revit-wall-batch.mjs parameter-mismatch
+node examples/revit-wall-batch.mjs color-mismatch
+node examples/revit-wall-batch.mjs texture-mismatch
+node examples/revit-drawing-notation.mjs ./bim-notation-preview
 node examples/revit-wall-batch.mjs slow
 node --test
 ```
 
-Contoh memakai dua partisi sintetis dan adapter simulasi. Tiap partisi memiliki tiga lapisan (12,5 + 75 + 12,5 mm), sifat material yang dipersyaratkan, rating tipe 60 menit, dan tanda instans dari denah. Nilai ini berasal dari bukti sintetis. Laporan [performa](../src/revit-performance.mjs) memakai pengukuran sintetis. Add-in native, server MCP, impor data langsung, keluaran RVT dan benchmark Revit belum tersedia pada pilot.
+Contoh batch memakai dua partisi sintetis dan adapter simulasi. Contoh notasi memerlukan Poppler CLI (`pdftotext` dan `pdftoppm`). Contoh ini membaca 12 region dari tiga PDF vektor sintetis, menyimpan crop, lalu memakai notasi, dimensi dan kode penampilan untuk satu partisi simulasi. Identitas bitmap dan pengulangan tekstur di contoh merupakan metadata sintetis. Laporan [performa](../src/revit-performance.mjs) memakai data sintetis. Pengenalan otomatis atas simbol grafis/scan serta uji add-in native, server MCP, keluaran RVT, tekstur terpasang dan benchmark Revit belum tersedia pada pilot.

@@ -1,11 +1,13 @@
 // Dependency-free synthetic PDF generator. No project data.
 import {writeFileSync} from 'node:fs';
-export function writeFixture(file,{title='A-201 SECTION REV 02',labels=['P1 TOP +6.10 m'],blank=false}={}){
+export function writeFixture(file,{title='A-201 SECTION REV 02',labels=['P1 TOP +6.10 m'],blank=false,
+  footer='GRID B-4  LEVEL 02'}={}){
   const escape=s=>s.replace(/[\\()]/g,'\\$&');
   const text=(s,x,y,size)=>'BT /F1 '+size+' Tf '+x+' '+y+' Td ('+escape(s)+') Tj ET\n';
   const stream='0.13 0.28 0.36 RG 0.88 0.94 0.95 rg 65 70 270 142 re B\n'+
-    '65 70 m 400 70 l 65 210 m 400 210 l S\n'+
-    (blank?'':text(title,52,246,13)+labels.map((s,i)=>text(s,82,190-i*25,15)).join('')+text('GRID B-4  LEVEL 02',80,83,14));
+    '65 70 m 400 70 l 65 210 m 400 210 l S\n0 0 0 rg\n'+
+    (blank?'':text(title,52,246,13)+labels.map((s,i)=>text(s,82,190-i*25,15)).join('')+
+      (footer?text(footer,80,83,14):''));
   const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
     '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 480 300] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+Buffer.byteLength(stream)+' >>\nstream\n'+stream+'endstream'];

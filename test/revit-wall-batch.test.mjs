@@ -35,6 +35,9 @@ test('Revit batch CLI creates two synthetic walls once and reuses their receipts
   assert.deepEqual(actual.layers.map(layer => layer.materialId), ['DEMO-MAT-GYP-A', 'DEMO-MAT-INS-75', 'DEMO-MAT-GYP-B']);
   assert.equal(actual.exteriorSide, 'left');
   assert.deepEqual(actual.materials[1].properties, { densityKgM3: 40 });
+  assert.equal(actual.materials[0].appearance.shadedColor, '#D4C7AD');
+  assert.equal(actual.materials[0].appearance.surfacePattern.target, 'model');
+  assert.equal(actual.materials[0].appearance.renderTexture.rotationDeg, 90);
   assert.deepEqual(actual.parameters.map(({ scope, unit, value }) => [scope, unit, value]), [
     ['type', null, 'P1'], ['type', 'min', 60], ['instance', null, 'P1-A'],
   ]);
@@ -78,6 +81,50 @@ test('the CLI stops on a material or parameter mismatch after creation', () => {
     assert.equal(result.execution.status, 'rolled_back');
     assert.ok(result.execution.issues.some(issue => issue.field === field));
     assert.deepEqual(result.execution.applied, []);
+  }
+});
+
+test('the CLI rolls back wrong color and wrong texture scale independently', () => {
+  for (const [scenario, property] of [['color-mismatch', 'shadedColor'], ['texture-mismatch', 'renderTexture']]) {
+    const result = cli(scenario, 1);
+    assert.equal(result.execution.status, 'rolled_back');
+    assert.deepEqual(result.execution.issues, [{ field: 'materialAppearance', index: 0, property }]);
+    assert.deepEqual(result.execution.applied, []);
+  }
+});
+
+test('the planner holds a different grid, unresolved callout and unknown finish legend', async () => {
+  for (const [change, reason] of [
+    [fixture => { fixture.input.walls[0].notations.grid.value = 'C-9'; }, 'wall_notation_scope_mismatch'],
+    [fixture => { fixture.input.walls[0].notations.detail.value = '6/ARS-301'; }, 'wall_detail_callout_unresolved'],
+    [fixture => { fixture.snapshot.finishLegend.length = 0; }, 'wall_finish_legend_unresolved'],
+  ]) {
+    const fixture = revitBatchFixture();
+    fixture.host.verifyWallEvidence = () => true; // Exercise the planner's own gates.
+    change(fixture);
+    const result = await preview(fixture);
+    assert.equal(result.reason, reason);
+    assert.deepEqual(result.operations, []);
+  }
+});
+
+test('approval requires the specified material finish, pattern type and verified bitmap identity', async () => {
+  for (const [change, reason, field] of [
+    [fixture => { delete fixture.input.walls[0].requirements.layers[0].appearance.shadedColor; },
+      'wall_appearance_evidence_missing', 'shadedColor'],
+    [fixture => { fixture.snapshot.materials[0].appearance.surfacePattern.target = 'drafting'; },
+      'native_wall_appearance_does_not_match', 'surfacePattern'],
+    [fixture => { fixture.snapshot.materials[0].appearance.renderTexture.sha256 = 'c'.repeat(64); },
+      'native_wall_appearance_does_not_match', 'renderTexture'],
+    [fixture => { fixture.snapshot.finishLegend[0].materialCode = 'GYP-B'; },
+      'wall_finish_not_mapped_to_material', undefined],
+  ]) {
+    const fixture = revitBatchFixture();
+    fixture.host.verifyWallEvidence = () => true;
+    change(fixture);
+    const result = await preview(fixture);
+    assert.equal(result.reason, reason);
+    assert.equal(result.issues[0].field, field);
   }
 });
 

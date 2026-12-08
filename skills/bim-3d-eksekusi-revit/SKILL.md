@@ -11,11 +11,11 @@ Pemahaman Proyek siap digunakan, denah/potongan/tampak/detail dan RKS pada sumbe
 
 ## Langkah kerja
 
-1. Baca bagian gambar yang menjawab posisi, jenis, ukuran, dan batas elemen. Periksa dimensi tertulis, orientasi, garis as atau muka, acuan dasar/atas dan desain tipe. Ambil kode dan susunan material dari detail/legend/jadwal yang berlaku, lalu cocokkan dengan RKS. Simpan ID, revisi dan lokasi bukti per nilai.
+1. Pakai [subskill pembacaan notasi](../bim-3d-notasi-gambar/SKILL.md) untuk mengikat tag, grid/level, dimensi, callout, detail dan kode finishing ke bukti. Ambil kode dan susunan material dari detail, legenda dan jadwal yang berlaku, lalu cocokkan dengan RKS.
 2. Ubah fakta menjadi data terstruktur per elemen. Gunakan kunci kerja stabil, model tujuan, lokasi, tipe, satuan eksplisit dan referensi. Pisahkan koordinat, elevasi absolut dan offset level. Tahan intent bila data bertentangan.
 3. Inventaris salinan Revit melalui host. Cocokkan ID model, build, grid, level, tipe native, elemen eksisting dan lingkup salinan kerja. Untuk dinding, periksa urutan, fungsi, tebal dan material tiap lapisan, sisi pemasangan, serta properti material yang disyaratkan. Cocokkan parameter tipe dan petakan parameter instans ke definisi, jenis data dan satuan yang benar. Tampilkan pratinjau per elemen beserta sumber.
 4. Setelah review berwenang, kirim ID batch dan ID persetujuan ke tool aplikasi yang terbatas. Add-in menyelesaikan ID dengan Revit API, mengecek ulang izin, revisi dan duplikasi, lalu membuat elemen native dalam transaksi yang bisa di-rollback.
-5. Sebelum commit, regenerate sesuai kebutuhan dan baca balik posisi, tipe, level/offset, tinggi, jumlah, identitas, orientasi, komposisi material dan parameter. Tahan batch jika satu hasil berbeda dari bukti yang disetujui. Simpan hasil di salinan yang ditetapkan setelah status commit dan hasil QA diketahui.
+5. Sebelum commit, regenerate sesuai kebutuhan dan baca balik posisi, tipe, level/offset, tinggi, jumlah, identitas, orientasi, komposisi material, parameter dan tampilan yang dipersyaratkan. Periksa denah, potongan dan view realistis yang sesuai. Tahan batch jika satu hasil berbeda dari bukti yang disetujui.
 
 ## Keluaran dan kriteria lulus
 

@@ -8,7 +8,7 @@ export function revitBatchFixture({ conflict = false, readbackFault } = {}) {
   const context = { projectId: 'DEMO-TOWER', scopeId: 'LEVEL02-ZONEA', purpose: '3D fit-out P1' };
   const level = { code: 'L02', uniqueId: 'DEMO-LEVEL-02', elevationMm: 3400 };
   const model = { id: 'DEMO-ARS-COPY', revitBuild: '2026-fixture', revision: '08', level,
-    discipline: 'ARS', frame: 'DEMO-GRID-A', coordinatesAligned: true, workingCopy: true };
+    discipline: 'ARS', frame: 'DEMO-GRID-A', gridCodes: ['B-4'], coordinatesAligned: true, workingCopy: true };
   const currentSheets = ['ARS-101', 'ARS-201', 'ARS-202', 'ARS-301'].map(sheet => ({ sheet, revision: '02' }));
   const currentSpecifications = [{ id: 'RKS-09', revision: '01' }];
   const layers = [
@@ -16,8 +16,18 @@ export function revitBatchFixture({ conflict = false, readbackFault } = {}) {
     { materialCode: 'INS-75', function: 'insulation', thicknessMm: 75, materialProperties: { densityKgM3: 40 } },
     { materialCode: 'GYP-B', function: 'finish2', thicknessMm: 12.5, materialProperties: { gradeCode: 'GYP-B' } },
   ];
+  const finishLegend = [{ code: 'F-01', materialCode: 'GYP-A',
+    source: { kind: 'drawing', id: 'ARS-301', revision: '02', locator: '5/ARS-301 / jadwal F-01' } }];
+  const finishAppearance = {
+    shadedColor: '#D4C7AD',
+    surfacePattern: { id: 'DEMO-HATCH-H-01', target: 'model', color: '#8C8071' },
+    renderTexture: { assetId: 'TX-P1', sha256: 'b'.repeat(64), repeatWidthMm: 600, repeatHeightMm: 300, rotationDeg: 90 },
+  };
   const materials = layers.map(({ materialCode: code, materialProperties }) =>
-    ({ code, uniqueId: 'DEMO-MAT-' + code, properties: { ...materialProperties } }));
+    ({ code, uniqueId: 'DEMO-MAT-' + code, properties: { ...materialProperties },
+      requiredAppearance: code === 'GYP-A' ? Object.keys(finishAppearance) : [],
+      appearance: code === 'GYP-A' ? structuredClone(finishAppearance) : {},
+    }));
   const parameterBindings = [
     { key: 'assembly_code', definitionId: 'DEMO-TYPE-ASSEMBLY', scope: 'type', kind: 'text', unit: null },
     { key: 'fire_rating', definitionId: 'DEMO-TYPE-FIRE-RATING', scope: 'type', kind: 'integer', unit: 'min' },
@@ -32,7 +42,7 @@ export function revitBatchFixture({ conflict = false, readbackFault } = {}) {
       parameters: parameterBindings.slice(0, 2).map(({ definitionId, scope, kind, unit }, index) =>
         ({ definitionId, scope, kind, unit, value: typeValues[index] })),
     }],
-    currentSheets, currentSpecifications, existingWalls: [], materials, parameterBindings,
+    currentSheets, currentSpecifications, existingWalls: [], materials, finishLegend, parameterBindings,
     requiredParameterKeys: parameterBindings.map(binding => binding.key) };
 
   function partition(key, y) {
@@ -54,9 +64,21 @@ export function revitBatchFixture({ conflict = false, readbackFault } = {}) {
         observation('elevation', 2, '1/ARS-202', { top: conflict ? 6250 : 6200 }),
         observation('detail', 3, detail.locator, { type: 'P1-100', width: 100 }),
       ],
+      notations: {
+        tag: { value: key, source: drawingRef(0, '2/ARS-101 / tag ' + key) },
+        grid: { value: 'B-4', source: drawingRef(0, '2/ARS-101 / grid B-4') },
+        level: { value: 'L02', source: drawingRef(0, '2/ARS-101 / level L02') },
+        detail: { value: detail.locator, source: drawingRef(0, '2/ARS-101 / callout'), target: detail },
+        finishes: [{ value: 'F-01', source: drawingRef(0, '2/ARS-101 / finish F-01') }],
+      },
       requirements: {
         exteriorSide: { value: 'left', sources: [drawingRef(0, '2/ARS-101 / panah sisi A'), detail] },
-        layers: layers.map(layer => ({ ...layer, materialProperties: { ...layer.materialProperties }, sources: [detail, specRef] })),
+        layers: layers.map(layer => ({
+          ...layer, materialProperties: { ...layer.materialProperties }, sources: [detail, specRef],
+          finishCode: layer.materialCode === 'GYP-A' ? 'F-01' : undefined,
+          appearance: layer.materialCode === 'GYP-A' ? Object.fromEntries(Object.entries(finishAppearance)
+            .map(([key, value]) => [key, { value: structuredClone(value), sources: [finishLegend[0].source, specRef] }])) : {},
+        })),
         parameters: [
           { key: 'assembly_code', value: 'P1', unit: null, sources: [detail] },
           { key: 'fire_rating', value: 60, unit: 'min', sources: [detail, specRef] },
@@ -90,14 +112,19 @@ export function revitBatchFixture({ conflict = false, readbackFault } = {}) {
       const specifications = batch.operations.map(operation => operation.specification);
       const requirementSources = batch.operations.flatMap(({ specificationChecks: checks }) => [
         ...checks.exteriorSide.sources, ...checks.layers.flatMap(layer => layer.sources),
+        ...checks.layers.flatMap(layer => layer.appearance.flatMap(appearance => appearance.sources)),
         ...checks.parameters.flatMap(parameter => parameter.sources),
+      ]);
+      const notationSources = batch.operations.flatMap(({ notations }) => [
+        notations.tag.source, notations.grid.source, notations.level.source, notations.detail.source, notations.detail.target,
+        ...notations.finishes.flatMap(note => [note.source, note.legend]),
       ]);
       const currentDocument = (registry, ref) => registry.some(document => document.id === ref.id &&
         document.revision === ref.revision);
       if (snapshot.evidenceRevision !== batch.evidenceRevision ||
           sources.some(ref => !currentSheets.some(sheet => sheet.sheet === ref.sheet && sheet.revision === ref.revision)) ||
           specifications.some(spec => !currentDocument(currentSpecifications, spec)) ||
-          requirementSources.some(ref => ref.kind === 'specification' ? !currentDocument(currentSpecifications, ref)
+          [...requirementSources, ...notationSources].some(ref => ref.kind === 'specification' ? !currentDocument(currentSpecifications, ref)
             : !currentSheets.some(sheet => sheet.sheet === ref.id && sheet.revision === ref.revision))) {
         return stopped('source_revision_changed');
       }
@@ -119,6 +146,8 @@ export function revitBatchFixture({ conflict = false, readbackFault } = {}) {
         if (created.length && readbackFault === 'geometry') actual.geometry.heightMm += 5;
         if (created.length && readbackFault === 'material') actual.layers[0].materialId = 'DEMO-MAT-SUBSTITUTED';
         if (created.length && readbackFault === 'material_property') actual.materials[1].properties.densityKgM3 = 20;
+        if (created.length && readbackFault === 'color') actual.materials[0].appearance.shadedColor = '#FFFFFF';
+        if (created.length && readbackFault === 'texture') actual.materials[0].appearance.renderTexture.repeatWidthMm = 200;
         if (created.length && readbackFault === 'orientation') actual.exteriorSide = 'right';
         if (created.length && readbackFault === 'parameter') actual.parameters.find(value => value.scope === 'instance').value = 'DEFAULT';
         const review = reviewRevitWallReadback(operation, actual);
@@ -160,10 +189,12 @@ export function sampleMeasurements() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const scenario = process.argv[2] ?? 'complete';
-  if (!['complete', 'conflict', 'stale', 'rollback', 'slow', 'material-mismatch', 'parameter-mismatch'].includes(scenario)) {
+  if (!['complete', 'conflict', 'stale', 'rollback', 'slow', 'material-mismatch', 'parameter-mismatch',
+    'color-mismatch', 'texture-mismatch'].includes(scenario)) {
     throw new Error('Skenario tidak dikenal');
   }
-  const faults = { rollback: 'geometry', 'material-mismatch': 'material', 'parameter-mismatch': 'parameter' };
+  const faults = { rollback: 'geometry', 'material-mismatch': 'material', 'parameter-mismatch': 'parameter',
+    'color-mismatch': 'color', 'texture-mismatch': 'texture' };
   const fixture = revitBatchFixture({ conflict: scenario === 'conflict', readbackFault: faults[scenario] });
   const { input, host } = fixture;
   const preview = await prepareRevitWallBatch(input, host);

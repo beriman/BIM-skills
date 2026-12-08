@@ -27,7 +27,8 @@ TIDP adalah prasyarat MIDP. Rute 3D dapat ditinjau setelah pemeriksaan paket dan
 ## Subskill 3D Revit
 
 1. [Pembagian dan kepemilikan model](bim-3d-pembagian-model/SKILL.md)
-2. [Eksekusi batch melalui Revit API](bim-3d-eksekusi-revit/SKILL.md)
-3. [Ukuran file dan performa](bim-3d-kinerja-revit/SKILL.md)
+2. [Membaca notasi dan tampilan gambar teknik](bim-3d-notasi-gambar/SKILL.md)
+3. [Eksekusi batch melalui Revit API](bim-3d-eksekusi-revit/SKILL.md)
+4. [Ukuran file dan performa](bim-3d-kinerja-revit/SKILL.md)
 
 [Workflow 3D Revit dan contoh adapter](../workflows/revit-3d.md)

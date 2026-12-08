@@ -1,11 +1,13 @@
 import { isDeepStrictEqual } from 'node:util';
+import { drawingReference } from './revit-drawing-notes.mjs';
+import { resolveLayerAppearance } from './revit-material-appearance.mjs';
 
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
 const layerFunctions = new Set(['structure', 'substrate', 'insulation', 'finish1', 'finish2', 'membrane']);
 const failed = (reason, issues = []) => ({ reason, issues });
 const parameterKey = ({ scope, definitionId }) => JSON.stringify([scope, definitionId]);
-const evidenceRefs = sources => sources.map(({ kind, id, revision, locator }) => ({ kind, id, revision, locator }));
-const nativeLayers = layers => layers.map(({ sources, materialProperties, ...layer }) => layer);
+const evidenceRefs = sources => sources.map(drawingReference);
+const nativeLayers = layers => layers.map(({ sources, materialProperties, appearance, ...layer }) => layer);
 
 function materialPropertiesMatch(required, actual) {
   return Object.entries(required).every(([key, value]) =>
@@ -23,7 +25,7 @@ function valueMatchesKind(value, kind) {
 }
 
 /** Resolve evidenced requirements against the native type and approved bindings. */
-export function resolveWallSpecification(requirements, snapshot, nativeType, widthMm, sourceIsCurrent) {
+export function resolveWallSpecification(requirements, snapshot, nativeType, widthMm, finishes, sourceIsCurrent) {
   const { exteriorSide, layers, parameters } = requirements ?? {};
   const hasSources = sources => Array.isArray(sources) && sources.length > 0 && sources.every(sourceIsCurrent);
   if (!['left', 'right'].includes(exteriorSide?.value) || !hasSources(exteriorSide.sources)) {
@@ -51,8 +53,11 @@ export function resolveWallSpecification(requirements, snapshot, nativeType, wid
     if (!materialPropertiesMatch(layer.materialProperties, materials[0].properties)) {
       return failed('native_wall_material_properties_do_not_match', [{ index, materialCode: layer.materialCode }]);
     }
+    const appearance = resolveLayerAppearance(layer, materials[0], finishes, sourceIsCurrent);
+    if (appearance.reason) return failed(appearance.reason, [{ index, field: appearance.field }]);
     resolvedLayers.push({ function: layer.function, thicknessMm: layer.thicknessMm,
-      materialId: materials[0].uniqueId, materialProperties: { ...layer.materialProperties }, sources: evidenceRefs(layer.sources) });
+      materialId: materials[0].uniqueId, materialProperties: { ...layer.materialProperties }, sources: evidenceRefs(layer.sources),
+      appearance: appearance.checks });
   }
   const totalMm = resolvedLayers.reduce((total, layer) => total + layer.thicknessMm, 0);
   if (Number(totalMm.toPrecision(12)) !== widthMm ||
@@ -121,6 +126,12 @@ export function reviewRevitWallReadback(operation, actual) {
     const hits = materials.filter(material => material?.uniqueId === layer.materialId);
     if (hits.length !== 1 || !materialPropertiesMatch(layer.materialProperties, hits[0].properties)) {
       issues.push({ field: 'materialProperties', index });
+      continue;
+    }
+    for (const appearance of layer.appearance) {
+      if (!isDeepStrictEqual(hits[0].appearance?.[appearance.field], appearance.value)) {
+        issues.push({ field: 'materialAppearance', index, property: appearance.field });
+      }
     }
   }
   for (const parameter of checks.parameters) {

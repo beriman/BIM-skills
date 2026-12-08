@@ -1,12 +1,13 @@
 import { createHash } from 'node:crypto';
 import { planStraightWall } from './drawing-to-3d.mjs';
+import { hasValidCrop, resolveWallNotations } from './revit-drawing-notes.mjs';
 import { resolveWallSpecification, reviewRevitWallReadback } from './revit-wall-specification.mjs';
 
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 const blocked = (reason, details = {}) => ({ status: 'blocked', reason, ...details, operations: [] });
 const scopeFields = ['projectId', 'scopeId', 'purpose'];
-const schemaVersion = 2;
+const schemaVersion = 3;
 const isScope = scope => scopeFields.every(field => hasText(scope?.[field]));
 const sameScope = (a, b) => scopeFields.every(field => a?.[field] === b?.[field]);
 const revisionKey = ({ sheet, revision }) => JSON.stringify([sheet, revision]);
@@ -52,7 +53,7 @@ export async function prepareRevitWallBatch(request, host) {
   const registered = new Set(snapshot.currentSheets.map(revisionKey));
   const isCurrentSpecification = source => snapshot.currentSpecifications.some(ref =>
     ref?.id === source.id && ref.revision === source.revision);
-  const sourceIsCurrent = source => [source?.id, source?.revision, source?.locator].every(hasText) &&
+  const sourceIsCurrent = source => [source?.id, source?.revision, source?.locator].every(hasText) && hasValidCrop(source.crop) &&
     ((source.kind === 'drawing' && registered.has(revisionKey({ sheet: source.id, revision: source.revision }))) ||
       (source.kind === 'specification' && isCurrentSpecification(source)));
   const seenPositions = new Set();
@@ -87,13 +88,16 @@ export async function prepareRevitWallBatch(request, host) {
     if (![...start, ...end, geometry.baseOffsetMm, geometry.heightMm, geometry.widthMm].every(finite)) {
       return blocked('native_wall_dimensions_unverified', { wallKey: wall.key });
     }
-    const specificationChecks = resolveWallSpecification(wall.requirements, snapshot, resolvedType, width, sourceIsCurrent);
+    const notations = resolveWallNotations(wall, snapshot, sourceIsCurrent);
+    if (notations.reason) return blocked(notations.reason, { wallKey: wall.key, issues: notations.issues });
+    const specificationChecks = resolveWallSpecification(wall.requirements, snapshot, resolvedType, width,
+      notations.finishes, sourceIsCurrent);
     if (specificationChecks.reason) {
       return blocked(specificationChecks.reason, { wallKey: wall.key, issues: specificationChecks.issues });
     }
     const { id, revision, locator } = specification;
     const operation = { action: 'wall.create', key: wall.key, structural: false, geometry, evidence: proposal.evidence,
-      specification: { id, revision, locator }, specificationChecks };
+      specification: { id, revision, locator }, notations, specificationChecks };
     const position = centersKey(geometry);
     if (seenPositions.has(position)) return blocked('duplicate_wall_centerline', { wallKey: wall.key });
     seenPositions.add(position);
@@ -143,7 +147,7 @@ export async function applyApprovedRevitWallBatch(request, host) {
       !sameScope(approved.context, scope) || batchId(approved) !== id ||
       !Array.isArray(approved.operations) || !approved.operations.length ||
       approved.operations.some(operation => operation?.action !== 'wall.create' || operation.structural !== false ||
-        !operation.specificationChecks)) {
+        !operation.notations || !operation.specificationChecks)) {
     return blocked('approval_or_batch_not_verified');
   }
   // This response is issued by the adapter after it proves a committed,
