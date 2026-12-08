@@ -1,0 +1,15 @@
+{
+  "id": "kontraktor-paket-awal",
+  "version": 1,
+  "mode": "read-only",
+  "skill": "skills/bim-kontraktor-paket-awal/SKILL.md",
+  "stages": [
+    { "id": "TIDP", "categories": ["schedule"], "skill": "skills/tidp-task-information-delivery/SKILL.md" },
+    { "id": "MIDP", "categories": ["schedule"], "prerequisite": "TIDP", "skill": "skills/midp-master-information-delivery/SKILL.md" },
+    { "id": "3D", "categories": ["plan", "section", "elevation", "detail", "specification"], "skill": "skills/raka-revit-gambar-kerja/SKILL.md" },
+    { "id": "4D", "categories": ["schedule"], "prerequisite": "3D" },
+    { "id": "5D", "categories": ["boq", "specification"], "prerequisite": "3D", "skill": "skills/material-quantity-takeoff/SKILL.md" },
+    { "id": "6D", "prerequisite": "3D" },
+    { "id": "7D", "prerequisite": "3D" }
+  ]
+}

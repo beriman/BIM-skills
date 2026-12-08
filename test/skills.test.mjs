@@ -6,9 +6,9 @@ const root = new URL('../', import.meta.url);
 const skills = new URL('skills/', root);
 const readme = readFileSync(new URL('README.md', root), 'utf8');
 
-test('all seven BIM skills have distinct names and are linked from the catalog', () => {
+test('all eight BIM skills have distinct names and are linked from the catalog', () => {
   const folders = readdirSync(skills, { withFileTypes: true }).filter(f => f.isDirectory()).map(f => f.name);
-  assert.equal(folders.length, 7);
+  assert.equal(folders.length, 8);
   for (const name of folders) {
     assert.match(name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     const content = readFileSync(new URL(name + '/SKILL.md', skills), 'utf8');

@@ -1,0 +1,32 @@
+# Workflow paket awal dari sisi kontraktor
+
+Mulai dari [skill penerimaan paket](../skills/bim-kontraktor-paket-awal/SKILL.md) dan [manifest rute](kontraktor-paket-awal.v1.json). Gunakan TIDP per task team untuk menyiapkan MIDP. Rute 3D berjalan dari register dan pemeriksaan sumber, lalu 4D, 5D, 6D dan 7D menggunakan usulan 3D dari evaluasi yang sama. Jalur perencanaan penyerahan informasi dan pemeriksaan geometri dapat ditinjau secara terpisah. Semua rute memakai Tahap 0.
+
+## Jalankan contoh sintetis
+
+```sh
+node examples/contractor-package.mjs
+node examples/contractor-package.mjs wrong-revision
+node examples/contractor-package.mjs boq-mismatch
+node examples/contractor-package.mjs spec-conflict
+node examples/contractor-package.mjs incomplete-tidp
+node examples/contractor-package.mjs midp-mismatch
+node examples/contractor-package.mjs missing-prerequisite
+node --test
+```
+
+Contoh menghasilkan JSON di stdout. Kode keluar 0 berarti semua rute yang diminta siap untuk review. Kode keluar 1 menandai kasus yang perlu klarifikasi. Pada kasus lengkap, usulan P1 pada Lantai 02 berdimensi 3.200 × 2.700 × 100 mm, terhubung ke WBS `L02.PARTISI` / aktivitas `A220` pada baseline `BL-L2-R02`. Kuantitas 8,64 m² dipetakan ke `AR-014`. Estimasi Rp2.160.000 memakai rate internal tertanggal 2 Oktober 2026, dengan nilai item kontrak sintetis Rp1.900.000 dicatat terpisah. Profil **contoh** memakai 6D untuk kinerja/keberlanjutan dan 7D untuk operasi/serah terima. Untuk proyek lain, isi tujuan dan atribut berdasarkan kebutuhan proyek yang berlaku. Semua pihak, isi kontrak, tanggal dan nilai pada contoh bersifat sintetis.
+
+## Pemakaian dari host
+
+- Panggil `evaluateContractorWorkflow(input, host)` dari [evaluator](../src/contractor-workflow.mjs). Bentuk input ada pada [fixture](../examples/contractor-package.mjs). Isi `context` dengan `projectId`, `scopeId` dan `purpose`. `requestedStages` opsional dan default mencakup ketujuh rute. Meminta MIDP menyertakan evaluasi TIDP. Meminta salah satu dari 4D sampai 7D menyertakan evaluasi 3D.
+- `documents` mengelompokkan referensi `{projectId, id, revision, locator}` sesuai kategori register. `authorizeContext` dan `readAuthorizedMetadata` diimplementasikan host. Host hanya mengembalikan metadata dokumen yang boleh dibaca dalam konteks tersebut. `currentForPurpose` berasal dari pemeriksaan peruntukan, revisi berlaku, dan status/suitability pada register otoritatif. Metadata yang dikembalikan meliputi kategori, tujuan, status, state CDE, tanggal terbit (`issuedOn`), tanggal diterima jika tersedia (`receivedOn`), asal dan pihak yang berwenang. Kategori awal yang diperlukan untuk rute tertentu dilaporkan bersama entri yang tidak cocok atau belum lengkap.
+- `verifyRecord` memeriksa seluruh isi rekaman terhadap bukti yang diizinkan untuk rute dan tujuan, termasuk ID elemen, penanggung jawab, tanggal, nilai ternormalisasi, lokasi bukti, serta kelengkapan cakupan pemeriksaan. Untuk `specification-review`, host memeriksa bahwa daftar perbandingan mencakup pemeriksaan RKS/gambar yang diwajibkan untuk area tersebut. Untuk `specification-comparison`, host juga memeriksa setiap pasangan supaya konflik yang didukung bisa dilaporkan meski peninjauan paket belum lengkap. Untuk `contract-precedence`, host memeriksa pasal, cakupan dan addendum terkini. Untuk `definition-6D` dan `definition-7D`, host memeriksa arti dan daftar atribut berdasarkan kebutuhan proyek. Draf RFI dirakit dari konflik yang terverifikasi dan tetap berupa keluaran lokal.
+- `evidenceSupports` memeriksa fakta dan dasar pengambilan keputusan Tahap 0. `loadPrivateDraft` dan `appendPrivateDraft` opsional. Host yang memasangnya menangani kontrol akses dan versi draf dengan kunci proyek + area/paket + tujuan. Contoh memakai memori proses. Tanpa adapter penyimpanan, hasil menunjukkan draf belum disimpan.
+- Pilot memeriksa TIDP/MIDP dengan dependensi yang dicantumkan sebelum pekerjaan turunannya, 3D satu partisi lurus dengan gambar Published yang berlaku, urutan 4D finish-to-start memakai tanggal, dan 5D luas kotor satu sisi `gross_wall_area` dalam m² dengan toleransi eksplisit. Untuk penggunaan lebih luas, ikuti aturan ukur, QA, jenis hubungan jadwal, format dan alur persetujuan proyek sesuai SOP. Pengujian mencakup rekaman yang telah ditranskripsi dan adapter sintetis. Revit, Navisworks, impor/ekspor IFC, validasi IDS, penyimpanan persisten dan integrasi CDE produksi belum diuji.
+
+## Landasan informasi dan keputusan proyek
+
+- ISO 19650-1 memberi prinsip pengelolaan, perekaman, versi dan pertukaran informasi. ISO 19650-2 membahas proses pengelolaan informasi selama delivery. IMI Framework Part F (edisi 1, September 2020) menjelaskan perencanaan penyerahan informasi melalui TIDP dan MIDP dalam konteks penerapan BS EN ISO 19650. Gunakan kode, peran dan profil yang diadopsi proyek. [ISO 19650-1:2018](https://www.iso.org/standard/19650-1) · [ISO 19650-2:2018](https://www.iso.org/standard/19650-2) · [Panduan IMI Part F](https://imiframework.org/wp-content/uploads/2020/09/Guidance-Part-F_About-information-delivery-planning_Edition-1.pdf)
+- ISO 19650-3 membahas pengelolaan informasi pada fase operasi dan ISO 19650-4 membahas proses dan kriteria pertukaran informasi. Hubungkan penggunaan operasional dengan kebutuhan penerima dan kriteria pertukaran yang diadopsi proyek. [ISO 19650-3:2020](https://www.iso.org/standard/19650-3) · [ISO 19650-4:2022](https://www.iso.org/standard/19650-4)
+- Perjanjian dan addendum proyek menetapkan acuan untuk urutan dokumen dan proses klarifikasi. Kebutuhan pertukaran, BEP, aturan CDE dan peran berwenang mengikuti penetapan proyek. Langkah review dan batas dalam repo ini adalah SOP pilot. Format openBIM seperti IFC untuk pertukaran model, BCF untuk isu koordinasi dan IDS untuk kebutuhan informasi IFC dapat dipakai jika dipilih proyek. Draf RFI mengikuti proses kontrak hingga diterbitkan oleh pihak berwenang. [Standar buildingSMART](https://www.buildingsmart.org/standards/)

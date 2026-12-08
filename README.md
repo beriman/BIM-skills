@@ -5,6 +5,7 @@ SOP dan harness lintas model untuk BIM dan manajemen konstruksi, dimulai dari RA
 
 ## Isi
 
+- [Penerimaan Paket BIM Kontraktor](skills/bim-kontraktor-paket-awal/SKILL.md) · [Workflow dan contoh TIDP → MIDP serta 3D–7D](workflows/kontraktor-paket-awal.md)
 - [Gambar Kerja ke Revit](skills/raka-revit-gambar-kerja/SKILL.md): SOP dari gambar yang berlaku sampai pemeriksaan hasil.
 - [Navisworks Manage: Clash Detection](skills/navisworks-clash-detection/SKILL.md)
 - [TIDP: Rencana Penyerahan Informasi Tim](skills/tidp-task-information-delivery/SKILL.md)
