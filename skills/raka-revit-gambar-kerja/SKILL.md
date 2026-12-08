@@ -6,6 +6,16 @@ description: Gunakan untuk mengubah gambar kerja, detail PDF/DWG, atau markup ya
 # RAKA · Gambar kerja ke Revit
 Versi 0.1 | SOP pilot; belum terpasang pada RAKA atau diuji pada Revit
 
+## Tahap 0 · Pelajari proyek dan bentuk memori kerja
+
+Buat sendiri catatan **Pemahaman Proyek** sebelum memodelkan. Tentukan proyek, area/paket dan tujuan kerja. Baca gambar, BEP/protokol, daftar revisi yang berlaku, dan keputusan yang diizinkan untuk tujuan tersebut. Jangan baca atau menyimpan bahan proyek lain. Ulangi pencarian terarah sampai ruang lingkup, revisi yang benar, lokasi/lantai, grid dan koordinat, satuan, serta kriteria pemeriksaan cukup jelas untuk tugas itu. Untuk kebutuhan khusus, tambah butir wajib seperti tipe, host, batas detail dan aturan koordinasi.
+
+Tulis kesimpulan dengan kata-kata sendiri. Bedakan fakta yang didukung sumber, keputusan orang berwenang, konflik, dan hipotesis. Setiap fakta menyebut ID dokumen, revisi, lembar/detail atau view, dan konteks pemakaian; hipotesis bukan dasar pemodelan. Jika sumber kurang, tunjukkan pertanyaan teknis terkecil yang perlu dijawab. Jangan memulai 3D saat hal penting belum diverifikasi.
+
+Simpan sebagai **draf privat per proyek + area/paket + tujuan** hanya lewat alat penyimpanan host yang diizinkan. Jangan commit ke repo, jadikan memori global, mengubah dokumen CDE sumber, atau bagikan otomatis. Pada sesi berikutnya, baca catatan terdahulu lalu cek ulang izin, status/revisi, dan apakah bukti masih mendukung fakta; tandai yang berubah. Jika alat simpan tidak tersedia, tampilkan draf dan nyatakan belum tersimpan. Memori ini catatan pemahaman, **bukan** sumber resmi, persetujuan desain atau izin menulis model.
+
+Untuk integrasi, jalankan `buildProjectUnderstanding` dari `src/project-understanding.mjs` sebelum memanggil planner. Hanya status `ready_to_plan` yang boleh diteruskan ke usulan geometri; semua pemeriksaan elemen dan persetujuan langkah berikutnya tetap berlaku. Contoh test memverifikasi alur menggunakan host sintetis, bukan penyimpanan CDE asli.
+
 ## Masukan dan batas
 - Minta kode serta revisi gambar, sumber CDE, model target dan versi Revit, disiplin, level/zona, serta hasil yang diminta. Pakai satu area dan satu disiplin untuk pilot.
 - Gunakan gambar Published yang berlaku dan dapat diakses. Jika input berupa markup atau draf, jangan perlakukan sebagai instruksi kerja resmi. Boleh analisis sebagai usulan, dengan label yang jelas.
