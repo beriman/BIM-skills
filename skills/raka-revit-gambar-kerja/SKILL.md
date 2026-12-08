@@ -62,3 +62,5 @@ Untuk komparasi gambar, toleransi proyek pada pilot ini nol setelah satuan dinor
 ### Pilot input PDF vektor
 
 `node examples/vector-pdf-pilot.mjs ./bim-pdf-preview` menjalankan dua PDF sintetis dengan Poppler CLI (`pdftotext` dan `pdftoppm`). Pilot membaca **label yang sudah ditunjuk** di satu halaman dan region yang dipilih, bukan menemukan seluruh dimensi secara otomatis. Host memverifikasi izin dan identitas sumber berdasarkan hash file; simpan kode/revisi, halaman, koordinat region, hash dan crop PNG. Reviewer harus mencocokkan angka dan satuan dengan gambar sebelum membentuk fakta model. PDF scan, label rangkap, satuan hilang, dan angka di luar konvensi desimal proyek dikembalikan untuk pemeriksaan. Jangan menerka dari piksel. Parser tidak menulis model.
+
+Untuk penempatan Family, transformasikan titik dan arah sebagai dua hal berbeda: translasi memengaruhi posisi saja; orientasi mengikuti basis rotasi denah ke model yang terverifikasi. Titik yang tepat tidak cukup jika Family menghadap arah yang salah. Pada pilot, cermin atau transformasi yang belum jelas membatasi keluaran ke Family terpisah.
