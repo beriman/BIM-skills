@@ -34,3 +34,17 @@ test('inconsistent grid metadata and impossible geometry are rejected',()=>{
   const d=demo();d.views[0].frame='OTHER';assert.equal(run(d).reason,'coordinate_frame_or_units_unverified');
   const e=demo();e.views[1].observations[1].value=1000;assert.equal(run(e).reason,'invalid_geometry');
 });
+
+test('synthetic end-to-end preview creates a closed prism only for valid evidence',async()=>{
+  const {trial,neutralMesh}=await import('../examples/drawing-to-3d.mjs');
+  const {vertices,faces,obj}=neutralMesh(trial());
+  const ranges=[0,1,2].map(i=>Math.max(...vertices.map(v=>v[i]))-Math.min(...vertices.map(v=>v[i])));
+  assert.deepEqual(ranges,[3200,100,2700]);
+  const edges=new Map();
+  for(const face of faces) for(let i=0;i<face.length;i++){
+    const k=[face[i],face[(i+1)%face.length]].sort().join(',');
+    edges.set(k,(edges.get(k)??0)+1);
+  }
+  assert.equal(edges.size,12);assert.ok([...edges.values()].every(n=>n===2));assert.match(obj,/Units: mm, Z up/);
+  assert.throws(()=>neutralMesh(trial(true)),/No valid drawing conclusion/);
+});
