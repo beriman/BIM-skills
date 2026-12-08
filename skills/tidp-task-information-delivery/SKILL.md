@@ -5,6 +5,8 @@ description: "Susun atau audit Task Information Delivery Plan (TIDP) untuk satu 
 
 # tidp-task-information-delivery
 
+**Landasan BIM:** Mulai dari kebutuhan pertukaran, tanggung jawab dan milestone yang berlaku. Setiap kontainer informasi harus punya penanggung jawab, waktu dan kriteria penerimaan; status progres tidak menggantikan penerimaan. Lihat [ISO 19650 dan cara kerja proyek](../../references/iso-19650-workflow.md).
+
 ## Cara kerja
 Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeriksaan manual. Bedakan observasi, usulan, dan hasil terverifikasi.
 

@@ -5,6 +5,8 @@ description: "Gabungkan TIDP lintas tim menjadi Master Information Delivery Plan
 
 # midp-master-information-delivery
 
+**Landasan BIM:** Konsolidasikan TIDP terhadap milestone dan dependensi, bukan menimpa jadwal tim secara diam-diam. Konflik tenggat, pemilik, atau kriteria penerimaan harus tercatat dan diputuskan pihak berwenang. Lihat [ISO 19650 dan cara kerja proyek](../../references/iso-19650-workflow.md).
+
 ## Cara kerja
 Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeriksaan manual. Bedakan observasi, usulan, dan hasil terverifikasi.
 

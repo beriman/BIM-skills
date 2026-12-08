@@ -5,6 +5,8 @@ description: "Buat draf RFI dari bentrokan model, konflik gambar, atau informasi
 
 # bim-clash-rfi-draft
 
+**Landasan BIM:** Pisahkan isu koordinasi dari keputusan teknis resmi. Tautkan kontainer/revisi dan viewpoint, minimalkan lampiran terbatas, serta biarkan pengiriman dan keputusan pada manusia berwenang. Lihat [ISO 19650 dan cara kerja proyek](../../references/iso-19650-workflow.md).
+
 ## Cara kerja
 Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeriksaan manual. Bedakan observasi, usulan, dan hasil terverifikasi.
 

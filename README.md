@@ -24,3 +24,7 @@ Setiap skill berisi langkah, kriteria lulus, dan skenario sintetis. Skill adalah
 Adapter GPT atau Qwen memetakan tool call ke `{name, args}`. Adapter CDE/MCP mengembalikan identitas proyek, dokumen dan revisi yang terverifikasi. Pemeriksaan izin ini dikerjakan host dari identitas pengguna; jangan isi metadata itu dari jawaban model. Format data contoh bukan API produksi. Harness melampirkan sumber yang lolos pemeriksaan akses, bukan memverifikasi semua klaim dalam teks draf.
 
 Versi ini tidak menyediakan aksi edit. Fase berikutnya adalah add-in Revit Windows yang baca model yang diizinkan, lalu perubahan pada salinan dengan persetujuan spesifik, cek ulang revisi serta nilai awal, transaksi, dan jejak perubahan. Tidak ada sync central otomatis.
+
+## Landasan standar untuk semua skill
+
+[ISO 19650 dan cara kerja proyek](references/iso-19650-workflow.md) memetakan pengelolaan informasi ke tujuh skill, membedakan standar, keputusan proyek, dan cara kerja software. Contoh pemeriksa penggunaan informasi `src/information-use.mjs` memverifikasi state, suitability, tujuan, izin, dan revisi menurut profil proyek; tidak memberi izin menulis atau menerbitkan.

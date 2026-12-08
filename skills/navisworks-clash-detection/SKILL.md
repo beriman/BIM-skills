@@ -5,6 +5,8 @@ description: "Jalankan atau tinjau clash detection lintas disiplin di Navisworks
 
 # navisworks-clash-detection
 
+**Landasan BIM:** Pakai revisi model yang diizinkan untuk federasi, dokumentasikan toleransi proyek dan reviewer. Simpan ID isu, ID elemen, revisi dan viewpoint; gunakan BCF hanya bila diminta dan telah divalidasi. Lihat [ISO 19650 dan cara kerja proyek](../../references/iso-19650-workflow.md).
+
 ## Cara kerja
 Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeriksaan manual. Bedakan observasi, usulan, dan hasil terverifikasi.
 

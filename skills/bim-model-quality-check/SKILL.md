@@ -5,6 +5,8 @@ description: "Lakukan QA/QC model BIM sebelum serah atau federasi: identitas, ko
 
 # bim-model-quality-check
 
+**Landasan BIM:** Turunkan pemeriksaan dari kebutuhan informasi dan kriteria penerimaan proyek; cek keterbacaan, koordinat, struktur, atribut dan bukti. Lulus QA bukan otorisasi distribusi. Lihat [ISO 19650 dan cara kerja proyek](../../references/iso-19650-workflow.md).
+
 ## Cara kerja
 Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeriksaan manual. Bedakan observasi, usulan, dan hasil terverifikasi.
 

@@ -4,6 +4,8 @@ description: Gunakan untuk mengubah gambar kerja, detail PDF/DWG, atau markup ya
 ---
 
 # RAKA · Gambar kerja ke Revit
+
+**Landasan BIM:** Bedakan revisi resmi untuk pemodelan dari revisi untuk koordinasi. Catat tujuan, titik acuan, bukti dan reviewer sebelum memberi usulan. Toleransi dan operasi Revit mengikuti proyek, bukan angka yang ditetapkan ISO. Lihat [ISO 19650 dan cara kerja proyek](../../references/iso-19650-workflow.md).
 Versi 0.1 | SOP pilot; belum terpasang pada RAKA atau diuji pada Revit
 
 ## Masukan dan batas

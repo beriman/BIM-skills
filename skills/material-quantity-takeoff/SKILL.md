@@ -5,6 +5,8 @@ description: "Hitung atau audit kuantitas material dari model Revit/IFC, schedul
 
 # material-quantity-takeoff
 
+**Landasan BIM:** Nyatakan tujuan kuantitas, basis pengukuran dan revisi yang diizinkan. Takaran awal dari Shared hanya jika aturan proyek mengizinkan; jangan jadikan kuantitas kontraktual tanpa pemeriksaan. Lihat [ISO 19650 dan cara kerja proyek](../../references/iso-19650-workflow.md).
+
 ## Cara kerja
 Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeriksaan manual. Bedakan observasi, usulan, dan hasil terverifikasi.
 
