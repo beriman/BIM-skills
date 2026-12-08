@@ -1,5 +1,7 @@
 # Dari interpretasi gambar ke operasi Revit
 
+Lihat [workflow batch 3D](../../../workflows/revit-3d.md) untuk pembagian model, kontrak adapter MCP/API, dan pemeriksaan ukuran serta performa.
+
 Alur ini memisahkan fakta gambar, intent geometri netral, lalu adapter. Pilot hanya satu partisi lurus, dua titik denah, satu level, satu tipe yang sudah ada, tanpa bukaan, join yang disengaja, dinding miring, atau penciptaan level dan tipe. Jika scope bergeser, perluas tes sebelum menambah kemampuan.
 
 | Tujuan | Operasi di Revit | API yang diperiksa adapter |

@@ -1,0 +1,51 @@
+# Workflow 3D proyek di Revit
+
+Mulai dari Tahap 0 dan [interpretasi gambar kerja](../skills/raka-revit-gambar-kerja/SKILL.md). Tiga subskill melanjutkan hasilnya menjadi [pembagian model](../skills/bim-3d-pembagian-model/SKILL.md), [batch Revit](../skills/bim-3d-eksekusi-revit/SKILL.md), dan [pengukuran performa](../skills/bim-3d-kinerja-revit/SKILL.md).
+
+## Bagaimana membagi model
+
+Gunakan batas kepemilikan, jadwal penerbitan, koordinasi link dan hasil pengukuran sebagai dasar pemisahan. Pada proyek kecil, satu model dapat cukup bila tim dan siklus penyerahannya sama. Untuk proyek lintas tim, pertimbangkan ARS, STR dan MEP sebagai pembagian awal. Pisahkan INT bila fit-out punya penanggung jawab, jadwal atau deliverable berbeda.
+
+| File atau paket | Contoh tanggung jawab |
+| --- | --- |
+| ARS | Envelope, ruang, partisi dan bukaan arsitektur sesuai pembagian proyek. |
+| STR | Fondasi, kolom, balok, slab dan bukaan struktur yang disetujui. |
+| MEP | Sistem mekanikal, elektrikal, plumbing dan proteksi kebakaran. Pisah per sistem bila tanggung jawab atau pengukuran membenarkannya. |
+| INT | Fit-out, plafon, finishing, furnitur dan partisi interior sesuai matriks ARS–INT. |
+| Model koordinasi | View koordinasi dan link RVT berversi untuk review lintas disiplin. |
+
+Pilih satu sumber koordinat dan tetapkan pemilik level serta grid. Cek elevasi, orientasi dan titik kontrol sebelum memodelkan. Gunakan link untuk merujuk elemen milik disiplin lain. Jika memakai worksharing, atur workset dan link yang perlu dibuka untuk tiap tugas, serta ukur kembali performa federasi. Ikuti prosedur shared coordinates dan Copy/Monitor yang sesuai versi dan penyimpanan proyek. [Autodesk Shared Coordinates](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Collaborate/files/GUID-008933F3-DE4C-471F-890A-1A4B82D9C808.htm) · [Autodesk Worksets and Performance](https://help.autodesk.com/view/RVT/2024/ENU/?caas=caas%2FCloudHelp%2Fcloudhelp%2F2024%2FENU%2FRevit-Customize%2Ffiles%2FGUID-5C30D8BF-D1D0-4E3B-BE3E-C55E098846F8-htm.html)
+
+## Peran AI, MCP dan Revit API
+
+1. **AI membaca dan mengusulkan.** Ambil satu lantai/zona, baca bagian denah, potongan, tampak, detail dan RKS yang diperlukan, lalu simpan bukti per nilai. Untuk P1, denah memberi centerline, potongan memberi base/top dan detail memberi tipe/tebal. Periksa tampak dan RKS untuk konflik. Buat intent per elemen dengan kunci stabil, satuan dan referensi sumber.
+2. **Host/MCP mengatur akses dan pekerjaan.** Sediakan tool read-only untuk model, tipe, level dan elemen yang relevan. Tool pratinjau menyimpan payload dan snapshot. Tool apply menerima ID batch serta ID persetujuan. Host memverifikasi otorisasi, lingkup, revisi dan hak menulis ke salinan. MCP menyediakan pemanggilan tool dan skema pertukaran. [MCP Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+3. **Add-in di Revit menjalankan API.** Antrikan permintaan ke konteks API yang sah, seperti external command atau `ExternalEvent` untuk integrasi modeless. Baca inventaris melalui `FilteredElementCollector`, resolusi tipe/level ke ID Revit, konversikan mm ke satuan internal melalui `UnitUtils`, bentuk line dan buat Basic Wall native dengan `Wall.Create` dalam `Transaction`. Untuk pemrosesan headless, APS Automation for Revit adalah opsi terpisah yang memerlukan setup dan otorisasi proyek. [External Events](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Advanced_Topics/Revit_API_Revit_API_Developers_Guide_Advanced_Topics_External_Events_html.html) · [Transactions](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Basic_Interaction_with_Revit_Elements/Revit_API_Revit_API_Developers_Guide_Basic_Interaction_with_Revit_Elements_Transactions_html.html) · [Wall.Create](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/0ce4c555-4cee-f5fd-2e84-43cacf34ac5c.htm) · [APS Automation API](https://aps.autodesk.com/en/docs/design-automation/v3/overview)
+4. **Baca balik dan periksa.** Cocokkan centerline, tipe, level, offset, tinggi, orientasi yang diperlukan, jumlah dan UniqueId. Kendalikan join otomatis dan cek elemen di luar batch. Jalankan QA sebelum commit dan periksa status transaksi. Simpan sebagai RVT keluaran baru setelah commit dan QA. Jika save gagal, catat hasil commit dan save secara terpisah, lalu periksa model/receipt sebelum retry.
+
+### Kontrak adapter pilot
+
+[Planner](../src/revit-wall-batch.mjs) menerima fakta gambar yang sudah ditranskripsi, daftar revisi resmi dan inventaris host. Cakupan pilot adalah partisi nonstruktural lurus, centerline, satu level, tipe yang sudah ada dan satu salinan kerja ARS/INT. Sumbu dan datum vertikal input harus sudah cocok dengan model. Offset dasar dihitung sebagai elevasi dasar bukti dikurangi elevasi level. Add-in harus memeriksa elevasi dasar setelah pembuatan agar offset diterapkan tepat satu kali.
+
+- `prepareRevitWallBatch` memeriksa cakupan, Tahap 0, fakta/revisi, salinan model dan tipe native. Host menyimpan payload pratinjau, `evidenceRevision` yang mewakili snapshot bukti proyek, dan ID digest. `verifyWallEvidence` memeriksa seluruh fakta per elemen, termasuk bukti RKS, garis lokasi, datum dan keputusan terkait.
+- `applyApprovedRevitWallBatch` memeriksa ID dan persetujuan yang diambil dari penyimpanan host. `commitWallBatch` milik add-in harus memakai snapshot yang mendeteksi perubahan tersimpan maupun yang belum disimpan, serta memverifikasi ulang izin/revisi sumber, resolusi level/tipe, konflik geometris, kepemilikan salinan dan otorisasi pengguna. Serialisasikan batch per dokumen. Gunakan satu transaksi yang dapat di-rollback saat QA gagal dan simpan receipt berdasarkan ID batch, versi model, kunci elemen dan UniqueId. Pada hasil tidak pasti, periksa receipt atau inventaris sebelum retry.
+- Gunakan handler dan tes terpisah untuk perluasan. STR perlu keputusan tipe, level dan kebutuhan analitis yang disetujui. MEP perlu sistem, connector, elevasi, slope dan fitting sesuai lingkup. INT perlu bukti lokasi, orientasi, host dan batas kepemilikan terhadap ARS.
+
+## Menjaga RVT tetap efektif
+
+Gunakan elemen native dan family/type yang dipakai ulang dengan geometri sesuai kebutuhan. Pakai detail 2D untuk informasi khusus lembar, referensikan CAD yang perlu melalui link, dan kelola family kompleks serta model link yang dimuat. Tinjau Purge Unused dan Compact pada salinan, termasuk dampaknya pada tipe cadangan dan konten template.
+
+Ukur ukuran RVT bersama waktu buka, simpan, regenerate dan warning kritis. Tambahkan skenario sync dan federasi bila relevan. Bandingkan hasil dengan perangkat, versi, view uji, kondisi cache, workset, link dan cara penyimpanan yang sama. Bangun ambang proyek dari baseline dan kebutuhan pengguna. [Autodesk File Size](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Revit-How-to-keep-size-of-Revit-files-manageable.html) · [Autodesk Model Optimization](https://help.autodesk.com/view/RVT/2024/ENU/?caas=caas%2FCloudHelp%2Fcloudhelp%2F2024%2FENU%2FRevit-Customize%2Ffiles%2FGUID-269DCB99-AFA2-4D3F-8666-10E30C7415B6-htm.html) · [Autodesk CAD Links](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Model/files/GUID-B69ED66A-4272-4332-9872-FD802DA1C9E7.htm)
+
+## Uji lokal
+
+```sh
+node examples/revit-wall-batch.mjs
+node examples/revit-wall-batch.mjs conflict
+node examples/revit-wall-batch.mjs stale
+node examples/revit-wall-batch.mjs rollback
+node examples/revit-wall-batch.mjs slow
+node --test
+```
+
+Contoh memakai dua partisi sintetis dan adapter simulasi. Laporan [performa](../src/revit-performance.mjs) memakai pengukuran sintetis, termasuk skenario file di bawah batas ukuran yang tetap terlalu lambat dibuka. Add-in native, server MCP, impor data langsung, keluaran RVT dan benchmark Revit belum tersedia pada pilot.
