@@ -10,6 +10,8 @@ Pada [workflow kontraktor](../README.md), mulai dari pemeriksaan paket dan Tahap
 
 ## Tahap 0 · Pelajari proyek dan bentuk memori kerja
 
+Gunakan [subskill pembacaan proyek terarah](../../workflows/pemahaman-proyek.md) untuk menyusun pertanyaan, mencari sumber berdasarkan metadata, dan membuka lokasi bukti yang dibutuhkan.
+
 Buat sendiri catatan **Pemahaman Proyek** sebelum memodelkan. Tentukan proyek, area/paket dan tujuan kerja. Baca gambar, BEP/protokol, daftar revisi yang berlaku, dan keputusan yang diizinkan untuk tujuan tersebut. Jangan baca atau menyimpan bahan proyek lain. Ulangi pencarian terarah sampai ruang lingkup, revisi yang benar, lokasi/lantai, grid dan koordinat, satuan, serta kriteria pemeriksaan cukup jelas untuk tugas itu. Untuk kebutuhan khusus, tambah butir wajib seperti tipe, host, batas detail dan aturan koordinasi.
 
 Tulis kesimpulan dengan kata-kata sendiri. Bedakan fakta yang didukung sumber, keputusan orang berwenang, konflik, dan hipotesis. Setiap fakta menyebut ID dokumen, revisi, lembar/detail atau view, dan konteks pemakaian; hipotesis bukan dasar pemodelan. Jika sumber kurang, tunjukkan pertanyaan teknis terkecil yang perlu dijawab. Jangan memulai 3D saat hal penting belum diverifikasi.
