@@ -15,6 +15,15 @@ Gunakan urutan ini untuk menyiapkan paket dan meninjau hasil setiap tahap. Mulai
 
 TIDP adalah prasyarat MIDP. Rute 3D dapat ditinjau setelah pemeriksaan paket dan Tahap 0. Dalam pilot, 4D–7D masing-masing memakai hasil 3D dan bukti tahapnya sendiri. Urutan tabel membantu belajar dan meninjau keluaran. Ikuti dependensi tambahan yang ditetapkan proyek.
 
+## Subskill Tahap 0
+
+1. [Tetapkan kebutuhan baca](bim-proyek-lingkup-baca/SKILL.md) untuk satu proyek, area dan tujuan.
+2. [Cari sumber yang berlaku](bim-proyek-cari-sumber/SKILL.md) lewat indeks sebelum membuka isi.
+3. [Baca dan ekstrak bukti](bim-proyek-ekstrak-bukti/SKILL.md) dari bagian dokumen yang relevan.
+4. [Rekonsiliasi dan lanjutkan dari memori](bim-proyek-sintesis-memori/SKILL.md) untuk memeriksa bukti, konflik dan perubahan.
+
+[Contoh pembacaan terarah dan pemakaian memori](../workflows/pemahaman-proyek.md)
+
 ## Skill pendukung
 
 - [QA/QC Model BIM](bim-model-quality-check/SKILL.md) untuk memeriksa model dan bukti sebelum dipakai.
