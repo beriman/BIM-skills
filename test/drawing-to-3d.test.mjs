@@ -88,3 +88,14 @@ test('decision expires if an option changes or an approved crop is missing',()=>
   delete d.views[3].observations[0].imageRef;
   assert.equal(planStraightWall(d,host).issues[0].needsImages,true);
 });
+
+test('zero project tolerance; two independent votes out of three recommend but do not authorize',()=>{
+  const d=withConflict();
+  const v=view('A-203','section',[['top',6.1]]);v.units='m';v.observations[0].imageRef='A-203/crop-1';
+  d.views.push(v);d.published.push({sheet:v.sheet,revision:v.revision});
+  const r=run(d);
+  assert.deepEqual(r.issues[0].recommendation,{valueMm:6100,support:2,total:3,status:'assumption_needs_confirmation'});
+  assert.deepEqual(r.operations,[]);
+  v.independentSource='A-201';
+  assert.equal(run(d).issues[0].recommendation,undefined,'copied information is not a second vote');
+});

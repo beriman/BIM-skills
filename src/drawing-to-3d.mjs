@@ -9,6 +9,22 @@ const pair = p => Array.isArray(p) && p.length===2 && p.every(numeric);
 const id = r => JSON.stringify([r?.sheet, r?.revision]);
 const block = (reason, issues=[]) => ({ status:'needs_clarification',reason,issues,operations:[] });
 
+function majority(options) {
+  const ballots=new Map();
+  for(const o of options){
+    const source=o.independentSource??o.sheet;
+    const group=ballots.get(source)??new Set();
+    group.add(JSON.stringify(o.normalized)); ballots.set(source,group);
+  }
+  if(ballots.size<3||[...ballots.values()].some(v=>v.size!==1)) return undefined;
+  const votes=new Map();
+  for(const group of ballots.values()){
+    const value=[...group][0]; votes.set(value,(votes.get(value)??0)+1);
+  }
+  for(const [value,support] of votes) if(support*2>ballots.size)
+    return {valueMm:JSON.parse(value),support,total:ballots.size,status:'assumption_needs_confirmation'};
+}
+
 export function planStraightWall({ target='revit', published, views, wall, decisions={} }, { canRead, confirmedByUser=()=>false }) {
   if (!['revit','blender','sketchup'].includes(target)) return block('unsupported_target');
   const current = Array.isArray(published) ? published : [];
@@ -22,7 +38,7 @@ export function planStraightWall({ target='revit', published, views, wall, decis
     return block('coordinate_frame_or_units_unverified');
   }
   const facts = selected.flatMap(v=>(Array.isArray(v.observations)?v.observations:[])
-    .filter(o=>o?.wall===wall).map(o=>({ ...o,view:v.kind,unit:o.unit??v.units,source:{sheet:v.sheet,revision:v.revision,detail:o.detail,imageRef:o.imageRef} })));
+    .filter(o=>o?.wall===wall).map(o=>({ ...o,view:v.kind,unit:o.unit??v.units,source:{sheet:v.sheet,revision:v.revision,detail:o.detail,imageRef:o.imageRef,independentSource:validText(v.independentSource)?v.independentSource:v.sheet} })));
   const keys=['start','end','base','top','type','width'];
   const expected={start:'plan',end:'plan',base:'section',top:'section',type:'detail',width:'detail'};
   const normalized={},evidence={},issues=[],resolutions={};
@@ -51,7 +67,8 @@ export function planStraightWall({ target='revit', published, views, wall, decis
         choice=Array.isArray(decision.value)?decision.value.map(n=>mm(n,decision.unit)):mm(decision.value,decision.unit);
       }
       if(choice===undefined || confirmedByUser({wall,field,token,decision})!==true) {
-        issues.push({field,kind,values:opts,token,needsImages:!canShow});continue;
+        issues.push({field,kind,values:opts,token,needsImages:!canShow,
+          ...(kind==='conflict'?{recommendation:majority(opts)}:{})});continue;
       }
       normalized[field]=choice;
       resolutions[field]={...decision,normalized:choice,unitInput:decision.unit,normalizedUnit:'mm'};
