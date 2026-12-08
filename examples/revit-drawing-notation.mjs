@@ -13,7 +13,7 @@ import { writeFixture } from './vector-pdf-fixture.mjs';
 
 const sha = file => createHash('sha256').update(readFileSync(file)).digest('hex');
 
-export async function demoRevitDrawingNotation(out) {
+export async function demoRevitDrawingNotation(out, { previewOnly = false } = {}) {
   mkdirSync(out, { recursive: true });
   const { input, host, approve, snapshot } = revitBatchFixture();
   const sourceNames = {
@@ -93,6 +93,7 @@ export async function demoRevitDrawingNotation(out) {
 
   const preview = await prepareRevitWallBatch({ ...input, walls: [wall] }, host);
   assert.equal(preview.status, 'preview_only', preview.reason);
+  if (previewOnly) return { readings, preview };
   const execution = await applyApprovedRevitWallBatch(approve(preview), host);
   assert.equal(execution.status, 'committed', execution.reason);
   const report = { simulatedRevit: true, readings, preview, execution };

@@ -1,5 +1,7 @@
 # Workflow 3D proyek di Revit
 
+Untuk add-in desktop dan uji MCP pada Revit 2024, lihat [pilot native](../native-revit/README.md).
+
 Mulai dari Tahap 0 dan [interpretasi gambar kerja](../skills/raka-revit-gambar-kerja/SKILL.md). Gunakan subskill [pembagian model](../skills/bim-3d-pembagian-model/SKILL.md), [notasi gambar teknik](../skills/bim-3d-notasi-gambar/SKILL.md), [batch Revit](../skills/bim-3d-eksekusi-revit/SKILL.md), dan [pengukuran performa](../skills/bim-3d-kinerja-revit/SKILL.md).
 
 ## Bagaimana membagi model
