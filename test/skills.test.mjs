@@ -13,7 +13,7 @@ test('all BIM skills have distinct names and are linked from the catalog', () =>
   assert.ok(readme.includes('(skills/README.md)'));
   for (const name of folders) {
     assert.match(name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-    const content = readFileSync(new URL(name + '/SKILL.md', skills), 'utf8');
+    const content = readFileSync(new URL(name + '/SKILL.md', skills), 'utf8').replace(/\r\n/g, '\n');
     assert.ok(content.startsWith('---\nname: ' + name + '\ndescription: '), name);
     assert.ok(catalog.includes('(' + name + '/SKILL.md)'), name);
     assert.match(content, /kriteria lulus/i, name);
