@@ -23,12 +23,27 @@ Pilih satu sumber koordinat dan tetapkan pemilik level serta grid. Cek elevasi, 
 3. **Add-in di Revit menjalankan API.** Antrikan permintaan ke konteks API yang sah, seperti external command atau `ExternalEvent` untuk integrasi modeless. Baca inventaris melalui `FilteredElementCollector`, resolusi tipe/level ke ID Revit, konversikan mm ke satuan internal melalui `UnitUtils`, bentuk line dan buat Basic Wall native dengan `Wall.Create` dalam `Transaction`. Untuk pemrosesan headless, APS Automation for Revit adalah opsi terpisah yang memerlukan setup dan otorisasi proyek. [External Events](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Advanced_Topics/Revit_API_Revit_API_Developers_Guide_Advanced_Topics_External_Events_html.html) · [Transactions](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Basic_Interaction_with_Revit_Elements/Revit_API_Revit_API_Developers_Guide_Basic_Interaction_with_Revit_Elements_Transactions_html.html) · [Wall.Create](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/0ce4c555-4cee-f5fd-2e84-43cacf34ac5c.htm) · [APS Automation API](https://aps.autodesk.com/en/docs/design-automation/v3/overview)
 4. **Baca balik dan periksa.** Cocokkan centerline, tipe, level, offset, tinggi, orientasi yang diperlukan, jumlah dan UniqueId. Kendalikan join otomatis dan cek elemen di luar batch. Jalankan QA sebelum commit dan periksa status transaksi. Simpan sebagai RVT keluaran baru setelah commit dan QA. Jika save gagal, catat hasil commit dan save secara terpisah, lalu periksa model/receipt sebelum retry.
 
+### Pemeriksaan spesifikasi gambar dan RKS
+
+Untuk setiap dinding, minta acuan dari denah, detail, legend, schedule dan RKS yang berlaku. `requirements` membawa sisi lapisan pertama relatif terhadap arah centerline, susunan lapisan dari sisi tersebut ke sisi lain, serta parameter wajib menurut profil proyek. Cantumkan ID, revisi dan locator untuk setiap nilai. Host memeriksa kecukupan dan konsistensi sumber, lalu pemilik proyek mengklarifikasi konflik antardokumen.
+
+| Pemeriksaan | Syarat untuk diteruskan |
+| --- | --- |
+| Geometri dan sisi | Posisi, level, tipe, tebal dan orientasi lapisan sesuai bukti. Sisi kiri/kanan mengacu ke arah centerline yang dikirim. |
+| Material | Urutan, fungsi dan tebal setiap lapisan cocok dengan tipe native. Kode material dipetakan ke identitas Material di dokumen. Properti material yang disyaratkan, seperti grade atau densitas, diperiksa terhadap data Material yang diinventarisasi. |
+| Parameter tipe | Cocokkan nilai pada tipe yang sudah disetujui. Bila berbeda, tahan batch untuk pemilihan/penyiapan tipe melalui review. Perubahan tipe memiliki dampak ke semua instans yang memakai tipe tersebut. |
+| Parameter instans | Periksa definisi, scope, jenis data, satuan, nilai dan izin tulis per elemen. Saat uji native, resolusi parameter lewat ID bawaan atau GUID shared parameter dan periksa `StorageType` serta `IsReadOnly`. |
+
+Untuk Basic Wall pilot, baca `GetCompoundStructure().GetLayers()` dari tipe, lalu cek urutan, fungsi, `MaterialId` dan lebar lapisannya. Inventarisasi properti material yang dibutuhkan dan baca parameter tipe serta instans dari dokumen. Adapter menormalisasi satuan dan presisi sebelum mengirim hasil baca balik. [Autodesk CompoundStructure](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Revit_Geometric_Elements/Walls_Floors_Ceilings_Roofs_and_Openings/Revit_API_Revit_API_Developers_Guide_Revit_Geometric_Elements_Walls_Floors_Ceilings_Roofs_and_Openings_CompoundStructure_html.html) · [Autodesk Parameter API](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/333ff41b-e6a7-d959-60bf-c3bfae495581.htm)
+
 ### Kontrak adapter pilot
 
 [Planner](../src/revit-wall-batch.mjs) menerima fakta gambar yang sudah ditranskripsi, daftar revisi resmi dan inventaris host. Cakupan pilot adalah partisi nonstruktural lurus, centerline, satu level, tipe yang sudah ada dan satu salinan kerja ARS/INT. Sumbu dan datum vertikal input harus sudah cocok dengan model. Offset dasar dihitung sebagai elevasi dasar bukti dikurangi elevasi level. Add-in harus memeriksa elevasi dasar setelah pembuatan agar offset diterapkan tepat satu kali.
 
 - `prepareRevitWallBatch` memeriksa cakupan, Tahap 0, fakta/revisi, salinan model dan tipe native. Host menyimpan payload pratinjau, `evidenceRevision` yang mewakili snapshot bukti proyek, dan ID digest. `verifyWallEvidence` memeriksa seluruh fakta per elemen, termasuk bukti RKS, garis lokasi, datum dan keputusan terkait.
+- Snapshot host menyediakan `requiredParameterKeys`, `parameterBindings` serta katalog dan properti `materials`. Rujukan kebutuhan menunjuk `{kind, id, revision, locator}`, dengan `kind` berupa `drawing` atau `specification`. Salah satu sisi lapisan pertama (`left`/`right`) dan seluruh lapisan wajib memiliki rujukan. Gunakan `unit: null` untuk parameter tanpa satuan. `materialProperties` memuat properti yang benar-benar disyaratkan, menggunakan kunci dengan arti/satuan yang telah dikonfigurasi, misalnya `densityKgM3`. Tipe dengan lapisan vertikal/variabel berada di luar pilot.
 - `applyApprovedRevitWallBatch` memeriksa ID dan persetujuan yang diambil dari penyimpanan host. `commitWallBatch` milik add-in harus memakai snapshot yang mendeteksi perubahan tersimpan maupun yang belum disimpan, serta memverifikasi ulang izin/revisi sumber, resolusi level/tipe, konflik geometris, kepemilikan salinan dan otorisasi pengguna. Serialisasikan batch per dokumen. Gunakan satu transaksi yang dapat di-rollback saat QA gagal dan simpan receipt berdasarkan ID batch, versi model, kunci elemen dan UniqueId. Pada hasil tidak pasti, periksa receipt atau inventaris sebelum retry.
+- Jalankan pemeriksaan setara [`reviewRevitWallReadback`](../src/revit-wall-specification.mjs) di adapter sebelum commit, dengan data yang benar-benar dibaca dari Revit. Perbedaan tipe/instans, material, sisi pemasangan atau geometri menghentikan seluruh batch. Persetujuan pratinjau lama memerlukan pratinjau dan review ulang dengan skema yang mencakup spesifikasi.
 - Gunakan handler dan tes terpisah untuk perluasan. STR perlu keputusan tipe, level dan kebutuhan analitis yang disetujui. MEP perlu sistem, connector, elevasi, slope dan fitting sesuai lingkup. INT perlu bukti lokasi, orientasi, host dan batas kepemilikan terhadap ARS.
 
 ## Menjaga RVT tetap efektif
@@ -44,8 +59,10 @@ node examples/revit-wall-batch.mjs
 node examples/revit-wall-batch.mjs conflict
 node examples/revit-wall-batch.mjs stale
 node examples/revit-wall-batch.mjs rollback
+node examples/revit-wall-batch.mjs material-mismatch
+node examples/revit-wall-batch.mjs parameter-mismatch
 node examples/revit-wall-batch.mjs slow
 node --test
 ```
 
-Contoh memakai dua partisi sintetis dan adapter simulasi. Laporan [performa](../src/revit-performance.mjs) memakai pengukuran sintetis, termasuk skenario file di bawah batas ukuran yang tetap terlalu lambat dibuka. Add-in native, server MCP, impor data langsung, keluaran RVT dan benchmark Revit belum tersedia pada pilot.
+Contoh memakai dua partisi sintetis dan adapter simulasi. Tiap partisi memiliki tiga lapisan (12,5 + 75 + 12,5 mm), sifat material yang dipersyaratkan, rating tipe 60 menit, dan tanda instans dari denah. Nilai ini berasal dari bukti sintetis. Laporan [performa](../src/revit-performance.mjs) memakai pengukuran sintetis. Add-in native, server MCP, impor data langsung, keluaran RVT dan benchmark Revit belum tersedia pada pilot.

@@ -1,11 +1,12 @@
 import { createHash } from 'node:crypto';
-import { isDeepStrictEqual } from 'node:util';
 import { planStraightWall } from './drawing-to-3d.mjs';
+import { resolveWallSpecification, reviewRevitWallReadback } from './revit-wall-specification.mjs';
 
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 const blocked = (reason, details = {}) => ({ status: 'blocked', reason, ...details, operations: [] });
 const scopeFields = ['projectId', 'scopeId', 'purpose'];
+const schemaVersion = 2;
 const isScope = scope => scopeFields.every(field => hasText(scope?.[field]));
 const sameScope = (a, b) => scopeFields.every(field => a?.[field] === b?.[field]);
 const revisionKey = ({ sheet, revision }) => JSON.stringify([sheet, revision]);
@@ -49,6 +50,11 @@ export async function prepareRevitWallBatch(request, host) {
   if (!uniqueBy(walls, 'key') || walls.some(wall => !hasText(wall?.key))) return blocked('wall_keys_missing_or_duplicate');
 
   const registered = new Set(snapshot.currentSheets.map(revisionKey));
+  const isCurrentSpecification = source => snapshot.currentSpecifications.some(ref =>
+    ref?.id === source.id && ref.revision === source.revision);
+  const sourceIsCurrent = source => [source?.id, source?.revision, source?.locator].every(hasText) &&
+    ((source.kind === 'drawing' && registered.has(revisionKey({ sheet: source.id, revision: source.revision }))) ||
+      (source.kind === 'specification' && isCurrentSpecification(source)));
   const seenPositions = new Set();
   const operations = [];
   const unchanged = [];
@@ -58,7 +64,7 @@ export async function prepareRevitWallBatch(request, host) {
         wall.locationLine !== 'wall_centerline' || !Array.isArray(wall.views) || !wall.views.length ||
         wall.views.some(view => !view || view.frame !== model.frame || !registered.has(revisionKey(view))) ||
         ![specification?.id, specification?.revision, specification?.locator].every(hasText) ||
-        !snapshot.currentSpecifications.some(ref => ref?.id === specification.id && ref.revision === specification.revision) ||
+        !isCurrentSpecification(specification) ||
         await host.verifyWallEvidence({ context: scope, modelId, wall }) !== true) {
       return blocked('wall_scope_or_evidence_unverified', { wallKey: wall.key });
     }
@@ -81,13 +87,21 @@ export async function prepareRevitWallBatch(request, host) {
     if (![...start, ...end, geometry.baseOffsetMm, geometry.heightMm, geometry.widthMm].every(finite)) {
       return blocked('native_wall_dimensions_unverified', { wallKey: wall.key });
     }
+    const specificationChecks = resolveWallSpecification(wall.requirements, snapshot, resolvedType, width, sourceIsCurrent);
+    if (specificationChecks.reason) {
+      return blocked(specificationChecks.reason, { wallKey: wall.key, issues: specificationChecks.issues });
+    }
+    const { id, revision, locator } = specification;
+    const operation = { action: 'wall.create', key: wall.key, structural: false, geometry, evidence: proposal.evidence,
+      specification: { id, revision, locator }, specificationChecks };
     const position = centersKey(geometry);
     if (seenPositions.has(position)) return blocked('duplicate_wall_centerline', { wallKey: wall.key });
     seenPositions.add(position);
     const existing = snapshot.existingWalls.find(item => item?.key === wall.key);
     if (existing) {
-      if (!hasText(existing.uniqueId) || !isDeepStrictEqual(existing.geometry, geometry)) {
-        return blocked('existing_wall_requires_review', { wallKey: wall.key });
+      const check = reviewRevitWallReadback(operation, existing);
+      if (check.status !== 'qa_passed') {
+        return blocked('existing_wall_requires_review', { wallKey: wall.key, issues: check.issues });
       }
       unchanged.push({ key: wall.key, uniqueId: existing.uniqueId });
       continue;
@@ -95,12 +109,11 @@ export async function prepareRevitWallBatch(request, host) {
     if (snapshot.existingWalls.some(item => item?.geometry && centersKey(item.geometry) === position)) {
       return blocked('wall_centerline_already_occupied', { wallKey: wall.key });
     }
-    const { id, revision, locator } = specification;
-    operations.push({ action: 'wall.create', key: wall.key, structural: false, geometry, evidence: proposal.evidence,
-      specification: { id, revision, locator } });
+    operations.push(operation);
   }
 
   const payload = {
+    schemaVersion,
     context: scope,
     evidenceRevision: snapshot.evidenceRevision,
     model: { id: modelId, revision: model.revision, revitBuild: model.revitBuild,
@@ -126,9 +139,11 @@ export async function applyApprovedRevitWallBatch(request, host) {
     return blocked('model_scope_not_authorized');
   }
   const approved = await host.loadApprovedBatch({ context: scope, modelId, id, approvalId });
-  if (!approved || approved.model?.id !== modelId || !sameScope(approved.context, scope) || batchId(approved) !== id ||
+  if (approved?.schemaVersion !== schemaVersion || approved.model?.id !== modelId ||
+      !sameScope(approved.context, scope) || batchId(approved) !== id ||
       !Array.isArray(approved.operations) || !approved.operations.length ||
-      approved.operations.some(operation => operation?.action !== 'wall.create' || operation.structural !== false)) {
+      approved.operations.some(operation => operation?.action !== 'wall.create' || operation.structural !== false ||
+        !operation.specificationChecks)) {
     return blocked('approval_or_batch_not_verified');
   }
   // This response is issued by the adapter after it proves a committed,

@@ -2,30 +2,68 @@ import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { applyApprovedRevitWallBatch, prepareRevitWallBatch } from '../src/revit-wall-batch.mjs';
 import { reviewRevitPerformance } from '../src/revit-performance.mjs';
+import { reviewRevitWallReadback } from '../src/revit-wall-specification.mjs';
 
-export function revitBatchFixture({ conflict = false, rollback = false } = {}) {
+export function revitBatchFixture({ conflict = false, readbackFault } = {}) {
   const context = { projectId: 'DEMO-TOWER', scopeId: 'LEVEL02-ZONEA', purpose: '3D fit-out P1' };
   const level = { code: 'L02', uniqueId: 'DEMO-LEVEL-02', elevationMm: 3400 };
   const model = { id: 'DEMO-ARS-COPY', revitBuild: '2026-fixture', revision: '08', level,
     discipline: 'ARS', frame: 'DEMO-GRID-A', coordinatesAligned: true, workingCopy: true };
   const currentSheets = ['ARS-101', 'ARS-201', 'ARS-202', 'ARS-301'].map(sheet => ({ sheet, revision: '02' }));
   const currentSpecifications = [{ id: 'RKS-09', revision: '01' }];
+  const layers = [
+    { materialCode: 'GYP-A', function: 'finish1', thicknessMm: 12.5, materialProperties: { gradeCode: 'GYP-A' } },
+    { materialCode: 'INS-75', function: 'insulation', thicknessMm: 75, materialProperties: { densityKgM3: 40 } },
+    { materialCode: 'GYP-B', function: 'finish2', thicknessMm: 12.5, materialProperties: { gradeCode: 'GYP-B' } },
+  ];
+  const materials = layers.map(({ materialCode: code, materialProperties }) =>
+    ({ code, uniqueId: 'DEMO-MAT-' + code, properties: { ...materialProperties } }));
+  const parameterBindings = [
+    { key: 'assembly_code', definitionId: 'DEMO-TYPE-ASSEMBLY', scope: 'type', kind: 'text', unit: null },
+    { key: 'fire_rating', definitionId: 'DEMO-TYPE-FIRE-RATING', scope: 'type', kind: 'integer', unit: 'min' },
+    { key: 'element_mark', definitionId: 'DEMO-WALL-MARK', scope: 'instance', kind: 'text', unit: null, writable: true },
+  ];
+  const typeValues = ['P1', 60];
   const snapshot = { context, model, projectUnderstanding: 'ready_to_plan', evidenceRevision: 'PACKAGE-02', maxBatchSize: 4,
-    wallTypes: [{ code: 'P1-100', uniqueId: 'DEMO-WALL-TYPE', widthMm: 100, kind: 'basic' }],
-    currentSheets, currentSpecifications, existingWalls: [] };
+    wallTypes: [{ code: 'P1-100', uniqueId: 'DEMO-WALL-TYPE', widthMm: 100, kind: 'basic', simpleAssembly: true,
+      layers: layers.map(({ materialCode, materialProperties, ...layer }) => ({
+        ...layer, materialId: materials.find(material => material.code === materialCode).uniqueId,
+      })),
+      parameters: parameterBindings.slice(0, 2).map(({ definitionId, scope, kind, unit }, index) =>
+        ({ definitionId, scope, kind, unit, value: typeValues[index] })),
+    }],
+    currentSheets, currentSpecifications, existingWalls: [], materials, parameterBindings,
+    requiredParameterKeys: parameterBindings.map(binding => binding.key) };
 
   function partition(key, y) {
     const observation = (kind, index, detail, fields) => ({
       ...currentSheets[index], kind, frame: model.frame, units: 'mm',
       observations: Object.entries(fields).map(([field, value]) => ({ wall: key, field, value, detail })),
     });
-    return { key, kind: 'nonstructural_partition', level: level.code, locationLine: 'wall_centerline',
-      specification: { ...currentSpecifications[0], locator: 'Partisi P1 §2' }, views: [
-      observation('plan', 0, '2/ARS-101', { start: [0, y], end: [3200, y] }),
-      observation('section', 1, 'A/ARS-201', { base: 3500, top: 6200 }),
-      observation('elevation', 2, '1/ARS-202', { top: conflict ? 6250 : 6200 }),
-      observation('detail', 3, '5/ARS-301', { type: 'P1-100', width: 100 }),
-    ] };
+    const drawingRef = (index, locator) => ({
+      kind: 'drawing', id: currentSheets[index].sheet, revision: currentSheets[index].revision, locator,
+    });
+    const detail = drawingRef(3, '5/ARS-301');
+    const specification = { ...currentSpecifications[0], locator: 'Partisi P1 §2' };
+    const specRef = { kind: 'specification', ...specification };
+    return {
+      key, kind: 'nonstructural_partition', level: level.code, locationLine: 'wall_centerline', specification,
+      views: [
+        observation('plan', 0, '2/ARS-101', { start: [0, y], end: [3200, y] }),
+        observation('section', 1, 'A/ARS-201', { base: 3500, top: 6200 }),
+        observation('elevation', 2, '1/ARS-202', { top: conflict ? 6250 : 6200 }),
+        observation('detail', 3, detail.locator, { type: 'P1-100', width: 100 }),
+      ],
+      requirements: {
+        exteriorSide: { value: 'left', sources: [drawingRef(0, '2/ARS-101 / panah sisi A'), detail] },
+        layers: layers.map(layer => ({ ...layer, materialProperties: { ...layer.materialProperties }, sources: [detail, specRef] })),
+        parameters: [
+          { key: 'assembly_code', value: 'P1', unit: null, sources: [detail] },
+          { key: 'fire_rating', value: 60, unit: 'min', sources: [detail, specRef] },
+          { key: 'element_mark', value: key, unit: null, sources: [drawingRef(0, '2/ARS-101 / tag ' + key)] },
+        ],
+      },
+    };
   }
 
   const walls = [partition('P1-A', 0), partition('P1-B', 4500)];
@@ -50,9 +88,17 @@ export function revitBatchFixture({ conflict = false, rollback = false } = {}) {
       if (model.revision !== batch.model.revision || model.workingCopy !== true) return stopped('model_snapshot_changed');
       const sources = batch.operations.flatMap(operation => Object.values(operation.evidence).flat());
       const specifications = batch.operations.map(operation => operation.specification);
+      const requirementSources = batch.operations.flatMap(({ specificationChecks: checks }) => [
+        ...checks.exteriorSide.sources, ...checks.layers.flatMap(layer => layer.sources),
+        ...checks.parameters.flatMap(parameter => parameter.sources),
+      ]);
+      const currentDocument = (registry, ref) => registry.some(document => document.id === ref.id &&
+        document.revision === ref.revision);
       if (snapshot.evidenceRevision !== batch.evidenceRevision ||
           sources.some(ref => !currentSheets.some(sheet => sheet.sheet === ref.sheet && sheet.revision === ref.revision)) ||
-          specifications.some(spec => !currentSpecifications.some(ref => ref.id === spec.id && ref.revision === spec.revision))) {
+          specifications.some(spec => !currentDocument(currentSpecifications, spec)) ||
+          requirementSources.some(ref => ref.kind === 'specification' ? !currentDocument(currentSpecifications, ref)
+            : !currentSheets.some(sheet => sheet.sheet === ref.id && sheet.revision === ref.revision))) {
         return stopped('source_revision_changed');
       }
       // Simulate staging native writes and read-back checks before committing.
@@ -60,10 +106,27 @@ export function revitBatchFixture({ conflict = false, rollback = false } = {}) {
       const created = [];
       for (const operation of batch.operations) {
         if (staged.some(wall => wall.key === operation.key)) return stopped('existing_wall_requires_review');
-        const uniqueId = 'DEMO-CREATED-' + operation.key;
-        staged.push({ key: operation.key, uniqueId, geometry: structuredClone(operation.geometry) });
-        if (rollback && created.length) return { status: 'rolled_back', reason: 'qa_failed', applied: [] };
-        created.push({ key: operation.key, uniqueId });
+        const { key, geometry, structural, specificationChecks: checks } = operation;
+        const wallType = snapshot.wallTypes.find(type => type.uniqueId === geometry.typeId);
+        if (!wallType) return stopped('model_snapshot_changed');
+        const actual = { key, uniqueId: 'DEMO-CREATED-' + key, structural, geometry: structuredClone(geometry),
+          exteriorSide: checks.exteriorSide.value, layers: structuredClone(wallType.layers),
+          materials: structuredClone(materials.filter(material => wallType.layers.some(layer => layer.materialId === material.uniqueId))),
+          parameters: [...structuredClone(wallType.parameters), ...checks.parameters
+            .filter(parameter => parameter.scope === 'instance')
+            .map(({ definitionId, scope, kind, unit, value }) => ({ definitionId, scope, kind, unit, value }))],
+        };
+        if (created.length && readbackFault === 'geometry') actual.geometry.heightMm += 5;
+        if (created.length && readbackFault === 'material') actual.layers[0].materialId = 'DEMO-MAT-SUBSTITUTED';
+        if (created.length && readbackFault === 'material_property') actual.materials[1].properties.densityKgM3 = 20;
+        if (created.length && readbackFault === 'orientation') actual.exteriorSide = 'right';
+        if (created.length && readbackFault === 'parameter') actual.parameters.find(value => value.scope === 'instance').value = 'DEFAULT';
+        const review = reviewRevitWallReadback(operation, actual);
+        if (review.status !== 'qa_passed') {
+          return { status: 'rolled_back', reason: 'qa_failed', wallKey: key, issues: review.issues, applied: [] };
+        }
+        staged.push(actual);
+        created.push(actual);
       }
       snapshot.existingWalls = staged;
       model.revision = String(Number(model.revision) + 1).padStart(2, '0');
@@ -97,8 +160,11 @@ export function sampleMeasurements() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const scenario = process.argv[2] ?? 'complete';
-  if (!['complete', 'conflict', 'stale', 'rollback', 'slow'].includes(scenario)) throw new Error('Skenario tidak dikenal');
-  const fixture = revitBatchFixture({ conflict: scenario === 'conflict', rollback: scenario === 'rollback' });
+  if (!['complete', 'conflict', 'stale', 'rollback', 'slow', 'material-mismatch', 'parameter-mismatch'].includes(scenario)) {
+    throw new Error('Skenario tidak dikenal');
+  }
+  const faults = { rollback: 'geometry', 'material-mismatch': 'material', 'parameter-mismatch': 'parameter' };
+  const fixture = revitBatchFixture({ conflict: scenario === 'conflict', readbackFault: faults[scenario] });
   const { input, host } = fixture;
   const preview = await prepareRevitWallBatch(input, host);
   const result = { simulated: true, preview };

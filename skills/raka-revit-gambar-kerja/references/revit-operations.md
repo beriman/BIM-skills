@@ -2,6 +2,8 @@
 
 Lihat [workflow batch 3D](../../../workflows/revit-3d.md) untuk pembagian model, kontrak adapter MCP/API, dan pemeriksaan ukuran serta performa.
 
+Status `proposal_only` dari planner gambar mencakup fakta geometri yang diperiksa. Gunakan pemeriksaan spesifikasi pada workflow batch 3D untuk memverifikasi orientasi, lapisan material, serta parameter tipe dan instans sebelum membuat dinding di Revit.
+
 Alur ini memisahkan fakta gambar, intent geometri netral, lalu adapter. Pilot hanya satu partisi lurus, dua titik denah, satu level, satu tipe yang sudah ada, tanpa bukaan, join yang disengaja, dinding miring, atau penciptaan level dan tipe. Jika scope bergeser, perluas tes sebelum menambah kemampuan.
 
 | Tujuan | Operasi di Revit | API yang diperiksa adapter |

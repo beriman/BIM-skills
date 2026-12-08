@@ -30,6 +30,15 @@ test('Revit batch CLI creates two synthetic walls once and reuses their receipts
   assert.equal(result.preview.payload.evidenceRevision, 'PACKAGE-02');
   assert.equal(result.execution.status, 'committed');
   assert.equal(result.execution.applied.length, 2);
+  const actual = result.execution.applied[0];
+  assert.deepEqual(actual.layers.map(layer => layer.thicknessMm), [12.5, 75, 12.5]);
+  assert.deepEqual(actual.layers.map(layer => layer.materialId), ['DEMO-MAT-GYP-A', 'DEMO-MAT-INS-75', 'DEMO-MAT-GYP-B']);
+  assert.equal(actual.exteriorSide, 'left');
+  assert.deepEqual(actual.materials[1].properties, { densityKgM3: 40 });
+  assert.deepEqual(actual.parameters.map(({ scope, unit, value }) => [scope, unit, value]), [
+    ['type', null, 'P1'], ['type', 'min', 60], ['instance', null, 'P1-A'],
+  ]);
+  assert.equal(result.preview.payload.operations[0].specificationChecks.layers[0].sources[0].locator, '5/ARS-301');
   assert.equal(result.repeat.status, 'already_applied');
   assert.deepEqual(result.repeat.applied, result.execution.applied);
   assert.equal(result.replan.status, 'no_changes');
@@ -47,14 +56,82 @@ test('Revit batch CLI blocks conflicting evidence and stale target snapshots', (
 });
 
 test('a failed read-back rolls back all staged creations in the simulator', async () => {
-  const fixture = revitBatchFixture({ rollback: true });
-  const plan = await preview(fixture);
-  const request = fixture.approve(plan);
-  const result = await applyApprovedRevitWallBatch(request, fixture.host);
-  assert.equal(result.status, 'rolled_back');
-  assert.deepEqual(result.applied, []);
-  assert.deepEqual(fixture.snapshot.existingWalls, []);
-  assert.equal(fixture.snapshot.model.revision, plan.payload.model.revision);
+  for (const [readbackFault, field] of [
+    ['geometry', 'geometry'], ['material', 'layers'], ['material_property', 'materialProperties'],
+    ['orientation', 'exteriorSide'], ['parameter', 'parameters'],
+  ]) {
+    const fixture = revitBatchFixture({ readbackFault });
+    const plan = await preview(fixture);
+    const request = fixture.approve(plan);
+    const result = await applyApprovedRevitWallBatch(request, fixture.host);
+    assert.equal(result.status, 'rolled_back');
+    assert.ok(result.issues.some(issue => issue.field === field));
+    assert.deepEqual(result.applied, []);
+    assert.deepEqual(fixture.snapshot.existingWalls, []);
+    assert.equal(fixture.snapshot.model.revision, plan.payload.model.revision);
+  }
+});
+
+test('the CLI stops on a material or parameter mismatch after creation', () => {
+  for (const [scenario, field] of [['material-mismatch', 'layers'], ['parameter-mismatch', 'parameters']]) {
+    const result = cli(scenario, 1);
+    assert.equal(result.execution.status, 'rolled_back');
+    assert.ok(result.execution.issues.some(issue => issue.field === field));
+    assert.deepEqual(result.execution.applied, []);
+  }
+});
+
+test('the preview rejects an equal-width assembly with different layers or material properties', async () => {
+  const material = revitBatchFixture();
+  material.snapshot.materials[1].properties.densityKgM3 = 20;
+  assert.equal((await preview(material)).reason, 'native_wall_material_properties_do_not_match');
+  const layered = revitBatchFixture();
+  layered.snapshot.wallTypes[0].layers.reverse();
+  assert.equal((await preview(layered)).reason, 'native_wall_layers_do_not_match');
+  const unresolved = revitBatchFixture();
+  unresolved.snapshot.materials.shift();
+  assert.equal((await preview(unresolved)).reason, 'wall_material_unverified');
+});
+
+test('a proposed material substitution still needs evidence from the project sources', async () => {
+  const fixture = revitBatchFixture();
+  const layer = fixture.input.walls[0].requirements.layers[0];
+  layer.materialCode = 'GYP-B';
+  layer.materialProperties = { gradeCode: 'GYP-B' };
+  fixture.snapshot.wallTypes[0].layers[0].materialId = 'DEMO-MAT-GYP-B';
+  const result = await preview(fixture);
+  assert.equal(result.reason, 'wall_scope_or_evidence_unverified');
+  assert.deepEqual(result.operations, []);
+});
+
+test('missing parameters, wrong units, stale evidence and a read-only binding block the preview', async () => {
+  for (const [change, reason] of [
+    [fixture => { fixture.input.walls[0].requirements.parameters.pop(); }, 'wall_required_parameter_missing'],
+    [fixture => { fixture.input.walls[0].requirements.parameters[1].unit = 'h'; }, 'wall_parameter_binding_or_evidence_unverified'],
+    [fixture => {
+      const sources = fixture.input.walls[0].requirements.parameters[0].sources;
+      sources[0] = { ...sources[0], revision: '01' };
+    }, 'wall_parameter_binding_or_evidence_unverified'],
+    [fixture => { fixture.snapshot.parameterBindings[2].writable = false; }, 'wall_parameter_binding_or_evidence_unverified'],
+    [fixture => { fixture.snapshot.wallTypes[0].parameters[1].value = 30; }, 'native_type_parameter_does_not_match'],
+  ]) {
+    const fixture = revitBatchFixture();
+    fixture.host.verifyWallEvidence = () => true; // Exercise adapter gates even after an upstream evidence check.
+    change(fixture);
+    const result = await preview(fixture);
+    assert.equal(result.reason, reason);
+    assert.deepEqual(result.operations, []);
+  }
+});
+
+test('an existing wall with matching geometry and a different parameter needs review', async () => {
+  const fixture = revitBatchFixture();
+  const request = fixture.approve(await preview(fixture));
+  assert.equal((await applyApprovedRevitWallBatch(request, fixture.host)).status, 'committed');
+  fixture.snapshot.existingWalls[0].parameters.find(row => row.scope === 'instance').value = 'WRONG';
+  const report = await preview(fixture);
+  assert.equal(report.reason, 'existing_wall_requires_review');
+  assert.deepEqual(report.issues, [{ field: 'parameters', key: 'element_mark' }]);
 });
 
 test('approval and digest are checked before invoking the write adapter', async () => {
