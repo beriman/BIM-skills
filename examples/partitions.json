@@ -1,0 +1,9 @@
+{
+  "frame": "GRID-A",
+  "units": "mm",
+  "walls": [
+    { "wall": "P1", "type": "P-120", "start": [0, 0], "end": [4800, 0], "width": 120, "base": 3400, "top": 6100 },
+    { "wall": "P2", "type": "P-120", "start": [60, 60], "end": [60, 3260], "width": 120, "base": 3400, "top": 6100 },
+    { "wall": "P3", "type": "P-120", "start": [4740, 60], "end": [4740, 2460], "width": 120, "base": 3400, "top": 6100 }
+  ]
+}

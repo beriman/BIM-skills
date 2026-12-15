@@ -8,6 +8,8 @@
 | Kuantitas | Model terkoordinasi → takeoff | Cantumkan aturan ukur, pengecualian, sampel pemeriksaan dan revisi sumber. |
 | Serah terima | Paket bukti → siap diserahkan | Paket persis merujuk bukti terdahulu dan diperiksa manusia; workflow tidak mengirim apa pun. |
 
+Pada tahap model, gunakan [alur 2D dan 3D](gambar-2d-3d.md) untuk meninjau posisi dan tebal dinding pada denah, lalu periksa elevasi model. Draf lokal tetap perlu melalui QA dan pemeriksaan sumber yang berlaku sebelum dipakai sebagai bukti penyerahan.
+
 ## Pakai dengan LLM atau harness sendiri
 
 - Di chat: berikan manifest JSON, skill yang dirujuk, dan bukti proyek yang boleh dibaca. Minta satu keluaran per tahap; tandai yang kurang. Ini mode panduan, bukan pengganti pemeriksaan.

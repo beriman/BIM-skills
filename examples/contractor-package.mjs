@@ -2,7 +2,7 @@ import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { evaluateContractorWorkflow } from '../src/contractor-workflow.mjs';
 
-export const scenarios = ['complete', 'wrong-revision', 'boq-mismatch', 'spec-conflict',
+export const scenarios = ['complete', '2d-only', 'wrong-revision', 'boq-mismatch', 'spec-conflict',
   'incomplete-tidp', 'midp-mismatch', 'missing-prerequisite'];
 
 export function syntheticPackage(scenario = 'complete') {
@@ -25,6 +25,12 @@ export function syntheticPackage(scenario = 'complete') {
   const section = add('section', 'ARS-201', 'A/ARS-201', 'Elevasi dasar dan atas', designer);
   const elevation = add('elevation', 'ARS-202', '1/ARS-202', 'Cek tinggi pada tampak', designer);
   const detail = add('detail', 'ARS-301', '5/ARS-301', 'Tipe serta tebal partisi', designer);
+  if (scenario === '2d-only') {
+    delete documents.section;
+    delete documents.elevation;
+    metadata.delete(section.id);
+    metadata.delete(elevation.id);
+  }
   const contract = add('contract', 'KON-01', 'Pasal contoh 4', 'Ruang lingkup dan prosedur klarifikasi', owner);
   const addendum = add('addendum', 'AD-01', 'Butir contoh 2', 'Ketentuan urutan dokumen paket ini', owner);
   const boq = add('boq', 'BQ-01', 'Butir AR-014', 'Kuantitas dan nilai kontrak sintetis', 'QS proyek');
@@ -43,7 +49,7 @@ export function syntheticPackage(scenario = 'complete') {
   const facts = [
     ['work_scope', 'Partisi lurus P1 di Zona A', [contract]],
     ['applicable_revision', 'Paket ARS Rev.02', [transmittal]],
-    ['location_and_levels', 'Lantai 02', [section]],
+    ['location_and_levels', 'Lantai 02', [scenario === '2d-only' ? plan : section]],
     ['grid_and_frame', 'GRID-A', [plan]],
     ['units', 'mm', [detail]],
     ['acceptance_criteria', 'Cocokkan sumber, tipe, ukuran dan QA sesuai lingkup P1', [eir]],
@@ -80,6 +86,8 @@ export function syntheticPackage(scenario = 'complete') {
     return { sheet: source.id, revision: source.revision, kind, frame: 'GRID-A', level: 'Lantai 02', units: 'mm',
       observations: Object.entries(fields).map(([field, value]) => ({ wall: 'P1', field, value, detail: source.locator })) };
   }
+  const planView = view(plan, 'plan', { start: [0, 0], end: [3200, 0] });
+  const detailView = view(detail, 'detail', { type: 'P1-100', width: 100 });
 
   const deliverables = {
     TIDP: { expectedTeams: ['ARS', 'KOORD'],
@@ -89,11 +97,12 @@ export function syntheticPackage(scenario = 'complete') {
       { ...row, tidp: { ...planRef, revision: scenario === 'midp-mismatch' ? '00' : planRef.revision } },
       { ...coordinationRow, tidp: coordinationRef },
     ], sources: [bep, eir, schedule] },
+    '2D': { wall: 'P1', sources: [plan, detail, spec], views: structuredClone([planView, detailView]) },
     '3D': { wall: 'P1', sources: [...drawingSources, spec], views: [
-      view(plan, 'plan', { start: [0, 0], end: [3200, 0] }),
+      planView,
       view(section, 'section', { base: 3400, top: 6100 }),
       view(elevation, 'elevation', { top: 6100 }),
-      view(detail, 'detail', { type: 'P1-100', width: 100 }),
+      detailView,
     ] },
     '4D': { baseline: 'BL-L2-R02', sources: [schedule], activities: [
       { id: 'A210', wbs: 'L02.PARTISI', start: '2026-10-16', finish: '2026-10-16', predecessors: [] },
@@ -144,7 +153,9 @@ export function syntheticPackage(scenario = 'complete') {
     },
   };
   const input = structuredClone({ context, documents, precedence, comparisons, profile,
-    understanding: { proposals: facts }, deliverables });
+    understanding: { proposals: facts },
+    deliverables: scenario === '2d-only' ? { '2D': deliverables['2D'] } : deliverables });
+  if (scenario === '2d-only') input.requestedStages = ['2D'];
   if (scenario === 'missing-prerequisite') input.requestedStages = ['4D'];
   return { input, host, memory, metadata };
 }
@@ -152,12 +163,26 @@ export function syntheticPackage(scenario = 'complete') {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
-    options: { stage: { type: 'string' } },
+    options: { stage: { type: 'string' }, out: { type: 'string' } },
   });
   if (positionals.length > 1) throw new Error('Masukkan paling banyak satu skenario');
   const { input, host } = syntheticPackage(positionals[0]);
   if (values.stage !== undefined) input.requestedStages = [values.stage];
   const report = await evaluateContractorWorkflow(input, host);
+  if (values.out !== undefined && report.status === 'ready_for_review') {
+    const plan = report.stages['2D']?.output.proposal.intent;
+    const model = report.stages['3D']?.output.proposal.intent;
+    try {
+      if (!plan && !model) throw new Error('Pilih tahap yang mencakup 2D atau 3D untuk mengekspor gambar.');
+      const { writeWallFiles } = await import('./drawing-2d-3d.mjs');
+      const wall = model ?? plan;
+      const mode = plan && model ? 'both' : plan ? '2D' : '3D';
+      report.export = writeWallFiles(values.out, { frame: wall.frame, units: wall.units, walls: [wall] }, mode);
+    } catch (error) {
+      console.error(error.message);
+      process.exitCode = 1;
+    }
+  }
   console.log(JSON.stringify(report, null, 2));
-  process.exitCode = report.status === 'ready_for_review' ? 0 : 1;
+  if (report.status !== 'ready_for_review') process.exitCode = 1;
 }

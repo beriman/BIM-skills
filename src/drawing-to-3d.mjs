@@ -1,10 +1,10 @@
-// Pilot: reconciles explicitly referenced facts for one straight wall.
+import { hasUnit, mm, wallIntent } from './wall-geometry.mjs';
+export { scaleToMm } from './wall-geometry.mjs';
+
+// Reconcile only the facts needed for the requested representation.
 // Does not read PDF pixels, choose an authoritative revision or edit a model.
 const validText = v => typeof v === 'string' && !!v.trim();
 const numeric = v => typeof v === 'number' && Number.isFinite(v);
-export const scaleToMm = Object.freeze({mm:1,cm:10,m:1000});
-const hasUnit = u => Object.hasOwn(scaleToMm,u);
-const mm = (value, unit) => Number((value * scaleToMm[unit]).toPrecision(12));
 const pair = p => Array.isArray(p) && p.length===2 && p.every(numeric);
 const id = r => JSON.stringify([r?.sheet, r?.revision]);
 const block = (reason, issues=[]) => ({ status:'needs_clarification',reason,issues,operations:[] });
@@ -25,8 +25,18 @@ function majority(options) {
     return {valueMm:JSON.parse(value),support,total:ballots.size,status:'assumption_needs_confirmation'};
 }
 
-export function planStraightWall({ target='revit', published, views, wall, decisions={} }, { canRead, confirmedByUser=()=>false }) {
-  if (!['revit','blender','sketchup'].includes(target)) return block('unsupported_target');
+export function planStraightWall2D(input, host) {
+  return plan(input, host, false);
+}
+
+export function planStraightWall(input, host) {
+  return plan(input, host, true);
+}
+
+function plan(input, host, is3D) {
+  const { target = 'revit', published, views, wall, decisions } = input ?? {};
+  const { canRead, confirmedByUser } = host ?? {};
+  if (is3D && !['revit','blender','sketchup'].includes(target)) return block('unsupported_target');
   const current = Array.isArray(published) ? published : [];
   if (!Array.isArray(views) || typeof canRead!=='function' || !validText(wall)) return block('missing_scope');
   if (current.some(r=>!validText(r?.sheet)||!validText(r?.revision)) ||
@@ -39,7 +49,7 @@ export function planStraightWall({ target='revit', published, views, wall, decis
   }
   const facts = selected.flatMap(v=>(Array.isArray(v.observations)?v.observations:[])
     .filter(o=>o?.wall===wall).map(o=>({ ...o,view:v.kind,unit:o.unit??v.units,source:{sheet:v.sheet,revision:v.revision,detail:o.detail,imageRef:o.imageRef,independentSource:validText(v.independentSource)?v.independentSource:v.sheet} })));
-  const keys=['start','end','base','top','type','width'];
+  const keys=is3D ? ['start','end','base','top','type','width'] : ['start','end','type','width'];
   const expected={start:'plan',end:'plan',base:'section',top:'section',type:'detail',width:'detail'};
   const normalized={},evidence={},issues=[],resolutions={};
   for(const field of keys) {
@@ -56,7 +66,7 @@ export function planStraightWall({ target='revit', published, views, wall, decis
       const token=JSON.stringify([wall,selected[0].frame,field,opts.map(o=>JSON.stringify(o)).sort()]);
       const kind=field==='type'?'type_conflict':'conflict';
       const canShow=opts.every(o=>validText(o.imageRef));
-      const decision=decisions[field];
+      const decision=decisions?.[field];
       let choice;
       if (kind==='conflict' && canShow && decision?.token===token && decision.method==='source') {
         choice=opts.find(o=>o.sheet===decision.sheet&&o.revision===decision.revision&&
@@ -66,7 +76,7 @@ export function planStraightWall({ target='revit', published, views, wall, decis
           hasUnit(decision.unit) && check(decision.value) && validText(decision.reason)) {
         choice=Array.isArray(decision.value)?decision.value.map(n=>mm(n,decision.unit)):mm(decision.value,decision.unit);
       }
-      if(choice===undefined || confirmedByUser({wall,field,token,decision})!==true) {
+      if(choice===undefined || typeof confirmedByUser!=='function' || confirmedByUser({wall,field,token,decision})!==true) {
         issues.push({field,kind,values:opts,token,needsImages:!canShow,
           ...(kind==='conflict'?{recommendation:majority(opts)}:{})});continue;
       }
@@ -76,10 +86,10 @@ export function planStraightWall({ target='revit', published, views, wall, decis
     evidence[field]=rows.map(r=>r.source);
   }
   if (issues.length) return block('drawing_evidence_requires_review',issues);
-  const {start,end,base,top,type,width}=normalized;
-  if (top<=base || width<=0 || start.every((n,i)=>n===end[i])) return block('invalid_geometry');
-  const intent={wall,frame:selected[0].frame,units:'mm',start,end,base,top,
-    height:top-base,type,width,exclusions:['openings','joins','other elements']};
-  return {status:'proposal_only',target,intent,evidence,resolutions,
-    adapter:target==='revit'?'revit.wall.create.preview':target+'.wall.preview',operations:[]};
+  const intent = wallIntent({ ...normalized, wall, frame: selected[0].frame, units: 'mm' }, is3D);
+  if (!intent) return block('invalid_geometry');
+  const proposal = { status: 'proposal_only', intent, evidence, resolutions, operations: [] };
+  if (!is3D) return proposal;
+  return { ...proposal, target,
+    adapter: target === 'revit' ? 'revit.wall.create.preview' : target + '.wall.preview' };
 }

@@ -1,5 +1,5 @@
 import { hasText, inspectContractorPackage } from './contractor-intake.mjs';
-import { blocked, evaluateStage } from './contractor-stages.mjs';
+import { blocked, evaluateStage, sameWallPlan } from './contractor-stages.mjs';
 import manifest from '../workflows/kontraktor-paket-awal.v1.json' with { type: 'json' };
 
 const requiredControls = ['authorizeContext', 'readAuthorizedMetadata', 'evidenceSupports', 'verifyRecord'];
@@ -21,7 +21,9 @@ export async function evaluateContractorWorkflow(input, host) {
     return { ...blocked('project_context_not_authorized'), operations: [] };
   }
 
-  const requested = input.requestedStages ?? stageOrder;
+  const requested = input.requestedStages ?? manifest.stages
+    .filter(({ id, includeByDefaultIfPresent }) => !includeByDefaultIfPresent || Object.hasOwn(input.deliverables ?? {}, id))
+    .map(({ id }) => id);
   if (!Array.isArray(requested) || !requested.length || requested.some(stage => !stageOrder.includes(stage))) {
     return { ...blocked('unknown_or_missing_stage'), operations: [] };
   }
@@ -42,7 +44,7 @@ export async function evaluateContractorWorkflow(input, host) {
       results[stage] = blocked('prerequisite_not_ready', { prerequisite });
     } else if (absent.length) {
       results[stage] = blocked('package_documents_unavailable', { categories: absent });
-    } else if (stage === '3D' && !review.geometryReady) {
+    } else if (['2D', '3D'].includes(stage) && !review.geometryReady) {
       results[stage] = blocked('initial_package_needs_clarification');
     } else if (['TIDP', 'MIDP'].includes(stage) &&
         !['bep', 'eir'].some(category => review.hasCategory(record?.sources, category) && !review.absent([category]).length)) {
@@ -52,6 +54,12 @@ export async function evaluateContractorWorkflow(input, host) {
       results[stage] = blocked('stage_evidence_missing_or_unverified');
     } else {
       results[stage] = await evaluateStage[stage](record, results, review, input.profile);
+      if (stage === '3D' && results['2D']?.status === 'ready_for_review' &&
+          results['3D'].status === 'ready_for_review' &&
+          !sameWallPlan(results['2D'].output.proposal.intent, results['3D'].output.proposal.intent)) {
+        results['2D'] = blocked('drawing_model_geometry_mismatch', { otherStage: '3D' });
+        results['3D'] = blocked('drawing_model_geometry_mismatch', { otherStage: '2D' });
+      }
     }
   }
 
