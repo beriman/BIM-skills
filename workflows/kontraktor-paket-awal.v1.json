@@ -6,6 +6,7 @@
   "stages": [
     { "id": "TIDP", "categories": ["schedule"], "skill": "skills/tidp-task-information-delivery/SKILL.md" },
     { "id": "MIDP", "categories": ["schedule"], "prerequisite": "TIDP", "skill": "skills/midp-master-information-delivery/SKILL.md" },
+    { "id": "2D", "categories": ["plan", "detail", "specification"], "includeByDefaultIfPresent": true, "skill": "skills/bim-2d-gambar-kerja/SKILL.md" },
     { "id": "3D", "categories": ["plan", "section", "elevation", "detail", "specification"], "skill": "skills/raka-revit-gambar-kerja/SKILL.md" },
     { "id": "4D", "categories": ["schedule"], "prerequisite": "3D", "skill": "skills/bim-4d-konstruksi/SKILL.md" },
     { "id": "5D", "categories": ["boq", "specification"], "prerequisite": "3D", "skill": "skills/bim-5d-kuantitas-biaya/SKILL.md" },

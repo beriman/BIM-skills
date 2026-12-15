@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { planStraightWall } from './drawing-to-3d.mjs';
+import { planStraightWall, planStraightWall2D } from './drawing-to-3d.mjs';
 import { drawings, hasText, isDate, key, list } from './contractor-intake.mjs';
 
 export const blocked = (reason, details = {}) => ({ status: 'blocked', reason, ...details });
@@ -46,23 +46,32 @@ function midp(record, results) {
   return ready({ baseline: record.baseline, rows: record.rows, sources: record.sources });
 }
 
-function model(record, intake) {
+function wallProposal(record, intake, kinds, plan) {
   const facts = new Map(intake.intake.understanding.draft.facts.map(fact => [fact.topic, fact.value]));
-  if (!Array.isArray(record.views) || !drawings.every(kind => record.views.some(view => view?.kind === kind)) ||
+  if (!Array.isArray(record.views) || !kinds.every(kind => record.views.some(view => view?.kind === kind)) ||
       record.views.some(view => {
     const ref = { projectId: record.sources[0].projectId, id: view?.sheet, revision: view?.revision };
     const source = record.sources.find(refIn => key(refIn) === key(ref));
     const metadata = intake.sourceFor(source);
-    return !drawings.includes(view?.kind) || metadata?.category !== view.kind ||
+    return !kinds.includes(view?.kind) || metadata?.category !== view.kind ||
       metadata.informationState !== 'Published' ||
       view.frame !== facts.get('grid_and_frame') || view.level !== facts.get('location_and_levels');
   })) {
     return blocked('view_revision_grid_or_level_unverified');
   }
-  const proposal = planStraightWall({ ...record, published: record.views.map(({ sheet, revision }) => ({ sheet, revision })) },
+  const proposal = plan({ ...record, published: record.views.map(({ sheet, revision }) => ({ sheet, revision })) },
     { canRead: ({ sheet, revision }) => record.sources.some(ref => ref.id === sheet && ref.revision === revision) });
   if (proposal.status !== 'proposal_only') return blocked(proposal.reason, { issues: proposal.issues });
-  return ready({ proposal, elementIds: [proposal.intent.wall], sources: record.sources });
+  const output = { proposal, elementIds: [proposal.intent.wall], sources: record.sources };
+  if (plan === planStraightWall2D) output.level = facts.get('location_and_levels');
+  return ready(output);
+}
+
+export function sameWallPlan(a, b) {
+  const samePoint = (first, second) => first[0] === second[0] && first[1] === second[1];
+  return a.wall === b.wall && a.frame === b.frame && a.type === b.type && a.width === b.width &&
+    ((samePoint(a.start, b.start) && samePoint(a.end, b.end)) ||
+     (samePoint(a.start, b.end) && samePoint(a.end, b.start)));
 }
 
 function sequence(record, results) {
@@ -102,8 +111,7 @@ function cost(record, results, intake) {
       !record.sources.some(ref => isDeepStrictEqual(ref, rate.source))) {
     return blocked('quantity_rule_item_or_rate_unverified');
   }
-  const length = Math.hypot(intent.end[0] - intent.start[0], intent.end[1] - intent.start[1]);
-  const quantity = Number((length * intent.height / 1_000_000).toFixed(9));
+  const quantity = Number((intent.length * intent.height / 1_000_000).toFixed(9));
   const delta = Number((quantity - item.quantity).toFixed(9));
   if (Math.abs(delta) > measurement.tolerance) {
     return blocked('boq_quantity_mismatch', { quantity, contractQuantity: item.quantity, delta, unit: item.unit,
@@ -139,7 +147,8 @@ async function attributes(stage, record, results, intake, profile) {
 export const evaluateStage = {
   TIDP: tidp,
   MIDP: midp,
-  '3D': (record, _results, intake) => model(record, intake),
+  '2D': (record, _results, intake) => wallProposal(record, intake, ['plan', 'detail'], planStraightWall2D),
+  '3D': (record, _results, intake) => wallProposal(record, intake, drawings, planStraightWall),
   '4D': sequence,
   '5D': cost,
   '6D': (...args) => attributes('6D', ...args),

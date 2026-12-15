@@ -1,6 +1,6 @@
 ---
 name: bim-kontraktor-paket-awal
-description: Terima, periksa dan catat paket awal kontraktor, lalu siapkan bukti untuk TIDP, MIDP dan penggunaan model 3D sampai 7D sesuai proyek.
+description: Terima, periksa dan catat paket awal kontraktor, lalu siapkan bukti untuk TIDP, MIDP, denah 2D dan penggunaan model 3D sampai 7D sesuai proyek.
 ---
 
 # Penerimaan paket BIM kontraktor
@@ -17,7 +17,7 @@ Gunakan saat kontraktor baru menerima paket atau saat revisi baru dapat mengubah
 
 ## Tahap berikutnya
 
-Gunakan [katalog dalam urutan kerja](../README.md) untuk memilih rute dan memeriksa bukti yang perlu dibawa. Periksa TIDP tiap tim sebelum merangkum MIDP. Untuk 3D, selesaikan pemeriksaan gambar/RKS dan Tahap 0 sebelum menyusun usulan model. Gunakan hasil 3D yang sesuai lingkup sebagai masukan 4D–7D.
+Gunakan [katalog dalam urutan kerja](../README.md) untuk memilih rute dan memeriksa bukti yang perlu dibawa. Periksa TIDP tiap tim sebelum merangkum MIDP. Untuk 2D dan 3D, selesaikan pemeriksaan gambar/RKS dan Tahap 0. Denah 2D dapat ditinjau sebelum elevasi untuk model 3D tersedia. Gunakan hasil 3D yang sesuai lingkup sebagai masukan 4D–7D.
 
 ## Kriteria lulus
 

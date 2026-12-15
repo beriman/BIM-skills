@@ -23,7 +23,7 @@ test('contractor CLI produces traceable outputs for all routes', () => {
   const report = cli('complete', 0);
   const { intake, stages } = report;
   assert.equal(report.status, 'ready_for_review');
-  assert.deepEqual(Object.keys(stages), ['TIDP', 'MIDP', '3D', '4D', '5D', '6D', '7D']);
+  assert.deepEqual(Object.keys(stages), ['TIDP', 'MIDP', '2D', '3D', '4D', '5D', '6D', '7D']);
   assert.ok(Object.values(stages).every(stage => stage.status === 'ready_for_review'));
   assert.ok(intake.register.every(row => row.state === 'current' && row.revision && row.authority && row.issuedOn));
   assert.equal(intake.register.find(row => row.category === 'transmittal').receivedOn, '2026-10-03');
@@ -31,6 +31,7 @@ test('contractor CLI produces traceable outputs for all routes', () => {
   assert.deepEqual(intake.rfis, []);
   assert.equal(stages.TIDP.output.plans.length, 2);
   assert.deepEqual(stages.MIDP.output.rows[1].tidp, { id: 'TIDP-KOORD', revision: '01' });
+  assert.equal(stages['2D'].output.proposal.intent.width, 100);
   assert.equal(stages['3D'].output.proposal.target, 'revit');
   assert.equal(stages['3D'].output.proposal.intent.height, 2700);
   assert.deepEqual(stages['4D'].output.links, [{ elementId: 'P1', activityId: 'A220', wbs: 'L02.PARTISI' }]);
@@ -42,12 +43,42 @@ test('contractor CLI produces traceable outputs for all routes', () => {
   assert.equal(stages['7D'].output.attributes[0].source.id, 'OM-01');
 });
 
+test('contractor CLI prepares a reviewable 2D plan without sections or elevations', () => {
+  const { intake, stages } = cli('2d-only', 0);
+  for (const category of ['section', 'elevation']) {
+    assert.ok(intake.register.some(row => row.category === category && row.state === 'not_received'));
+  }
+  const level = intake.understanding.draft.facts.find(fact => fact.topic === 'location_and_levels');
+  assert.equal(level.sources[0].id, 'ARS-101');
+  assert.deepEqual(Object.keys(stages), ['2D']);
+  const { proposal, level: drawingLevel, sources } = stages['2D'].output;
+  assert.equal(drawingLevel, 'Lantai 02');
+  assert.deepEqual(sources.map(ref => ref.id), ['ARS-101', 'ARS-301', 'RKS-09']);
+  assert.equal(proposal.status, 'proposal_only');
+  assert.equal(proposal.intent.units, 'mm');
+  assert.deepEqual(proposal.intent.footprint, [[0, -50], [3200, -50], [3200, 50], [0, 50]]);
+  assert.equal(proposal.intent.height, undefined);
+  assert.deepEqual(proposal.operations, []);
+});
+
+test('a legacy contractor package defaults to its original stages', async () => {
+  const fixture = syntheticPackage();
+  delete fixture.input.deliverables['2D'];
+  const report = await run(fixture);
+  assert.equal(report.status, 'ready_for_review');
+  assert.deepEqual(Object.keys(report.stages), ['TIDP', 'MIDP', '3D', '4D', '5D', '6D', '7D']);
+  fixture.input.requestedStages = ['2D'];
+  const explicit = await run(fixture);
+  assert.equal(explicit.stages['2D'].reason, 'stage_evidence_missing_or_unverified');
+});
+
 test('contractor CLI holds a stale received drawing revision', () => {
   const report = cli('wrong-revision', 1);
   const plan = report.intake.register.find(row => row.category === 'plan');
   assert.equal(plan.revision, '01');
   assert.equal(plan.state, 'revision_or_status_not_applicable');
   assert.equal(report.intake.understanding.status, 'needs_project_context');
+  assert.equal(report.stages['2D'].reason, 'project_context_incomplete');
   assert.equal(report.stages['3D'].reason, 'project_context_incomplete');
 });
 
@@ -64,6 +95,7 @@ test('contractor CLI records the BoQ variance and holds the estimate', () => {
 
 test('contractor CLI keeps both sides of an RKS and drawing conflict', () => {
   const report = cli('spec-conflict', 1);
+  assert.equal(report.stages['2D'].reason, 'initial_package_needs_clarification');
   assert.equal(report.stages['3D'].reason, 'initial_package_needs_clarification');
   assert.equal(report.stages['4D'].reason, 'prerequisite_not_ready');
   assert.deepEqual(report.intake.comparisons[0].sides.map(side => side.value), ['125 mm', '100 mm']);
@@ -154,6 +186,7 @@ test('the agreement and reviewed RKS coverage cannot be inferred when evidence i
   assert.ok(report.intake.questions.some(issue => issue.reason === 'comparison_evidence_missing'));
   assert.ok(report.intake.register.some(row => row.category === 'decision' && row.state === 'not_received'));
   assert.equal(report.stages.TIDP.status, 'ready_for_review');
+  assert.equal(report.stages['2D'].reason, 'initial_package_needs_clarification');
   assert.equal(report.stages['3D'].reason, 'initial_package_needs_clarification');
 });
 
@@ -167,11 +200,72 @@ test('a selected use must have an evidenced project definition and evidenced att
   assert.equal(stages['7D'].output, undefined);
 });
 
-test('3D does not consume Shared drawings even when authorized for the package review', async () => {
+test('2D and 3D require Published drawings even when Shared drawings are readable', async () => {
   const fixture = syntheticPackage();
   fixture.metadata.get('ARS-101').informationState = 'Shared';
   const { stages } = await run(fixture);
+  assert.equal(stages['2D'].reason, 'view_revision_grid_or_level_unverified');
   assert.equal(stages['3D'].reason, 'view_revision_grid_or_level_unverified');
+});
+
+test('2D rejects unverified plan observations', async () => {
+  const fixture = syntheticPackage();
+  const end = fixture.input.deliverables['2D'].views[0].observations.find(row => row.field === 'end');
+  end.value = [3100, 0];
+  const { stages } = await run(fixture);
+  assert.equal(stages['2D'].reason, 'stage_evidence_missing_or_unverified');
+  assert.equal(stages['3D'].status, 'ready_for_review');
+  assert.equal(stages['5D'].status, 'ready_for_review');
+});
+
+test('2D checks its view revision, frame and level against package evidence', async t => {
+  for (const [field, value] of [['revision', '01'], ['frame', 'GRID-B'], ['level', 'Lantai 03']]) {
+    await t.test(field, async () => {
+      const fixture = syntheticPackage('2d-only');
+      fixture.input.deliverables['2D'].views[0][field] = value;
+      const verify = fixture.host.verifyRecord;
+      fixture.host.verifyRecord = request => request.kind === '2D' || verify(request);
+      const { stages } = await run(fixture);
+      assert.equal(stages['2D'].reason, 'view_revision_grid_or_level_unverified');
+    });
+  }
+});
+
+test('an evidenced 2D and 3D geometry mismatch holds both outputs and dependent stages', async () => {
+  const fixture = syntheticPackage();
+  const end = fixture.input.deliverables['2D'].views[0].observations.find(row => row.field === 'end');
+  end.value = [3100, 0];
+  const verify = fixture.host.verifyRecord;
+  fixture.host.verifyRecord = request => request.kind === '2D' || verify(request);
+  const { status, stages } = await run(fixture);
+  assert.equal(status, 'needs_clarification');
+  for (const id of ['2D', '3D']) {
+    assert.equal(stages[id].reason, 'drawing_model_geometry_mismatch');
+    assert.equal(stages[id].output, undefined);
+  }
+  for (const id of ['4D', '5D', '6D', '7D']) {
+    assert.equal(stages[id].reason, 'prerequisite_not_ready');
+    assert.equal(stages[id].prerequisite, '3D');
+  }
+  fixture.input.requestedStages = ['2D'];
+  const independent = await run(fixture);
+  assert.equal(independent.status, 'ready_for_review');
+  assert.deepEqual(independent.stages['2D'].output.proposal.intent.end, [3100, 0]);
+});
+
+test('joint geometry checks accept equivalent units and reversed centerlines', async () => {
+  const fixture = syntheticPackage();
+  const plan = fixture.input.deliverables['2D'].views[0];
+  plan.units = 'm';
+  plan.observations[0].value = [3.2, 0];
+  plan.observations[1].value = [0, 0];
+  const verify = fixture.host.verifyRecord;
+  fixture.host.verifyRecord = request => request.kind === '2D' || verify(request);
+  fixture.input.requestedStages = ['3D', '2D'];
+  const { status, stages } = await run(fixture);
+  assert.equal(status, 'ready_for_review');
+  assert.equal(stages['2D'].status, 'ready_for_review');
+  assert.equal(stages['3D'].status, 'ready_for_review');
 });
 
 test('3D accepts an evidenced alternate tool while still producing a proposal only', async () => {

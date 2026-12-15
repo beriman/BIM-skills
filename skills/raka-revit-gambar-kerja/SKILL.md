@@ -8,6 +8,8 @@ Versi 0.1 | SOP pilot; belum terpasang pada RAKA atau diuji pada Revit
 
 Pada [workflow kontraktor](../README.md), mulai dari pemeriksaan paket dan Tahap 0. Bawa ID elemen, grid, level, revisi sumber dan hasil QA ke tahap 4D–7D sesuai kebutuhan. Untuk contoh transkripsi, jalankan `node examples/contractor-package.mjs --stage 3D`.
 
+Untuk denah tanpa tinggi, gunakan [skill 2D](../bim-2d-gambar-kerja/SKILL.md). Jika tinggi dan elevasi telah diperiksa, [buat model IFC4, OBJ dan pratinjau SVG](../../workflows/gambar-2d-3d.md) dari sumbu dan tebal yang sama. Cek kembali ID, proyeksi denah dan kedua batas vertikal. Berkas lokal ini tidak melakukan perubahan pada RVT.
+
 ## Tahap 0 · Pelajari proyek dan bentuk memori kerja
 
 Buat sendiri catatan **Pemahaman Proyek** sebelum memodelkan. Tentukan proyek, area/paket dan tujuan kerja. Baca gambar, BEP/protokol, daftar revisi yang berlaku, dan keputusan yang diizinkan untuk tujuan tersebut. Jangan baca atau menyimpan bahan proyek lain. Ulangi pencarian terarah sampai ruang lingkup, revisi yang benar, lokasi/lantai, grid dan koordinat, satuan, serta kriteria pemeriksaan cukup jelas untuk tugas itu. Untuk kebutuhan khusus, tambah butir wajib seperti tipe, host, batas detail dan aturan koordinasi.

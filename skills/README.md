@@ -7,13 +7,14 @@ Gunakan urutan ini untuk menyiapkan paket dan meninjau hasil setiap tahap. Mulai
 | 0 | [Penerimaan paket dan Pemahaman Proyek](bim-kontraktor-paket-awal/SKILL.md) | Register berlaku, ruang lingkup, keputusan, bukti dan draf klarifikasi. |
 | 1 | [TIDP per task team](tidp-task-information-delivery/SKILL.md) | Rencana penyerahan tiap tim dengan ID kontainer, PIC, tenggat dan dependensi. |
 | 2 | [MIDP lintas tim](midp-master-information-delivery/SKILL.md) | Baseline rencana penyerahan yang menautkan setiap baris ke versi TIDP. |
-| 3 | [3D · Gambar kerja ke model](raka-revit-gambar-kerja/SKILL.md) | Usulan geometri dan identitas elemen, grid, level, revisi sumber, serta QA. |
-| 4 | [4D · Model dan jadwal](bim-4d-konstruksi/SKILL.md) | Pemetaan elemen ke WBS dan aktivitas pada baseline yang diperiksa. |
-| 5 | [5D · Kuantitas dan biaya](bim-5d-kuantitas-biaya/SKILL.md) | Rekonsiliasi kuantitas dengan BoQ dan estimasi bertanggal. |
-| 6 | [6D · Data sesuai profil proyek](bim-6d-data-proyek/SKILL.md) | Daftar atribut 6D, sumber, metode, dan hasil pemeriksaan. |
-| 7 | [7D · Data sesuai profil proyek](bim-7d-data-proyek/SKILL.md) | Daftar atribut 7D, sumber, tujuan penggunaan, dan bukti kelengkapan. |
+| 3 | [2D · Denah dinding dan partisi](bim-2d-gambar-kerja/SKILL.md) | Denah berdimensi, sumbu dan kontur, ID, tipe, tebal serta revisi sumber. |
+| 4 | [3D · Gambar kerja ke model](raka-revit-gambar-kerja/SKILL.md) | Usulan geometri dan identitas elemen, grid, level, revisi sumber, serta QA. |
+| 5 | [4D · Model dan jadwal](bim-4d-konstruksi/SKILL.md) | Pemetaan elemen ke WBS dan aktivitas pada baseline yang diperiksa. |
+| 6 | [5D · Kuantitas dan biaya](bim-5d-kuantitas-biaya/SKILL.md) | Rekonsiliasi kuantitas dengan BoQ dan estimasi bertanggal. |
+| 7 | [6D · Data sesuai profil proyek](bim-6d-data-proyek/SKILL.md) | Daftar atribut 6D, sumber, metode, dan hasil pemeriksaan. |
+| 8 | [7D · Data sesuai profil proyek](bim-7d-data-proyek/SKILL.md) | Daftar atribut 7D, sumber, tujuan penggunaan, dan bukti kelengkapan. |
 
-TIDP adalah prasyarat MIDP. Rute 3D dapat ditinjau setelah pemeriksaan paket dan Tahap 0. Dalam pilot, 4D–7D masing-masing memakai hasil 3D dan bukti tahapnya sendiri. Urutan tabel membantu belajar dan meninjau keluaran. Ikuti dependensi tambahan yang ditetapkan proyek.
+TIDP adalah prasyarat MIDP. Setelah pemeriksaan paket dan Tahap 0, pilih 2D, 3D atau keduanya. [Panduan gambar dan model](../workflows/gambar-2d-3d.md) menjelaskan cara memakai ukuran sendiri dan mengekspor berkas. Dalam pilot, 4D–7D masing-masing memakai hasil 3D dan bukti tahapnya sendiri. Urutan tabel membantu belajar dan meninjau keluaran. Ikuti dependensi tambahan yang ditetapkan proyek.
 
 ## Skill pendukung
 
