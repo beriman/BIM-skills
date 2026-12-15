@@ -2,6 +2,11 @@
   "id": "kontraktor-paket-awal",
   "version": 1,
   "mode": "read-only",
+  "informationManagement": {
+    "reference": "ISO 19650",
+    "skill": "skills/bim-iso-19650/SKILL.md",
+    "guidance": "references/iso-19650-workflow.md"
+  },
   "skill": "skills/bim-kontraktor-paket-awal/SKILL.md",
   "stages": [
     { "id": "TIDP", "categories": ["schedule"], "skill": "skills/tidp-task-information-delivery/SKILL.md" },

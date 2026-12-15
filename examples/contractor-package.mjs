@@ -2,7 +2,7 @@ import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { evaluateContractorWorkflow } from '../src/contractor-workflow.mjs';
 
-export const scenarios = ['complete', '2d-only', 'wrong-revision', 'boq-mismatch', 'spec-conflict',
+export const scenarios = ['complete', '2d-only', 'wrong-revision', 'wrong-suitability', 'boq-mismatch', 'spec-conflict',
   'incomplete-tidp', 'midp-mismatch', 'missing-prerequisite'];
 
 export function syntheticPackage(scenario = 'complete') {
@@ -16,7 +16,8 @@ export function syntheticPackage(scenario = 'complete') {
     const ref = { projectId, id, revision: '02', locator };
     documents[category] = [...(documents[category] ?? []), ref];
     metadata.set(id, { ...ref, category, purpose, authority, origin, issuedOn, receivedOn: '2026-10-03',
-      informationState: 'Published', status: 'Berlaku untuk review paket', currentForPurpose: true });
+      informationState: 'Published', status: 'Terbit', currentForPurpose: true,
+      classification: 'SIM-' + category.toUpperCase(), suitabilityCode: 'SIM-REVIEW' });
     return ref;
   }
   const designer = 'Perencana ARS';
@@ -72,13 +73,17 @@ export function syntheticPackage(scenario = 'complete') {
 
   const row = {
     id: 'ARS-P1-MDL', title: 'Usulan partisi P1', team: 'ARS', owner: 'Koordinator ARS',
-    format: 'format koordinasi proyek', purpose: 'Review paket awal', acceptance: 'Sumber dan ukuran P1 dapat ditelusuri',
+    format: 'IFC4', purpose: context.purpose, acceptance: 'Sumber dan ukuran P1 dapat ditelusuri',
     milestone: 'Review model L02', milestoneDate: '2026-10-15', due: '2026-10-10', dependsOn: [],
+  };
+  const drawingRow = {
+    ...row, id: 'ARS-P1-DRW', title: 'Denah partisi P1', format: 'DXF', due: '2026-10-09',
+    acceptance: 'Periksa ID, sumbu XY dan tebal P1 dalam mm terhadap denah dan detail.',
   };
   const coordinationRow = {
     ...row, id: 'COORD-L2-LOG', title: 'Register koordinasi P1', team: 'KOORD', owner: 'Koordinator BIM',
     format: 'register', purpose: 'Review isu L02', acceptance: 'Setiap isu memiliki sumber dan pemilik',
-    due: '2026-10-12', dependsOn: [row.id],
+    due: '2026-10-12', dependsOn: [drawingRow.id, row.id],
   };
   const planRef = { id: 'TIDP-ARS', revision: '01' };
   const coordinationRef = { id: 'TIDP-KOORD', revision: '01' };
@@ -91,14 +96,15 @@ export function syntheticPackage(scenario = 'complete') {
 
   const deliverables = {
     TIDP: { expectedTeams: ['ARS', 'KOORD'],
-      plans: [{ ...planRef, team: 'ARS', rows: [{ ...row, owner: scenario === 'incomplete-tidp' ? '' : row.owner }] },
+      plans: [{ ...planRef, team: 'ARS', rows: [drawingRow, { ...row, owner: scenario === 'incomplete-tidp' ? '' : row.owner }] },
         { ...coordinationRef, team: 'KOORD', rows: [coordinationRow] }], sources: [bep, eir, schedule] },
     MIDP: { baseline: 'MIDP-L02-R01', rows: [
+      { ...drawingRow, tidp: planRef },
       { ...row, tidp: { ...planRef, revision: scenario === 'midp-mismatch' ? '00' : planRef.revision } },
       { ...coordinationRow, tidp: coordinationRef },
     ], sources: [bep, eir, schedule] },
-    '2D': { wall: 'P1', sources: [plan, detail, spec], views: structuredClone([planView, detailView]) },
-    '3D': { wall: 'P1', sources: [...drawingSources, spec], views: [
+    '2D': { containerId: drawingRow.id, wall: 'P1', sources: [plan, detail, spec], views: structuredClone([planView, detailView]) },
+    '3D': { containerId: row.id, wall: 'P1', sources: [...drawingSources, spec], views: [
       planView,
       view(section, 'section', { base: 3400, top: 6100 }),
       view(elevation, 'elevation', { top: 6100 }),
@@ -122,6 +128,7 @@ export function syntheticPackage(scenario = 'complete') {
   const canonicalChecks = comparisons.map(check => structuredClone({ ...check, sources: check.sides.map(side => side.source) }));
   canonical['specification-review'] = structuredClone({ checks: comparisons, sources: canonicalChecks.flatMap(check => check.sources) });
   const canonicalFacts = structuredClone(facts);
+  if (scenario === 'wrong-suitability') metadata.get(plan.id).suitabilityCode = 'SIM-KOORD';
   if (scenario === 'wrong-revision') {
     metadata.set(plan.id, { ...metadata.get(plan.id), revision: '01', currentForPurpose: false });
     documents.plan = [{ ...plan, revision: '01' }];
@@ -131,6 +138,11 @@ export function syntheticPackage(scenario = 'complete') {
   const memory = [];
   const authorized = candidate => isDeepStrictEqual(candidate, context);
   const host = {
+    // These are project-specific example codes, not ISO-defined values.
+    informationProfile: { projectId, id: 'SIM-STD', revision: '02', purposes: {
+      [context.purpose]: { policyRef: 'BEP-01 Rev.02 / Matriks penyerahan',
+        allowed: [{ informationState: 'Published', suitabilityCode: 'SIM-REVIEW' }] },
+    } },
     authorizeContext: authorized,
     readAuthorizedMetadata({ context: candidate, id, revision }) {
       const row = metadata.get(id);
@@ -177,7 +189,24 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       const { writeWallFiles } = await import('./drawing-2d-3d.mjs');
       const wall = model ?? plan;
       const mode = plan && model ? 'both' : plan ? '2D' : '3D';
-      report.export = writeWallFiles(values.out, { frame: wall.frame, units: wall.units, walls: [wall] }, mode);
+      const containers = [];
+      for (const stage of ['2D', '3D']) {
+        const output = report.stages[stage]?.output;
+        if (!output) continue;
+        const { containerId } = output;
+        const sources = output.sources.map(({ id, revision, locator }) => {
+          const { informationState, suitabilityCode, classification } = report.intake.register.find(row =>
+            row.id === id && row.revision === revision && row.state === 'current');
+          return { id, revision, locator, informationState, suitabilityCode, classification };
+        });
+        const planned = report.stages.MIDP?.output.rows.find(row => row.id === containerId);
+        containers.push({ stage, containerId, sources, ...(planned && {
+          tidp: planned.tidp, midp: report.stages.MIDP.output.baseline,
+          format: planned.format, acceptance: planned.acceptance, due: planned.due, owner: planned.owner,
+        }) });
+      }
+      const trace = { ...report.informationManagement, context: report.context, containers };
+      report.export = writeWallFiles(values.out, { frame: wall.frame, units: wall.units, walls: [wall] }, mode, trace);
     } catch (error) {
       console.error(error.message);
       process.exitCode = 1;

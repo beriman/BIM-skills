@@ -13,6 +13,8 @@ Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeri
 3. Lampirkan referensi revisi, gambar/view asli atau markup dengan label. Periksa izin penerima dan jangan lampirkan WIP perusahaan lain.
 4. Simpan sebagai draf untuk review admin. Respons resmi merujuk RFI dan revisi dokumen; chat tidak menggantikan persetujuan. Jangan otomatis mengirim atau mengubah model.
 
+Jika proyek memakai BCF, cocokkan ID isu, elemen dan viewpoint sebelum menautkannya ke draf RFI. Simpan draf di ruang kerja internal proyek dan batasi akses bukti sensitif sesuai aturan proyek dan pendekatan ISO 19650-5. Saat tersedia, catat ID dan versi jawaban dari pihak yang berwenang pada register isu. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Hasil dan kriteria lulus
 Draf siap direview dengan pertanyaan jelas, konteks, dampak, lokasi, revisi dan bukti; pengiriman serta persetujuan tetap di luar skill.
 

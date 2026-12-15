@@ -47,6 +47,12 @@ Laporan JSON di stdout memuat `stages`, bukti dan lokasi hasil ekspor. Tanpa `--
 
 Untuk integrasi, [evaluator](../src/contractor-workflow.mjs) menerima `requestedStages: ["2D", "3D"]` atau salah satu tahap saja. Periksa `status` dan ambil `stages[id].output.proposal.intent` dari hasil siap review. [Planner](../src/drawing-to-3d.mjs) memakai `planStraightWall2D` untuk denah dan `planStraightWall` untuk model. Hanya host berwenang yang menetapkan register Published, akses dan bukti. [Pembuat berkas](../src/wall-files.mjs) menerima `createWallFiles({ frame, units, walls }, mode)` dan mengembalikan isi tiap berkas dalam memori. Ia tidak memeriksa izin proyek.
 
+## Menelusuri bukti sesuai acuan ISO 19650
+
+Buka `geometri.json` dan periksa `informationManagement`. Mode `local` menandai sketsa dari angka tanpa verifikasi CDE. Pada contoh kontraktor, mode `profiled` mencatat profil, tujuan dan ID kontainer per tahap beserta revisi sumber. Bila MIDP telah diperiksa, lihat juga baseline, revisi TIDP, format rencana, PIC, tenggat dan kriteria penerimaan. Gunakan `sha256` untuk membandingkan isi tiap berkas pendamping dengan hasil ekspor semula. Bila diekspor ulang, IFC dapat memiliki GUID baru.
+
+Semua keluaran lokal berstatus `proposal_only` dengan `cdeState: null`. Keadaan dan status penggunaan sumber tidak diwariskan oleh hasil ekspor. Ikuti [acuan ISO 19650](../references/iso-19650-workflow.md) untuk tinjauan dan otorisasi sebelum bertukar informasi.
+
 ## Membaca hasil
 
 | Berkas | Pemeriksaan |

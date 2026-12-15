@@ -7,6 +7,8 @@ description: Terima, periksa dan catat paket awal kontraktor, lalu siapkan bukti
 
 Gunakan saat kontraktor baru menerima paket atau saat revisi baru dapat mengubah dasar pekerjaan. Tetapkan proyek, zona/paket, tujuan kerja, batas kewenangan, dan hasil yang perlu ditinjau sebelum mengambil sumber. Untuk run yang bisa diulang, gunakan [workflow dan contoh CLI](../../workflows/kontraktor-paket-awal.md).
 
+Mulai dari persyaratan pertukaran, peran dan aturan CDE yang berlaku untuk paket, mengacu pada ISO 19650-1 dan ISO 19650-2. Catat state CDE, kode status penggunaan dan revisi pada kolom terpisah di register. Bila arti kode atau kewenangan belum jelas, catat pihak yang perlu mengonfirmasi dan tahan penggunaan sumber yang terdampak. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Urutan kerja
 
 1. **Catat apa yang diterima.** Mulai dari transmittal dan register resmi bila tersedia. Buat baris per dokumen/revisi, dengan ID, lembar/klausul atau locator, tujuan pemakaian, tanggal terbit/terima yang tersedia, status dan revisi berlaku, asal, pihak yang berwenang, serta kekurangan/konflik. Bedakan tanggal terbit, tanggal diterima, dan tanggal persetujuan bila dicatat. Gunakan izin baca untuk proyek, paket, dan tujuan ini.

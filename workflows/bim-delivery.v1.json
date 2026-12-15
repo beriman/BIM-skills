@@ -2,6 +2,11 @@
   "id": "bim-delivery",
   "version": 1,
   "mode": "read-only",
+  "informationManagement": {
+    "reference": "ISO 19650",
+    "skill": "skills/bim-iso-19650/SKILL.md",
+    "guidance": "references/iso-19650-workflow.md"
+  },
   "stages": [
     {"id":"plan","skills":["tidp-task-information-delivery","midp-master-information-delivery"]},
     {"id":"model","skills":["bim-2d-gambar-kerja","raka-revit-gambar-kerja","bim-model-quality-check"]},

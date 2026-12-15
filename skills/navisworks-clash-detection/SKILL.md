@@ -14,6 +14,8 @@ Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeri
 4. Tinjau bersama engineer: nyata, bukaan disengaja dengan bukti, bukan clash dengan alasan, atau belum pasti. Kalau perlu keputusan formal, buat draf RFI dengan referensi; jangan kirim sendiri.
 5. Ulangi dengan revisi baru dan konfigurasi yang sama. Cocokkan model + ID elemen dan lokasi, lalu laporkan tetap/bergeser/baru/tidak terdeteksi. Jika elemen diganti atau koordinat berubah, tandai perlu ditinjau, jangan otomatis anggap selesai.
 
+Konfirmasi bahwa status penggunaan tiap kontainer di CDE mengizinkan federasi untuk tujuan koordinasi. Jika proyek meminta pertukaran BCF, periksa tautan ID isu, elemen dan viewpoint terhadap versi federasi yang tercatat, serta uji pembukaannya pada model yang akan dipakai penerima. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Hasil dan kriteria lulus
 Laporan berisi revisi sumber, tes/set/toleransi, jumlah per status, viewpoint, dan PIC. Baris berstatus selesai harus lolos rerun dan ditinjau sesuai alur proyek.
 

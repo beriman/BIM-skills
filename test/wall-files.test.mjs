@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -117,4 +118,31 @@ test('contractor CLI exports only requested, ready drawings and leaves blocked p
   const report = JSON.parse(model.stdout);
   assert.deepEqual(JSON.parse(read(dir, 'geometri.json')).walls, [report.stages['3D'].output.proposal.intent]);
   assert.deepEqual(report.operations, []);
+});
+
+test('local drafts cannot supply project trace and contractor exports bind source and plan to actual files', t => {
+  const local = createWallFiles({ ...example, informationManagement: { mode: 'profiled' } }, '2D');
+  const localTrace = JSON.parse(local['geometri.json']).informationManagement;
+  assert.equal(localTrace.mode, 'local');
+  assert.equal(localTrace.cdeState, null);
+  const { dir, run } = setup(t);
+  const denied = run('contractor-package', 'wrong-suitability', '--out', dir);
+  assert.equal(denied.status, 1);
+  assert.deepEqual(readdirSync(dir), []);
+  const result = run('contractor-package', '--out', dir);
+  assert.equal(result.status, 0, result.stderr);
+  const trace = JSON.parse(read(dir, 'geometri.json')).informationManagement;
+  assert.equal(trace.cdeState, null);
+  assert.equal(trace.mode, 'profiled');
+  assert.deepEqual(trace.profile, { id: 'SIM-STD', revision: '02' });
+  assert.deepEqual(trace.containers.map(row => row.containerId), ['ARS-P1-DRW', 'ARS-P1-MDL']);
+  assert.ok(trace.containers.every(row => row.midp === 'MIDP-L02-R01' && row.tidp.revision === '01'));
+  assert.equal(trace.containers[0].sources[0].id, 'ARS-101');
+  assert.equal(trace.containers[0].sources[0].revision, '02');
+  assert.equal(trace.containers[0].sources[0].classification, 'SIM-PLAN');
+  assert.equal(trace.containers[0].sources[0].suitabilityCode, 'SIM-REVIEW');
+  assert.equal(trace.containers[0].sources[0].informationState, 'Published');
+  for (const file of readdirSync(dir).filter(name => name !== 'geometri.json')) {
+    assert.equal(trace.sha256[file], createHash('sha256').update(read(dir, file)).digest('hex'));
+  }
 });

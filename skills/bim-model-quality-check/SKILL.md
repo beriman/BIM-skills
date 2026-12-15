@@ -13,6 +13,8 @@ Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeri
 3. Cek dengan alat model: elemen ganda, nilai parameter kosong/tidak valid, kategori/type, fase dan nama sesuai tujuan serah. Pisahkan tes yang tidak bisa dijalankan, jangan beri status lulus.
 4. Buat temuan berisi rule ID, model/revisi, ID elemen, lokasi/view, dampak, PIC dan bukti. Setelah koreksi, ulangi tes yang sama pada revisi baru, catat yang tetap atau berubah. Jangan menulis ke model sumber.
 
+Rujuk ID dan revisi persyaratan pertukaran proyek pada setiap aturan cek yang berasal dari kriteria penerimaan. Tautkan hasil pemeriksaan isi, format dan metadata ke versi paket yang diuji. Catat hasil QC internal dan keputusan penerimaan pertukaran sesuai peran masing-masing dalam alur proyek yang mengacu pada ISO 19650-4. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Hasil dan kriteria lulus
 Daftar cek pass/fail/tidak diuji dan temuan tertelusur. Model yang tidak diperiksa tidak disebut lolos.
 

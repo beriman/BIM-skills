@@ -1,3 +1,4 @@
+import { informationUseIssue } from './information-use.mjs';
 import { buildProjectUnderstanding } from './project-understanding.mjs';
 
 export const drawings = ['plan', 'section', 'elevation', 'detail'];
@@ -11,7 +12,7 @@ export const key = ref => JSON.stringify([ref?.id, ref?.revision]);
 export const isDate = value => hasText(value) && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
   Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 
-export async function inspectContractorPackage(input, context, host) {
+export async function inspectContractorPackage(input, context, host, rule) {
   const register = [];
   const sources = new Map();
   const usedIds = new Set();
@@ -28,12 +29,18 @@ export async function inspectContractorPackage(input, context, host) {
       if (meta?.projectId !== context.projectId || key(meta) !== key(ref)) continue;
       const { id, revision, purpose, informationState, status, issuedOn, receivedOn, origin, authority } = meta;
       Object.assign(row, { id, revision, purpose, informationState, status, issuedOn, origin, authority });
+      const issue = rule ? informationUseIssue(rule, meta) : null;
+      if (rule) Object.assign(row, { suitabilityCode: meta.suitabilityCode, classification: meta.classification });
       if (isDate(receivedOn)) row.receivedOn = receivedOn;
       if (meta.category !== category || ![purpose, informationState, status, origin, authority].every(hasText) ||
           !isDate(issuedOn) || (receivedOn != null && !isDate(receivedOn))) {
         row.state = 'metadata_incomplete_or_mismatched';
       } else if (meta.currentForPurpose !== true) {
         row.state = 'revision_or_status_not_applicable';
+      } else if (issue) {
+        row.state = issue;
+      } else if (!['Shared', 'Published'].includes(informationState)) {
+        row.state = 'state_or_suitability_not_permitted';
       } else if (usedIds.has(id)) {
         row.state = 'duplicate_document';
       } else {

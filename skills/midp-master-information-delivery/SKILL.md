@@ -20,6 +20,8 @@ Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeri
 ## Hasil dan kriteria lulus
 Master berisi tautan ke TIDP asal, milestone, rencana/aktual, dan daftar konflik/PIC. Perubahan versi bisa ditelusuri, dan kesenjangan dicatat.
 
+Dalam konsolidasi menurut ISO 19650-2, telusuri setiap milestone penyerahan di MIDP ke ID dan revisi TIDP beserta baris kontainer yang mendukungnya. Jika target berubah, catat dampaknya pada tim yang menunggu masukan dan tautkan keputusan pihak berwenang ke versi baseline yang ditinjau. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Kondisi berhenti
 
 Tahan baseline bila TIDP belum lengkap, versi atau baris MIDP tidak cocok dengan sumbernya, atau dependensi lintas tim dan milestone belum selaras.

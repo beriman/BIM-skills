@@ -20,6 +20,8 @@ Paket 3D dan QA berversi, RAB/BoQ dan addendum yang berlaku, RKS atau aturan pen
 
 Register berisi ID elemen, versi model, metode ukur dan pengecualian, item serta versi BoQ, unit, kuantitas model dan BoQ, delta, tarif bertanggal, estimasi dan nilai item kontrak. QS dapat menelusuri serta menghitung ulang setiap baris sebelum penggunaan berikutnya.
 
+Catat tujuan dan penerima register, misalnya tinjauan estimasi internal oleh QS, serta periksa keberlakuan model, BoQ dan tarif untuk tujuan itu. Kaitkan pemeriksaan QS dengan versi register dan sumber yang digunakan sesuai proses pertukaran proyek. Batasi akses tarif dan nilai kontrak mengikuti aturan proyek. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Kondisi berhenti
 
 Tahan estimasi baris terkait bila model atau sumber belum sah untuk tujuan ini, lingkup/unit tidak sepadan, tarif belum didukung, atau delta melewati toleransi yang disepakati. Ajukan pemeriksaan QS dan simpan rekonsiliasi sebagai draf.

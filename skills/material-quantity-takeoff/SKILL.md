@@ -14,6 +14,8 @@ Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeri
 4. Rekonsiliasi terhadap sample gambar dan BOQ per area/kategori. Hitung pakai rumus/alat teruji, bukan perkiraan LLM. Pisahkan perbedaan metode, revisi dan lingkup; tidak perlu memaksakan angka agar sama.
 5. Laporkan delta revisi dan pengecualian. Minta QS/reviewer menyetujui basis pengukuran sebelum hasil jadi dasar tender, order, atau penagihan.
 
+Cocokkan status penggunaan sumber dalam CDE dengan tujuan rekap, misalnya estimasi awal atau tender. Gunakan model Shared untuk estimasi awal hanya jika aturan proyek mengizinkannya. Ikat hasil review QS ke versi tabel ukur, versi sumber dan aturan ukur yang diperiksa. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Hasil dan kriteria lulus
 Tabel baris detail dan ringkasan dengan unit, sumber, aturan ukur, versi, dan selisih. Jumlah dapat dihitung ulang dan item yang tidak terukur diberi alasan.
 

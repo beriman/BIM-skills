@@ -26,3 +26,17 @@ test('the catalog lists intake and the workflow skills in manifest order', () =>
   const sequence = [...catalog.matchAll(/^\| \d+ \| \[[^\]]+\]\(([^)]+)\)/gm)].map(match => 'skills/' + match[1]);
   assert.deepEqual(sequence, routes);
 });
+
+test('every skill and both workflow manifests refer to the same ISO 19650 guidance', () => {
+  const delivery = JSON.parse(readFileSync(new URL('workflows/bim-delivery.v1.json', root)));
+  const policy = manifest.informationManagement;
+  assert.deepEqual(delivery.informationManagement, policy);
+  assert.equal(policy.reference, 'ISO 19650');
+  assert.match(readFileSync(new URL(policy.skill, root), 'utf8'), /name: bim-iso-19650/);
+  const guidance = readFileSync(new URL(policy.guidance, root), 'utf8');
+  for (const part of [1, 2, 3, 4, 5, 6]) assert.ok(guidance.includes('ISO 19650-' + part + ':'));
+  for (const dir of readdirSync(skills, { withFileTypes: true }).filter(d => d.isDirectory())) {
+    const text = readFileSync(new URL(dir.name + '/SKILL.md', skills), 'utf8');
+    assert.ok(text.includes('(../../' + policy.guidance + ')'), dir.name);
+  }
+});

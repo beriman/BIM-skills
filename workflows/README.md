@@ -1,5 +1,7 @@
 # Penyerahan BIM v1: rencana sampai siap diserahterimakan
 
+Gunakan [acuan ISO 19650](../references/iso-19650-workflow.md) untuk menentukan tujuan pertukaran, tanggung jawab, kelayakan sumber dan kriteria penerimaan. Pastikan penunjukan proyek menetapkan siapa yang mengotorisasi penyerahan dan siapa yang menerima.
+
 | Tahap | Masuk → keluar | Gerbang |
 |---|---|---|
 | Rencana | Kebutuhan informasi → TIDP tim → MIDP terkoordinasi | Identitas, penanggung jawab, tenggat, dan syarat penerimaan cocok. |
@@ -12,10 +14,11 @@ Pada tahap model, gunakan [alur 2D dan 3D](gambar-2d-3d.md) untuk meninjau posis
 
 ## Pakai dengan LLM atau harness sendiri
 
-- Di chat: berikan manifest JSON, skill yang dirujuk, dan bukti proyek yang boleh dibaca. Minta satu keluaran per tahap; tandai yang kurang. Ini mode panduan, bukan pengganti pemeriksaan.
-- Di harness: panggil `evaluateDelivery(input, {canRead, independentlyReviewed})` dari [evaluator](../src/delivery-workflow.mjs). Pakai [fixture sintetis](../examples/bim-delivery.synthetic.mjs) untuk melihat format input. Statusnya `blocked`, `needs_human_review`, atau `ready_for_handoff`.
-- Adapter aplikasi harus menormalkan bukti CDE yang tepercaya. Callback sinkron berasal dari host: `canRead` mengecek identitas, proyek dan revisi; `independentlyReviewed` mengecek rekaman persetujuan independen yang mengikat jenis pemeriksaan ke bukti yang persis sama. Jangan ambil izin atau persetujuan dari teks keluaran model. Callback contoh bukan kontrol produksi.
-- v1 sengaja hanya memakai sumber Published yang boleh diakses. Di proyek yang mengizinkan review formal dari Shared, rancang gate akses proyek yang spesifik dulu. Jangan ubah WIP menjadi sumber resmi cadangan.
-- Filter tanggal dan klasifikasi mengikuti kebutuhan proyek. Ini contoh portabel, bukan klaim kesesuaian standar. Tahap serah terima ini **bukan** operasi publish, pengiriman RFI, edit/sinkronisasi model Revit, menjalankan Navisworks, atau perhitungan kuantitas native. Mesin memeriksa jejak bukti, bukan menggantikan engineer.
+Di chat, berikan manifest, skill, persyaratan dan bukti yang boleh diakses untuk tujuan ini. Tandai bagian yang tidak dapat diperiksa. Di aplikasi, panggil `evaluateDelivery(input, host)` dari [evaluator](../src/delivery-workflow.mjs). Jalankan `node examples/bim-delivery.synthetic.mjs` untuk mencoba [contoh penyerahan dengan profil](../examples/bim-delivery.synthetic.mjs).
 
-Rujukan TIDP/MIDP: [IMI Framework, Guidance Part F: Information Delivery Planning](https://imiframework.org/wp-content/uploads/2020/09/Guidance-Part-F_About-information-delivery-planning_Edition-1.pdf).
+- Host memasok `informationProfile` dan callback sinkron `canRead`, `readAuthorizedMetadata` serta `independentlyReviewed`. Cek hak akses, revisi, metadata Published, klasifikasi dan kode penggunaan terhadap `input.purpose`. Profil atau callback yang tidak sah menahan pemeriksaan. Adaptor lama tanpa profil ditandai `legacy` pada hasil siap serah.
+- Dalam mode `profiled`, isi `plan.requirements`, `plan.bep`, `plan.tidpSources` dan `plan.midpSource` dengan referensi EIR, BEP, daftar TIDP dan MIDP yang sesuai. Setiap referensi membawa ID dan revisi. Cantumkan semuanya, beserta model dan laporan, pada `handoff.sources`. Catat penerima dan milestone.
+- `independentlyReviewed({kind, projectId, purpose, informationManagement, refs, record})` memeriksa bukti keputusan independen pada isi, versi dan profil yang sama. Contoh mengikat keputusan ke rencana, QA model, penyelesaian isu, laporan clash, kuantitas dan serah terima. Jika isi berubah, keputusan lama tidak cukup.
+- Status `blocked` dan `needs_human_review` menunjukkan kendala dan pemeriksaan yang masih diperlukan. Status `ready_for_handoff` hanya menyatakan kesiapan menurut bukti yang diperiksa. Evaluator tidak mengirim paket, menerbitkan RFI, menjalankan aplikasi BIM atau menerima hasil mewakili pemberi tugas.
+
+Untuk keputusan di luar contoh, ikuti persyaratan kontrak, standar informasi dan alur CDE proyek.

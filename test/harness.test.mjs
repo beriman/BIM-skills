@@ -46,3 +46,18 @@ test('a denied source never reaches the next model step', async () => {
 test('no evidence means no accepted draft', async () => {
   assert.equal((await scenario([{type:'draft',text:'Draf tanpa sumber'}]).run()).status,'needs_evidence');
 });
+
+test('profiled harness withholds a readable Published record whose permitted use differs', async () => {
+  const { input, host, metadata } = (await import('../examples/contractor-package.mjs')).syntheticPackage();
+  const run = () => {
+    const steps = [read, { type: 'draft', text: 'Usulan P1' }];
+    return runBim({ context: input.context, request: 'Periksa P1', informationHost: host, authorize: () => true,
+      model: { next: () => steps.shift() }, tools: {
+        read_cde: { mode: 'read', validate: () => true, execute: () => ({ ...good,
+          projectId: input.context.projectId, sourceId: 'ARS-101' }) },
+      } });
+  };
+  assert.equal((await run()).status, 'draft');
+  metadata.get('ARS-101').suitabilityCode = 'SIM-KOORD';
+  assert.deepEqual(await run(), { status: 'invalid_source', evidence: [] });
+});

@@ -5,8 +5,8 @@ import { parseArgs } from 'node:util';
 import { createWallFiles } from '../src/wall-files.mjs';
 
 // Validate and render the complete batch before creating an output directory.
-export function writeWallFiles(out, input, mode) {
-  const files = createWallFiles(input, mode);
+export function writeWallFiles(out, input, mode, trace) {
+  const files = createWallFiles(input, mode, trace);
   const folder = resolve(out);
   mkdirSync(folder, { recursive: true });
   if (readdirSync(folder).length) throw new Error('Pilih folder keluaran baru atau kosong agar hasil tidak bercampur.');

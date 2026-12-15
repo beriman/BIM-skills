@@ -46,7 +46,12 @@ function midp(record, results) {
   return ready({ baseline: record.baseline, rows: record.rows, sources: record.sources });
 }
 
-function wallProposal(record, intake, kinds, plan) {
+function wallProposal(record, intake, kinds, plan, results) {
+  const plans = results.TIDP?.output?.plans;
+  if (record.containerId !== undefined && (!hasText(record.containerId) ||
+      (plans && !plans.some(team => team.rows.some(row => row.id === record.containerId))))) {
+    return blocked('unplanned_information_container');
+  }
   const facts = new Map(intake.intake.understanding.draft.facts.map(fact => [fact.topic, fact.value]));
   if (!Array.isArray(record.views) || !kinds.every(kind => record.views.some(view => view?.kind === kind)) ||
       record.views.some(view => {
@@ -63,6 +68,7 @@ function wallProposal(record, intake, kinds, plan) {
     { canRead: ({ sheet, revision }) => record.sources.some(ref => ref.id === sheet && ref.revision === revision) });
   if (proposal.status !== 'proposal_only') return blocked(proposal.reason, { issues: proposal.issues });
   const output = { proposal, elementIds: [proposal.intent.wall], sources: record.sources };
+  if (record.containerId !== undefined) output.containerId = record.containerId;
   if (plan === planStraightWall2D) output.level = facts.get('location_and_levels');
   return ready(output);
 }
@@ -147,8 +153,8 @@ async function attributes(stage, record, results, intake, profile) {
 export const evaluateStage = {
   TIDP: tidp,
   MIDP: midp,
-  '2D': (record, _results, intake) => wallProposal(record, intake, ['plan', 'detail'], planStraightWall2D),
-  '3D': (record, _results, intake) => wallProposal(record, intake, drawings, planStraightWall),
+  '2D': (record, results, intake) => wallProposal(record, intake, ['plan', 'detail'], planStraightWall2D, results),
+  '3D': (record, results, intake) => wallProposal(record, intake, drawings, planStraightWall, results),
   '4D': sequence,
   '5D': cost,
   '6D': (...args) => attributes('6D', ...args),

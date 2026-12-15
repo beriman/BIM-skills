@@ -20,6 +20,8 @@ Tujuan 6D, penerima/pemeriksa, serta daftar atribut dan format yang ditetapkan p
 
 Register atribut berisi ID elemen, nama atribut, nilai dan unit, kondisi/metode bila berlaku, bukti nilai, referensi kebutuhan, dan status pemeriksaan. Reviewer dapat memastikan bahwa setiap nilai berasal dari sistem/elemen yang tepat.
 
+Tautkan setiap aturan cek atribut ke ID dan revisi persyaratan pertukaran proyek menurut ISO 19650-2. Untuk paket yang akan ditukar, catat versi model atau register yang diperiksa dan hasil cek per aturan agar reviewer dapat menilai isi serta format paket sesuai kriteria proyek dan ISO 19650-4. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Kondisi berhenti
 
 Tahan pengisian jika proyek belum mendefinisikan penggunaan atau atribut wajib, identitas elemen belum terverifikasi, atau sumber nilai dan metode belum cukup.

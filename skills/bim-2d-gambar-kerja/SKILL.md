@@ -12,6 +12,8 @@ Gunakan untuk menyusun denah satu lantai dalam satu sistem koordinat. Pilih kelu
 - **Sketsa dari ukuran pengguna** menggunakan ID dan tipe tiap dinding, dua ujung sumbu, tebal, satuan dan acuan koordinat. Simpan sebagai usulan lokal. Jangan mengarang nomor gambar, revisi atau status persetujuan.
 - **Gambar proyek** mengikuti [pemeriksaan paket dan Tahap 0](../bim-kontraktor-paket-awal/SKILL.md). Catat proyek, area, tujuan, lantai, grid, arah sumbu, satuan, sumber yang boleh dibaca, revisi berlaku dan lokasi tiap bukti. Cocokkan denah dan detail Published dengan RKS yang berlaku untuk paket itu.
 
+Periksa status penggunaan denah dan detail di register CDE untuk tujuan yang diminta. Jika proyek meminta pertukaran DXF, tautkan versi draf ke revisi dan lembar sumber serta hasil cek titik acuan, satuan dan ukuran. Ajukan versi itu untuk ditinjau menurut kriteria pertukaran proyek yang mengacu pada ISO 19650-4. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Langkah kerja
 
 1. Identifikasi tiap partisi. Cocokkan tag pada denah dengan tipe dan tebal pada detail. Bedakan sumbu dari muka dinding. Ubah ukuran muka menjadi sumbu hanya bila sisi acuan dan offset diketahui.

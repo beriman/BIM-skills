@@ -1,8 +1,11 @@
+import { evaluateInformationUse } from './information-use.mjs';
+
 // The host, not the LLM, supplies context, authorization, and tool handlers.
-export async function runBim({ model, request, context, tools, authorize, maxSteps = 4 }) {
+export async function runBim(options) {
+  const { model, request, context, tools, authorize, maxSteps = 4 } = options;
   const evidence = [];
   const requireAuth = async (scope) => {
-    if (!(await authorize({ ...scope, context }))) throw new Error('Akses ditolak');
+    if (await authorize({ ...scope, context }) !== true) throw new Error('Akses ditolak');
   };
   await requireAuth({ action: 'start' });
   for (let step = 0; step < maxSteps; step++) {
@@ -32,6 +35,13 @@ export async function runBim({ model, request, context, tools, authorize, maxSte
       return { status: 'invalid_source', evidence };
     }
     await requireAuth({ action: 'read_source', sourceId: record.sourceId, revision: record.revision });
+    if ('informationHost' in options) {
+      const check = await evaluateInformationUse({ ...context, source: { id: record.sourceId, revision: record.revision } },
+        options.informationHost);
+      if (check.status !== 'source_eligible' || check.source.informationState !== 'Published') {
+        return { status: 'invalid_source', evidence };
+      }
+    }
     evidence.push(structuredClone(record));
   }
   return { status: 'step_limit', evidence };
