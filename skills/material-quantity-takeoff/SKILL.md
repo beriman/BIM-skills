@@ -20,7 +20,23 @@ Cocokkan status penggunaan sumber dalam CDE dengan tujuan rekap, misalnya estima
 Tabel baris detail dan ringkasan dengan unit, sumber, aturan ukur, versi, dan selisih. Jumlah dapat dihitung ulang dan item yang tidak terukur diberi alasan.
 
 ## Kasus uji sintetis
+
+Rekam hasil ukur dan pengecekan duplikat sumber pada [contoh register](assets/register.csv) (`SIM-QTO-01` dan `SIM-QTO-02`).
+
 Dinding uji 10 m × 3 m, satu bukaan 2 m²: 30 m² bruto, 28 m² neto hanya bila aturan mengurangkan bukaan. Duplikat ekspor link tidak menambah volume. Waste tidak masuk neto terpasang.
+
+## Ukur ekspor dinding lokal
+
+Dari akar paket, gunakan folder dan nama berkas baru.
+
+```sh
+node examples/drawing-2d-3d.mjs --out ./partisi
+node scripts/bim.mjs kuantitas ./partisi --out ./kuantitas.csv
+```
+
+Perintah memeriksa [konsistensi ekspor](../../workflows/bim-lifecycle.md) dan menolak dinding dengan geometri identik pada elevasi yang sama. Untuk tiap ID, panjang sumbu dikali tinggi memberi luas bruto satu sisi. Luas dikali tebal memberi volume bruto. [Contoh tiga partisi](../../examples/partitions.json) berjumlah 10,4 m dengan tinggi seragam 2,7 m dan tebal 0,12 m. Hasilnya 28,08 m² dan 3,3696 m³. Dalam mode 2D, kolom tinggi, luas dan volume kosong.
+
+CSV merekam hash `geometri.json` dan status draf. Gunakan `--json` untuk melihat angka sebelum pembulatan tampilan dan batas hitung. Periksa sendiri irisan parsial, bukaan, sambungan, lapisan dan waste. Tinjau aturan ukur serta bukti model sebelum membawa nilai ke [5D](../bim-5d-kuantitas-biaya/SKILL.md). Simpan rekap di luar folder ekspor.
 
 ## Rujukan
 - [Panduan resmi](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-F8270A42-CA71-46C7-B145-85EC2CB8E4A1.htm)

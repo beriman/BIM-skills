@@ -1,0 +1,3 @@
+id,proyek,area,sumber,revisi,lokasi_bukti,id_aset,ruang,id_uji,sumber_kriteria,revisi_kriteria,lokasi_kriteria,minimum_m3_per_s,maksimum_m3_per_s,aktual_m3_per_s,id_defek,pic,status,tindak_lanjut
+SIM-CX-01,SIM-GEDUNG,L02-A,CX-AHU-01,R02,Lembar 03 / Uji ulang dengan kondisi setara,AHU-01,R-201,UJI-DEBIT-01-U1,CXP-01,R02,Tabel 04 / Debit mode normal,2.70,3.30,2.85,DEF-11,Reviewer commissioning,siap_ditinjau,Tinjau bukti koreksi dan uji ulang sebelum keputusan penutupan DEF-11
+SIM-CX-02,SIM-GEDUNG,L02-A,CX-AHU-02,R02,Lembar 02 / Uji awal mode normal,AHU-02,R-202,UJI-DEBIT-02,CXP-01,R02,Tabel 04 / Debit mode normal,2.70,3.30,2.45,DEF-12,Kontraktor HVAC,perlu_klarifikasi,Telusuri debit rendah dan jadwalkan uji ulang setelah koreksi

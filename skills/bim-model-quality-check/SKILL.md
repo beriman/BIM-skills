@@ -21,5 +21,7 @@ Daftar cek pass/fail/tidak diuji dan temuan tertelusur. Model yang tidak diperik
 ## Kasus uji sintetis
 Model punya dua elemen sama dan satu parameter Zona kosong. Laporkan exact ID tanpa mengubah file. Link tanpa titik kontrol dinyatakan belum dapat diverifikasi.
 
+Catat aturan, ID elemen dan hasil tiap pemeriksaan pada [contoh register](assets/register.csv) (`SIM-QA-01` dan `SIM-QA-02`).
+
 ## Rujukan
 - [Panduan resmi](https://help.autodesk.com/cloudhelp/2024/ENU/Revit-API/files/Revit_API_Developers_Guide/Introduction/Application_and_Document/Revit_API_Revit_API_Developers_Guide_Introduction_Application_and_Document_Units_html.html)

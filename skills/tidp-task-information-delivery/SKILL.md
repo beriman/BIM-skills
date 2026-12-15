@@ -29,5 +29,7 @@ Tahan penyerahan TIDP ke MIDP bila ada kontainer tanpa PIC, input atau milestone
 ## Kasus uji sintetis
 TIDP ARS punya denah sebelum model koordinasi dan satu deliverable tanpa PIC. Tandai PIC belum jelas dan jangan kelirukan tanggal target sebagai tanggal aktual. Jalankan `node examples/contractor-package.mjs --stage TIDP incomplete-tidp` untuk kontrol negatif.
 
+Periksa pemilik kontainer, tenggat, dan kriteria penerimaan denah serta model P1 di [contoh register](assets/register.csv) (`SIM-TIDP-01` dan `SIM-TIDP-02`).
+
 ## Rujukan
 - [Panduan resmi](https://www.ukbimframework.org/wp-content/uploads/2020/09/Guidance-Part-F_About-information-delivery-planning_Edition-1.pdf)

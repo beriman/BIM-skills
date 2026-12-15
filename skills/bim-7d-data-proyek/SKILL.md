@@ -28,4 +28,6 @@ Tahan baris yang belum memiliki definisi atribut, identitas atau bukti sesuai ve
 
 ## Kasus uji sintetis
 
+Periksa rujukan manual terhadap bukti dan kebutuhan proyek melalui [contoh register](assets/register.csv) (`SIM-7D-01` dan `SIM-7D-02`).
+
 Profil contoh memilih 7D untuk operasi dan serah terima. P1 memiliki rujukan manual O&M `OM-P1/4` dari OM-01, dengan persyaratan pada EIR-01. Jalankan `node examples/contractor-package.mjs --stage 7D`.

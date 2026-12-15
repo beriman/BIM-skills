@@ -12,6 +12,10 @@ Gunakan [acuan ISO 19650](../references/iso-19650-workflow.md) untuk menentukan 
 
 Pada tahap model, gunakan [alur 2D dan 3D](gambar-2d-3d.md) untuk meninjau posisi dan tebal dinding pada denah, lalu periksa elevasi model. Draf lokal tetap perlu melalui QA dan pemeriksaan sumber yang berlaku sebelum dipakai sebagai bukti penyerahan.
 
+## Batas pemeriksaan
+
+[Alur lintas tim](bim-lifecycle.md) mencakup kebutuhan pemilik, produksi dan operasi aset. Di [manifest penyerahan](bim-delivery.v1.json), daftar skill per tahap menunjuk panduan yang dapat dipakai bila relevan. Evaluator menguji data dan bukti yang diterimanya sesuai kontrak di bawah. Aplikasi pemodelan, pengujian IDS, pemeriksaan lapangan, commissioning, persetujuan dan transaksi CDE dilakukan terpisah.
+
 ## Pakai dengan LLM atau harness sendiri
 
 Di chat, berikan manifest, skill, persyaratan dan bukti yang boleh diakses untuk tujuan ini. Tandai bagian yang tidak dapat diperiksa. Di aplikasi, panggil `evaluateDelivery(input, host)` dari [evaluator](../src/delivery-workflow.mjs). Jalankan `node examples/bim-delivery.synthetic.mjs` untuk mencoba [contoh penyerahan dengan profil](../examples/bim-delivery.synthetic.mjs).

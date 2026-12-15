@@ -28,4 +28,6 @@ Setiap ID unik, tipe dan posisi bisa ditelusuri, panjang serta tebal positif, da
 
 ## Kasus uji sintetis
 
+Catat sumbu, tebal dan perbedaan sumber pada [contoh register](assets/register.csv) (`SIM-2D-01` dan `SIM-2D-02`).
+
 Jalankan `node examples/contractor-package.mjs 2d-only --out ./uji-denah`. Denah P1 pada Lantai 02 mempunyai sumbu dari (0, 0) ke (3200, 0) mm dan tebal 100 mm. Kedua muka berada pada Y = −50 dan +50 mm. Tidak ada data tinggi atau berkas 3D. Pada `node examples/contractor-package.mjs spec-conflict --stage 2D`, perbedaan tebal 125 dan 100 mm menahan usulan sampai ada klarifikasi.

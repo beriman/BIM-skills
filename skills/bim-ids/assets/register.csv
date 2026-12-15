@@ -1,0 +1,3 @@
+id,proyek,area,sumber,revisi,lokasi_bukti,berkas_ids,id_aturan,skema,entitas,jumlah_sasaran,objek_lulus,objek_gagal,jumlah_temuan,temuan,pic,status,tindak_lanjut
+SIM-IDS-01,SIM-GEDUNG,L02-A,model-3d.ifc,R02,GRID-A / P1 P2 P3,partisi.ids,PARTISI-01,IFC4,IfcWall,3,3,0,0,Seluruh Tag terisi dan ObjectType P-120,Pemeriksa informasi,siap_ditinjau,Tinjau laporan bersama pemilik EIR
+SIM-IDS-02,SIM-GEDUNG,L02-A,model-3d.ifc,R02,GRID-A / P2 salinan uji,partisi.ids,PARTISI-01,IFC4,IfcWall,3,2,1,2,Tag kosong dan ObjectType P-125 pada P2,Koordinator ARS,perlu_klarifikasi,Periksa pemetaan Tag dan ObjectType P2 lalu uji ulang

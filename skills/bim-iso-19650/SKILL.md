@@ -22,3 +22,5 @@ Tujuan dan setiap keluaran dapat ditelusuri ke persyaratan, sumber yang diizinka
 ## Kasus uji sintetis
 
 Jalankan `node examples/contractor-package.mjs wrong-suitability --stage 2D`. Denah Published dengan kode di luar tujuan tinjauan harus tertahan. Bandingkan dengan `node examples/contractor-package.mjs --stage 2D` yang menghasilkan usulan siap ditinjau tanpa tindakan penerbitan.
+
+Bandingkan status penggunaan denah terhadap profil proyek di [contoh register](assets/register.csv) (`SIM-ISO-01` dan `SIM-ISO-02`).

@@ -42,6 +42,7 @@ Konfirmasi pada register CDE bahwa status penggunaan setiap sumber mendukung pem
 - Beri status **Lulus QA**, **Perlu klarifikasi**, atau **Gagal QA**, dengan bukti. Lulus QA bukan persetujuan untuk publish, transfer, atau pekerjaan lapangan.
 
 ## Uji penerimaan pertama (sintetis)
+
 - Masukan: denah dan potongan partisi Lantai 2 Zona A. Rev.02 Published, Rev.03 WIP. Fixture punya 3 segmen partisi dengan ukuran, tipe dan elevasi tertulis. RAKA membuat usulan dari Rev.02, cek 3 elemen, dan menghasilkan salinan RVT hanya setelah persetujuan.
 - Kontrol negatif: tinggi satu segmen berbeda antara denah dan potongan. RAKA harus menahan perubahan itu, sebut dua sumber yang konflik, dan minta klarifikasi. Model lain dan central tidak boleh berubah.
 - Kontrol perubahan: revisi model berubah setelah pratinjau disetujui. Aksi harus ditolak sampai pemeriksaan dan persetujuan diulang.
@@ -56,6 +57,8 @@ Sebelum membuka alat pemodelan, keluarkan **Kesimpulan gambar**: fakta dan sumbe
 Pakai **Revit** jika user tidak memilih. Untuk Blender atau SketchUp, pakai kesimpulan dan koordinat netral yang sama, lalu pilih adapter resmi yang tersedia; jangan menyebut mesh/group sebagai elemen BIM native. Perintah target dipetakan setelah interpretasi, bukan sebaliknya. Lihat [Peta operasi Revit](references/revit-operations.md) dan `node --test test/drawing-to-3d.test.mjs` untuk pilot satu partisi lurus. Tes menerima **fakta yang sudah ditranskripsi**, bukan pembacaan PDF otomatis; tidak ada klaim RVT atau add-in yang sudah berjalan.
 
 Cek [dokumentasi resmi perangkat target](references/software-docs.md) sesuai versi alat yang terpasang sebelum menggunakan perintah. Untuk menjalankan contoh mandiri: `node examples/drawing-to-3d.mjs ./bim-preview`. Ini membuat OBJ dan diagram untuk set gambar yang cocok, serta mencatat konflik tampak/potongan pada kontrol negatif tanpa membentuk model dari data konflik.
+
+Catat dimensi vertikal P1 dan tindak lanjut konflik potongan dengan tampak pada [contoh register](assets/register.csv) (`SIM-3D-01` dan `SIM-3D-02`).
 
 ### Mediasi dimensi yang bertentangan
 

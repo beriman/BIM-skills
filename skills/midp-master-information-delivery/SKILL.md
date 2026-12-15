@@ -29,5 +29,7 @@ Tahan baseline bila TIDP belum lengkap, versi atau baris MIDP tidak cocok dengan
 ## Kasus uji sintetis
 TIDP ARS menyerahkan model 12 Mei, MEP menunggu ARS tapi menjadwalkan koordinasi 10 Mei, STR belum menyerahkan TIDP. Tampilkan dua masalah tanpa memajukan tanggal secara diam-diam. Jalankan `node examples/contractor-package.mjs --stage MIDP midp-mismatch` untuk kontrol negatif revisi.
 
+Telusuri versi TIDP dan dependensi yang dibawa ke baseline MIDP pada [contoh register](assets/register.csv) (`SIM-MIDP-01` dan `SIM-MIDP-02`).
+
 ## Rujukan
 - [Panduan resmi](https://www.ukbimframework.org/wp-content/uploads/2020/09/Guidance-Part-F_About-information-delivery-planning_Edition-1.pdf)
