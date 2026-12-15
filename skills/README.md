@@ -4,6 +4,14 @@ Mulai dengan [BIM lengkap](bim-lengkap/SKILL.md) untuk memilih pekerjaan. Untuk 
 
 Terapkan [Pengelolaan informasi BIM dengan ISO 19650](bim-iso-19650/SKILL.md) di setiap tahap. [Panduan lintas tahap](../references/iso-19650-workflow.md) memetakan bagian 1–6, peran dan keputusan yang perlu dicatat.
 
+## Olah satu paket proyek
+
+Mulai dengan [templat Excel](../templates/Proyek-BIM.xlsx) atau [contoh JSON](../examples/proyek-bim.json). Dari akar repositori jalankan `node scripts/bim.mjs proyek examples/proyek-bim.json --out hasil-proyek`. Ikuti [panduan TIDP, MIDP dan 4D–7D](../workflows/proyek-bim.md) untuk memakai data sendiri dan membuka laporan interaktif.
+
+| Rencana penyerahan | Model dan pelaksanaan | Kinerja dan operasi |
+| --- | --- | --- |
+| [TIDP](tidp-task-information-delivery/SKILL.md) per tim dan [MIDP](midp-master-information-delivery/SKILL.md) lintas tim | [2D dan 3D](../workflows/gambar-2d-3d.md), [4D jadwal](bim-4d-konstruksi/SKILL.md) dan [5D biaya](bim-5d-kuantitas-biaya/SKILL.md) | [6D karbon dan energi](bim-6d-data-proyek/SKILL.md) dan [7D aset](bim-7d-data-proyek/SKILL.md) sesuai profil contoh |
+
 ## Strategi dan tata kelola
 
 | Panduan | Hasil yang disiapkan | Contoh |

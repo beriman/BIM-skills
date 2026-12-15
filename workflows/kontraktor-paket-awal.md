@@ -2,6 +2,8 @@
 
 Mulai dari [katalog skill dalam urutan kerja](../skills/README.md). [Manifest rute](kontraktor-paket-awal.v1.json) menautkan setiap tahap ke skill dan prasyaratnya. Semua rute memakai Tahap 0 dan [acuan ISO 19650](../references/iso-19650-workflow.md).
 
+Untuk mengolah banyak tim dan elemen dengan Excel atau JSON, lanjutkan ke [TIDP, MIDP dan 4D–7D](proyek-bim.md). Contoh kontraktor di bawah menguji kewenangan melalui host sintetis pada paket P1. Perintah `proyek` memakai metadata yang dinyatakan dalam berkas lokal dan membatasi kesimpulan pada kesiapan draf.
+
 ## Jalankan contoh sintetis
 
 ```sh

@@ -59,6 +59,18 @@ test('portable bundle resolves references and runs offline independently of the 
     run(dir, process.execPath, [join(installed, 'examples/drawing-2d-3d.mjs'), '--out', 'hasil']);
     assert.equal(JSON.parse(runCli('verifikasi', 'hasil', '--json')).ok, true);
     assert.equal(JSON.parse(runCli('kuantitas', 'hasil', '--json')).rows.length, 3);
+    const project = JSON.parse(runCli('proyek', join(installed, 'examples/proyek-bim.json'), '--out', 'proyek', '--json'));
+    assert.equal(project.status, 'ready_for_review');
+    assert.equal(project.progressValue.delta, -216000);
+    assert.match(read(join(dir, 'proyek/ringkasan.html')), /Tinjauan proyek BIM/);
+    assert.equal(JSON.parse(runCli('proyek', join(installed, 'examples/proyek-aset.json'), '--json'))
+      .stages['7D'].summary.overdueCount, 1);
+    assert.ok(readFileSync(join(installed, 'templates/Proyek-BIM.xlsx')).equals(readFileSync(join(root, 'templates/Proyek-BIM.xlsx'))));
+    if (process.platform !== 'win32' || spawnSync('py', ['-3', '--version']).status === 0) {
+      const workbook = JSON.parse(runCli('proyek', join(installed, 'templates/Proyek-BIM.xlsx'), '--gambar', '--out', 'excel', '--json'));
+      assert.deepEqual(workbook, project);
+      assert.equal(JSON.parse(runCli('verifikasi', 'excel/gambar', '--json')).ok, true);
+    }
     run(installed, process.execPath, ['examples/contractor-package.mjs', '--stage', '3D']);
     run(installed, process.execPath, ['examples/bim-delivery.synthetic.mjs']);
   });

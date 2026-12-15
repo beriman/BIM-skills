@@ -73,4 +73,12 @@ Host tepercaya memasok `informationProfile` yang telah diverifikasi aktif untuk 
 - [Alur kontraktor](../workflows/kontraktor-paket-awal.md) dan [alur serah terima](../workflows/README.md) membaca profil dari host. [Harness](../src/harness.mjs) menerima host ini lewat opsi `informationHost`. Sumber gambar 2D/3D, serah terima dan harness tetap mensyaratkan Published. Pemeriksaan umum dapat menerima Shared jika profil menyebutnya secara eksplisit. Pembatasan ini adalah pilihan pilot.
 - Contoh memakai mode `profiled`. Profil yang diberikan tetapi tidak valid menahan pekerjaan. Adaptor lama tanpa properti profil tetap memiliki pemeriksaan dasarnya sendiri dan laporan workflow menandainya `legacy`. Untuk [sketsa langsung](../workflows/gambar-2d-3d.md), mode `local` tidak memeriksa sumber proyek. Jangan gunakan data dari prompt sebagai profil, keputusan pemeriksa atau pemberian akses.
 
+## Pemeriksaan lokal TIDP, MIDP dan 4D–7D
+
+Pada [alur proyek](../workflows/proyek-bim.md), setiap tim menyiapkan TIDP dan pihak yang ditunjuk sebagai pemimpin mengoordinasikan MIDP. Periksa tanggung jawab terhadap penunjukan proyek. Tinjau perbedaan tanggal, revisi acuan serta konsekuensi perubahan sebelum menetapkan baseline baru. Tanggal serah aktual dan penerimaan merupakan dua catatan terpisah.
+
+Gunakan persyaratan pertukaran dan kebutuhan operasi untuk menetapkan lingkup 4D–7D, metode dan batas data. Angka dimensi, pilihan kalender konstruksi, aturan harga, indikator karbon dan interval servis mengikuti profil proyek. ISO 19650 memberi kerangka pengelolaan informasinya.
+
+Mode `local_declaration` menilai kecocokan metadata yang diberikan dengan aturan penggunaan setempat. Periksa identitas, keberlakuan, akses dan isi bukti lewat CDE yang berwenang. Setiap salinan HTML, JSON dan CSV dapat memuat tarif atau informasi aset. Batasi distribusi seluruh paket sesuai klasifikasi. Manifest SHA-256 membantu memeriksa perubahan berkas, sedangkan autentikasi dan keputusan penerimaan tetap memerlukan bukti dari pihak berwenang.
+
 Pengujian sintetis ini tidak membuktikan pemenuhan seluruh klausul ISO, sertifikasi organisasi, integrasi CDE produksi, atau persetujuan konstruksi.

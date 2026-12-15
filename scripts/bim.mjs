@@ -10,6 +10,10 @@ const help = `BIM-skills · Node.js 22+
   node scripts/bim.mjs periksa <folder>            Periksa struktur dan status register
   node scripts/bim.mjs verifikasi <folder>         Periksa integritas ekspor dinding 2D/3D
   node scripts/bim.mjs kuantitas <folder> [--out rekap.csv]   Rekap ukuran bruto dinding
+  node scripts/bim.mjs proyek <data.json|data.xlsx> [--out folder] [--tahap ID] [--model folder | --gambar]
+      Tinjau TIDP, MIDP dan 4D–7D bersama atau pilih TIDP, MIDP, 4D, 5D, 6D, 7D.
+      Excel memerlukan Python 3.10+. Pakai --model untuk sumber ekspor 3D
+      atau --gambar bersama --out untuk menghasilkan 2D dan 3D dari data dinding.
 
 Pilih ID skill, ID alur atau semua. Tambahkan --json untuk keluaran terstruktur.
 Pemeriksaan lokal tidak memberi otorisasi CDE atau persetujuan teknis.`;
@@ -46,6 +50,11 @@ function exportMeasurements(dir, path, report) {
 async function main() {
   if (!command || ['--help', '-h', 'bantuan'].includes(command)) {
     console.log(help);
+  } else if (command === 'proyek') {
+    const { runProject } = await import('../src/project/report.mjs');
+    const { report, lines } = await runProject(args);
+    show(report, lines);
+    if (report.status !== 'ready_for_review') process.exitCode = 1;
   } else if (command === 'cari') {
     const matches = searchSkills(args.join(' '));
     show(matches, matches.length ? matches.map(s => s.id + ' · ' + s.title + ' — ' + s.output) : ['Tidak ada skill yang cocok.']);

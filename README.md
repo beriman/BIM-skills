@@ -2,11 +2,38 @@
 
 **40 skill BIM berbahasa Indonesia, 12 alur kerja dan 80 kasus sintetis.** Gunakan [BIM lengkap](skills/bim-lengkap/SKILL.md) untuk memilih pekerjaan, [katalog skill](skills/README.md) untuk membuka satu panduan, atau [alur lintas tim](workflows/bim-lifecycle.md) untuk menyiapkan paket proyek. Setiap panduan memuat masukan, langkah kerja, kriteria lulus dan contoh register.
 
+## Jalankan TIDP, MIDP dan 4D–7D
+
+Gunakan [panduan proyek](workflows/proyek-bim.md) untuk menggabungkan TIDP tiap tim menjadi MIDP, menelusuri elemen model ke jadwal 4D dan biaya 5D, lalu menghitung kinerja 6D dan merencanakan pemeliharaan 7D. Jalankan dari akar paket dengan Node.js 22+. Untuk [templat Excel 11 lembar](templates/Proyek-BIM.xlsx), sediakan juga Python 3.10+.
+
+```sh
+node scripts/bim.mjs proyek templates/Proyek-BIM.xlsx --gambar --out hasil-proyek
+node scripts/bim.mjs verifikasi hasil-proyek/gambar
+```
+
+Buka `hasil-proyek/ringkasan.html` di peramban. Pilih dinding **P2**. Pada 21 Oktober 2026, progres aktual aktivitas A230 adalah 40% dan rencananya 50%. Bandingkan rencana harian lewat penggeser tanggal. Tinjau item AR-014, jejak karbon dan tanggal inspeksi pada elemen yang sama. Laporan lokal menyertakan tabel CSV per tahap, JSON dan manifest SHA-256. Opsi `--gambar` juga menyiapkan denah DXF dan model IFC4 di subfolder `gambar`.
+
+<details>
+<summary>Lihat contoh laporan dan jadwal per elemen</summary>
+
+![P2 sedang dipasang. Progres aktual 40% dan rencana 50%. Di sebelah kanan terdapat biaya, karbon dan rencana servis.](examples/preview/tinjauan-4d.png)
+
+</details>
+
+Untuk memakai [data JSON tiga partisi](examples/proyek-bim.json) atau [dua unit pendingin terpasang](examples/proyek-aset.json), cukup gunakan Node.js.
+
+```sh
+node scripts/bim.mjs proyek examples/proyek-bim.json --tahap MIDP --out hasil-midp
+node scripts/bim.mjs proyek examples/proyek-aset.json --out hasil-aset
+```
+
+Tetapkan arti 6D dan 7D dalam EIR atau BEP. Contoh memilih karbon dan energi untuk 6D serta operasi aset untuk 7D. [ISO 19650](references/iso-19650-workflow.md) menjadi acuan pengelolaan informasi. Hasil pemeriksaan lokal tetap memerlukan verifikasi bukti, izin penggunaan dan keputusan penanggung jawab proyek.
+
 ## Mulai bekerja
 
 | Saya perlu | Buka |
 | --- | --- |
-| Menetapkan EIR, BEP, akses CDE dan rencana penyerahan | [Kebutuhan pemilik](skills/bim-kebutuhan-informasi/SKILL.md) · [BEP dan mobilisasi](skills/bim-bep-mobilisasi/SKILL.md) · [TIDP dan MIDP](skills/README.md) |
+| Menetapkan EIR, BEP, akses CDE dan rencana penyerahan | [Kebutuhan pemilik](skills/bim-kebutuhan-informasi/SKILL.md) · [BEP dan mobilisasi](skills/bim-bep-mobilisasi/SKILL.md) · [TIDP](skills/tidp-task-information-delivery/SKILL.md) · [MIDP](skills/midp-master-information-delivery/SKILL.md) |
 | Mengoordinasikan survei, gedung atau jalan | [Acuan koordinat](skills/bim-survei-koordinat/SKILL.md) · [Arsitektur](skills/bim-arsitektur/SKILL.md) · [Struktur](skills/bim-struktur/SKILL.md) · [MEP](skills/bim-mep/SKILL.md) · [Infrastruktur](skills/bim-infrastruktur/SKILL.md) |
 | Menggambar, memodelkan dan memeriksa pertukaran | [2D dan 3D](workflows/gambar-2d-3d.md) · [IFC](skills/bim-openbim-ifc/SKILL.md) · [IDS](skills/bim-ids/SKILL.md) · [BCF](skills/bim-isu-bcf/SKILL.md) |
 | Mengolah jadwal, volume, biaya dan kinerja | [4D](skills/bim-4d-konstruksi/SKILL.md) · [Kuantitas](skills/material-quantity-takeoff/SKILL.md) · [5D](skills/bim-5d-kuantitas-biaya/SKILL.md) · [Karbon dan energi](skills/bim-karbon-energi/SKILL.md) |
@@ -70,7 +97,7 @@ Untuk memakai ukuran sendiri, salin [contoh JSON](examples/partitions.json), lal
 - [Workflow, manifest, dan contoh sintetis per tahap](workflows/kontraktor-paket-awal.md)
 - [Harness dengan adapter model dan alat](src/harness.mjs)
 
-Jalankan contoh lengkap dengan `node examples/contractor-package.mjs`, atau satu tahap dengan `node examples/contractor-package.mjs --stage 4D`. Jalankan `node --test` untuk seluruh tes. Tes untuk PDF vektor memakai Poppler bila tersedia.
+Jalankan contoh lengkap dengan `node examples/contractor-package.mjs`, atau satu tahap dengan `node examples/contractor-package.mjs --stage 4D`. Jalankan `node --test` untuk rangkaian tes Node.js dan `python3 test/read_project_xlsx.py -v` untuk pembaca Excel. Tes untuk PDF vektor memakai Poppler bila tersedia.
 
 ## Cakupan otomatisasi
 
