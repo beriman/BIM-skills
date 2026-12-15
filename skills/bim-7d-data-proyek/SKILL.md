@@ -9,6 +9,8 @@ description: Susun dan periksa atribut untuk penggunaan 7D yang ditetapkan proye
 
 Tujuan dan atribut 7D yang ditetapkan proyek, identitas model/elemen, format pertukaran, kriteria kelengkapan dan pihak penerima. Jika profil memilih operasi atau serah terima, gunakan daftar aset, data as-built yang berlaku, manual O&M, hasil commissioning, garansi atau jadwal pemeliharaan sesuai persyaratan untuk tipe aset.
 
+Untuk penggunaan operasional, turunkan atribut dan bukti wajib dari kebutuhan informasi aset (AIR) yang berlaku. Jika proyek memindahkan data ke model informasi aset (AIM), cocokkan ID aset, versi paket dan hasil verifikasi pemindahan dengan rekaman penerimaan pengelola sesuai alur proyek dan ISO 19650-3. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Langkah kerja
 
 1. Konfirmasi cakupan 7D dan tandai persyaratan wajib serta milestone penerimaan. Bila terkait operasi, selaraskan daftar aset dan kebutuhan informasi dengan pengelola.

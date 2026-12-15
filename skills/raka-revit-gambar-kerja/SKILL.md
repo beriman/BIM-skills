@@ -25,6 +25,8 @@ Untuk integrasi, jalankan `buildProjectUnderstanding` dari `src/project-understa
 - Gunakan gambar Published yang berlaku dan dapat diakses. Jika input berupa markup atau draf, jangan perlakukan sebagai instruksi kerja resmi. Boleh analisis sebagai usulan, dengan label yang jelas.
 - Gunakan MCP/add-in Revit yang diizinkan untuk membaca dan, setelah persetujuan, menjalankan aksi spesifik. Jangan menebak ID atau mengandalkan klik layar untuk perubahan model. Jika alat tidak tersedia, keluarkan analisis dan daftar langkah manual; jangan mengaku telah mengubah model.
 
+Konfirmasi pada register CDE bahwa status penggunaan setiap sumber mendukung pemodelan untuk tujuan yang diminta. Tautkan versi pratinjau ke revisi gambar, detail acuan dan revisi model target agar keputusan reviewer berlaku pada usulan yang tepat. Jika proyek meminta pertukaran IFC, catat skema dan versi berkas yang diminta proyek beserta hasil pemeriksaannya untuk tinjauan pertukaran menurut ISO 19650-4. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Langkah wajib
 1. **Cocokkan sumber.** Catat kode, revisi, status, halaman/detail, model target, dan revisi pembanding. Periksa title block dan metadata CDE. Jika sumber beda atau belum pasti, tandai konflik dan minta keputusan.
 2. **Tetapkan acuan model.** Baca satuan, level/elevasi, grid, orientasi, koordinat/link, dan batas area dari dokumen dan model. Untuk gambar raster, gunakan dimensi acuan tertulis yang diketahui dan cek silang sumbu kedua atau grid; jangan mengambil ukuran hanya dari piksel. Jika acuan belum cocok, jangan menulis model.

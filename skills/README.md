@@ -1,5 +1,7 @@
 # Katalog skill BIM kontraktor
 
+Terapkan [Pengelolaan informasi BIM dengan ISO 19650](bim-iso-19650/SKILL.md) di setiap tahap. [Panduan lintas tahap](../references/iso-19650-workflow.md) memetakan bagian 1–6, peran dan keputusan yang perlu dicatat.
+
 Gunakan urutan ini untuk menyiapkan paket dan meninjau hasil setiap tahap. Mulai dari Tahap 0 setiap kali paket, tujuan, atau revisi sumber berubah.
 
 | Urutan | Skill | Bawa ke tahap berikutnya |

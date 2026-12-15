@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { wallIntent, hasUnit } from './wall-geometry.mjs';
 import { renderPlanSvg, renderModelSvg } from './wall-svg.mjs';
 import { renderPlanDxf } from './wall-dxf.mjs';
@@ -5,7 +6,7 @@ import { wallMesh } from './wall-obj.mjs';
 import { renderModelIfc } from './wall-ifc.mjs';
 
 // Local drafting only. Never treat dimensions supplied here as reviewed project evidence.
-export function createWallFiles(input, mode = 'both') {
+export function createWallFiles(input, mode = 'both', trace) {
   if (!['2D', '3D', 'both'].includes(mode)) throw new Error('Pilih mode 2D, 3D atau both.');
   const { frame, units, walls } = input ?? {};
   if (typeof frame !== 'string' || !frame.trim() || !hasUnit(units) || !Array.isArray(walls) || !walls.length) {
@@ -38,6 +39,10 @@ export function createWallFiles(input, mode = 'both') {
     files['model-3d.obj'] = wallMesh(intents).obj;
     files['model-3d.ifc'] = renderModelIfc(intents);
   }
-  files['geometri.json'] = JSON.stringify({ status: 'proposal_only', mode, frame, units: 'mm', walls: intents }, null, 2) + '\n';
+  // A digest identifies these exact draft bytes. It does not attest a CDE revision or approval.
+  const sha256 = Object.fromEntries(Object.entries(files).map(([name, content]) =>
+    [name, createHash('sha256').update(content).digest('hex')]));
+  files['geometri.json'] = JSON.stringify({ status: 'proposal_only', mode, frame, units: 'mm', walls: intents,
+    informationManagement: { ...(trace ?? { mode: 'local' }), cdeState: null, sha256 } }, null, 2) + '\n';
   return files;
 }

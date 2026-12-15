@@ -1,12 +1,13 @@
 # Workflow paket awal dari sisi kontraktor
 
-Mulai dari [katalog skill dalam urutan kerja](../skills/README.md). [Manifest rute](kontraktor-paket-awal.v1.json) menautkan setiap tahap ke skill dan prasyaratnya. Semua rute memakai Tahap 0.
+Mulai dari [katalog skill dalam urutan kerja](../skills/README.md). [Manifest rute](kontraktor-paket-awal.v1.json) menautkan setiap tahap ke skill dan prasyaratnya. Semua rute memakai Tahap 0 dan [acuan ISO 19650](../references/iso-19650-workflow.md).
 
 ## Jalankan contoh sintetis
 
 ```sh
 node examples/contractor-package.mjs
 node examples/contractor-package.mjs wrong-revision
+node examples/contractor-package.mjs wrong-suitability --stage 2D
 node examples/contractor-package.mjs boq-mismatch
 node examples/contractor-package.mjs spec-conflict
 node examples/contractor-package.mjs incomplete-tidp
@@ -29,6 +30,12 @@ Skenario `2d-only` memakai bukti lantai dari denah dan tidak memerlukan potongan
 
 Contoh menghasilkan JSON di stdout. Kode keluar 0 berarti semua rute yang diminta siap untuk review. Kode keluar 1 menandai kasus yang perlu klarifikasi atau kegagalan ekspor. Pada kasus lengkap, usulan P1 pada Lantai 02 berdimensi 3.200 × 2.700 × 100 mm, terhubung ke WBS `L02.PARTISI` / aktivitas `A220` pada baseline `BL-L2-R02`. Kuantitas 8,64 m² dipetakan ke `AR-014`. Estimasi Rp2.160.000 memakai rate internal tertanggal 2 Oktober 2026, dengan nilai item kontrak sintetis Rp1.900.000 dicatat terpisah. Profil **contoh** memakai 6D untuk kinerja/keberlanjutan dan 7D untuk operasi/serah terima. Untuk proyek lain, isi tujuan dan atribut berdasarkan kebutuhan proyek yang berlaku. Semua pihak, isi kontrak, tanggal dan nilai pada contoh bersifat sintetis.
 
+## Pengelolaan informasi
+
+Host tepercaya memuat `informationProfile` dari standar informasi proyek yang berlaku. Profil menyebut ID, revisi, proyek dan pasangan keadaan CDE dengan kode penggunaan per tujuan. Metadata tiap sumber memuat `classification`, `suitabilityCode`, `informationState` dan `currentForPurpose`. Lihat [contoh profil dan kontrak integrasi](../references/iso-19650-workflow.md#kontrak-integrasi). Jika profil diberikan tetapi tidak berlaku, proses berhenti sebelum memuat register dan memori privat. Tanpa properti profil, host lama tetap ditandai `legacy`.
+
+Dalam mode `profiled`, setiap rekaman 2D/3D memerlukan `containerId` yang diverifikasi host. Gunakan ID terpisah untuk denah dan model dari elemen yang sama. Jika TIDP siap dalam evaluasi ini, evaluator juga mencocokkan ID dengan baris TIDP. Rute satu tahap tetap dapat ditinjau terpisah tanpa menyatakan rencana penyerahan telah diperiksa. Pada paket lengkap, lihat hubungan `ARS-P1-DRW` dan `ARS-P1-MDL` dengan TIDP tim ARS dan baseline MIDP di `geometri.json`.
+
 ## Pemakaian dari host
 
 - Panggil `evaluateContractorWorkflow(input, host)` dari [evaluator](../src/contractor-workflow.mjs). Bentuk input ada pada [fixture](../examples/contractor-package.mjs). Isi `context` dengan `projectId`, `scopeId` dan `purpose`. `requestedStages` opsional dan secara default mencakup TIDP, MIDP dan 3D–7D. Rute 2D ikut diperiksa jika ada `deliverables["2D"]` sehingga paket lama tetap dapat dipakai. Meminta MIDP menyertakan evaluasi TIDP. Meminta salah satu dari 4D sampai 7D menyertakan evaluasi 3D.
@@ -40,6 +47,4 @@ Contoh menghasilkan JSON di stdout. Kode keluar 0 berarti semua rute yang dimint
 
 ## Landasan informasi dan keputusan proyek
 
-- ISO 19650-1 memberi prinsip pengelolaan, perekaman, versi dan pertukaran informasi. ISO 19650-2 membahas proses pengelolaan informasi selama delivery. IMI Framework Part F (edisi 1, September 2020) menjelaskan perencanaan penyerahan informasi melalui TIDP dan MIDP dalam konteks penerapan BS EN ISO 19650. Gunakan kode, peran dan profil yang diadopsi proyek. [ISO 19650-1:2018](https://www.iso.org/standard/19650-1) · [ISO 19650-2:2018](https://www.iso.org/standard/19650-2) · [Panduan IMI Part F](https://imiframework.org/wp-content/uploads/2020/09/Guidance-Part-F_About-information-delivery-planning_Edition-1.pdf)
-- ISO 19650-3 membahas pengelolaan informasi pada fase operasi dan ISO 19650-4 membahas proses dan kriteria pertukaran informasi. Hubungkan penggunaan operasional dengan kebutuhan penerima dan kriteria pertukaran yang diadopsi proyek. [ISO 19650-3:2020](https://www.iso.org/standard/19650-3) · [ISO 19650-4:2022](https://www.iso.org/standard/19650-4)
-- Perjanjian dan addendum proyek menetapkan acuan untuk urutan dokumen dan proses klarifikasi. Kebutuhan pertukaran, BEP, aturan CDE dan peran berwenang mengikuti penetapan proyek. Langkah review dan batas dalam repo ini adalah SOP pilot. Format openBIM seperti IFC untuk pertukaran model, BCF untuk isu koordinasi dan IDS untuk kebutuhan informasi IFC dapat dipakai jika dipilih proyek. Draf RFI mengikuti proses kontrak hingga diterbitkan oleh pihak berwenang. [Standar buildingSMART](https://www.buildingsmart.org/standards/)
+Ikuti [panduan ISO 19650](../references/iso-19650-workflow.md), perjanjian serta addendum proyek untuk menetapkan kewenangan, urutan dokumen dan proses klarifikasi. Pilih format pertukaran sesuai kebutuhan penerima. [Standar buildingSMART](https://www.buildingsmart.org/standards/) mencakup IFC untuk pertukaran model, BCF untuk isu koordinasi dan IDS untuk menyatakan kebutuhan informasi yang dapat diuji pada IFC. Draf RFI mengikuti proses kontrak hingga diterbitkan oleh pihak berwenang.

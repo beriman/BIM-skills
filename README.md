@@ -2,6 +2,12 @@
 
 SOP dan alat BIM kontraktor untuk menggambar denah 2D, membuat model 3D, serta memeriksa paket dari TIDP dan MIDP hingga 4D–7D. Skill dapat dibaca GPT, Qwen, atau LLM lain. Contoh menggunakan data sintetis dan berjalan tanpa CDE atau akun.
 
+## Acuan BIM
+
+[ISO 19650](references/iso-19650-workflow.md) menjadi acuan pengelolaan informasi sejak perencanaan hingga serah terima. Gunakan [skill ISO 19650](skills/bim-iso-19650/SKILL.md) bersama setiap skill teknis. Periksa tujuan, revisi, klasifikasi dan status penggunaan sumber menurut standar informasi proyek.
+
+Coba `node examples/contractor-package.mjs --out ./tinjauan-p1` untuk melihat hubungan denah dan model dengan TIDP, MIDP dan bukti sumber di `geometri.json`. Bandingkan dengan `node examples/contractor-package.mjs wrong-suitability --stage 2D`. Pada contoh kedua, denah Published tertahan karena kode penggunaannya tidak sesuai. Contoh ini menguji sebagian pemeriksaan dan tidak memberikan sertifikasi ISO.
+
 ## Buat denah 2D dan model 3D
 
 | Denah 2D | Model 3D |

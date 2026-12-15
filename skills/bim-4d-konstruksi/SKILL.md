@@ -9,6 +9,8 @@ description: Tautkan elemen model BIM ke WBS dan aktivitas pada baseline jadwal 
 
 Hasil 3D dan QA untuk zona/paket yang sama, daftar ID elemen dan revisi model, WBS, jadwal baseline berversi, kalender, milestone dan logika aktivitas yang dikonfirmasi planner. Jika meninjau progres, siapkan juga update aktual dan tanggal data.
 
+Ikuti persyaratan pertukaran proyek untuk memastikan revisi model dan baseline jadwal boleh dipakai bersama untuk tujuan 4D yang diminta. Bila lingkup proyek mencakup informasi K3 menurut ISO 19650-6, tautkan ID, lokasi, status dan penanggung jawab risiko ke aktivitas terkait agar konteksnya terbawa saat urutan ditinjau. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Langkah kerja
 
 1. Tetapkan area dan periode yang diperiksa. Catat ID/versi baseline, tanggal data, kalender, serta sumber status dan persetujuan.

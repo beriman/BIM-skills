@@ -20,6 +20,8 @@ Jika akses atau alat tidak tersedia, sebutkan batasnya dan berikan daftar pemeri
 ## Hasil dan kriteria lulus
 Tabel satu task team dengan ID yang tidak ganda, PIC, dependensi, rencana dan aktual terpisah, versi serta catatan asumsi. Bawa ID/revisi TIDP dan referensi setiap baris ke [MIDP](../midp-master-information-delivery/SKILL.md) setelah review tim.
 
+Dalam perencanaan menurut ISO 19650-2, tautkan baris kontainer ke ID dan revisi persyaratan pertukaran yang menjadi dasar rencananya. Cantumkan kriteria penerimaan pada tiap baris dan periksa apakah jadwal memberi waktu bagi pemeriksa dan task team untuk meninjau serta memperbaiki keluaran sebelum milestone. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
+
 ## Kondisi berhenti
 
 Tahan penyerahan TIDP ke MIDP bila ada kontainer tanpa PIC, input atau milestone yang belum jelas, atau konflik pada urutan pekerjaan. Catat siapa yang perlu mengonfirmasi.

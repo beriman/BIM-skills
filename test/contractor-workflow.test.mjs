@@ -30,7 +30,12 @@ test('contractor CLI produces traceable outputs for all routes', () => {
   assert.equal(intake.understanding.storage, 'saved_private_draft');
   assert.deepEqual(intake.rfis, []);
   assert.equal(stages.TIDP.output.plans.length, 2);
-  assert.deepEqual(stages.MIDP.output.rows[1].tidp, { id: 'TIDP-KOORD', revision: '01' });
+  assert.deepEqual(stages.MIDP.output.rows.find(row => row.team === 'KOORD').tidp, { id: 'TIDP-KOORD', revision: '01' });
+  for (const stage of ['2D', '3D']) {
+    const row = stages.MIDP.output.rows.find(row => row.id === stages[stage].output.containerId);
+    assert.deepEqual(row.tidp, { id: 'TIDP-ARS', revision: '01' });
+    assert.equal(row.format, stage === '2D' ? 'DXF' : 'IFC4');
+  }
   assert.equal(stages['2D'].output.proposal.intent.width, 100);
   assert.equal(stages['3D'].output.proposal.target, 'revit');
   assert.equal(stages['3D'].output.proposal.intent.height, 2700);
@@ -202,6 +207,9 @@ test('a selected use must have an evidenced project definition and evidenced att
 
 test('2D and 3D require Published drawings even when Shared drawings are readable', async () => {
   const fixture = syntheticPackage();
+  // Even if the general review policy allows Shared, wall geometry still needs Published.
+  fixture.host.informationProfile.purposes[fixture.input.context.purpose].allowed
+    .push({ informationState: 'Shared', suitabilityCode: 'SIM-REVIEW' });
   fixture.metadata.get('ARS-101').informationState = 'Shared';
   const { stages } = await run(fixture);
   assert.equal(stages['2D'].reason, 'view_revision_grid_or_level_unverified');
@@ -290,4 +298,25 @@ test('4D rejects a link whose WBS disagrees with the baseline activity', async (
   fixture.host.verifyRecord = request => request.kind === '4D' || verify(request);
   const { stages } = await run(fixture);
   assert.equal(stages['4D'].reason, 'unmapped_model_element_or_activity');
+});
+
+test('profiled outputs need separate IDs matching the TIDP when present', async () => {
+  for (const [id, reason] of [['', 'missing_information_container_id'], ['OTHER', 'unplanned_information_container'],
+    ['ARS-P1-DRW', 'duplicate_information_container']]) {
+    const fixture = syntheticPackage();
+    fixture.input.deliverables['3D'].containerId = id;
+    const verify = fixture.host.verifyRecord;
+    fixture.host.verifyRecord = request => request.kind === '3D' || verify(request);
+    const { stages } = await run(fixture);
+    assert.equal(stages['3D'].reason, reason);
+    assert.equal(stages['4D'].reason, 'prerequisite_not_ready');
+  }
+});
+
+test('Published does not override a suitability code for another use', () => {
+  const report = cli('wrong-suitability', 1);
+  const row = report.intake.register.find(row => row.id === 'ARS-101');
+  assert.equal(row.informationState, 'Published');
+  assert.equal(row.state, 'state_or_suitability_not_permitted');
+  for (const id of ['2D', '3D']) assert.equal(report.stages[id].status, 'blocked');
 });
