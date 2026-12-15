@@ -28,3 +28,5 @@ Register menunjukkan dokumen berlaku, pihak yang berwenang, gap dan konflik. Tah
 ## Kasus uji sintetis
 
 Jalankan [contoh partisi Zona A](../../workflows/kontraktor-paket-awal.md). Dua TIDP dirangkum menjadi satu MIDP. Satu partisi ditautkan ke jadwal, item BoQ dan dua atribut yang ditetapkan EIR sintetis. Kontrol negatif mencakup revisi salah, selisih BoQ, konflik RKS/gambar, TIDP belum lengkap, MIDP yang merujuk revisi TIDP yang keliru, serta 4D dengan 3D yang belum siap.
+
+Catat rujukan perjanjian dan bandingkan tebal partisi pada RKS serta detail di [contoh register](assets/register.csv) (`SIM-INTAKE-01` dan `SIM-INTAKE-02`).

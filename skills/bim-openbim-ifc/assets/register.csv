@@ -1,0 +1,3 @@
+id,proyek,area,sumber,revisi,lokasi_bukti,skema,entitas,tag,panjang_sumber_mm,panjang_impor_m,selisih_mm,batas_mm,temuan,pic,status,tindak_lanjut
+SIM-IFC-01,SIM-GEDUNG,L02-A,ARS-P1-MDL,R02,GRID-A / P1 / uji A,IFC4,IfcWall,P1,3200,3.2,0,2,Panjang sumbu sesuai setelah konversi satuan,Koordinator BIM,siap_ditinjau,Tinjau bukti impor bersama penerima
+SIM-IFC-02,SIM-GEDUNG,L02-A,ARS-P1-MDL,R02,GRID-A / P1 / uji B,IFC4,IfcWall,P1,3200,3.12,80,2,Panjang sumbu kurang 80 mm,Koordinator ARS,perlu_klarifikasi,Periksa batas ekspor dan ukur ulang pada salinan baru

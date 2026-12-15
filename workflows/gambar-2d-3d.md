@@ -61,7 +61,7 @@ Semua keluaran lokal berstatus `proposal_only` dengan `cdeState: null`. Keadaan 
 | `denah-2d.dxf` | Buka di CAD dengan satuan mm. Layer `WALL_OUTLINE` berisi kontur tertutup, `WALL_AXIS` berisi sumbu dan `WALL_ID` berisi label. Bila dua ID tampak sama setelah penyesuaian format DXF, semua label mendapat nomor sesuai daftar SVG. |
 | `model-3d.svg` | Periksa aksonometri, tinggi dan elevasi tiap segmen. |
 | `model-3d.ifc` | Buka di penampil IFC4. Tiap segmen menjadi satu `IfcWall` dengan ID asal di `Tag` dan tipe di `ObjectType`. Model draf memakai satu bangunan bernama sesuai `frame`, tanpa menebak lokasi atau lantai. GUID dibuat ulang setiap ekspor. |
-| `model-3d.obj` | Impor sebagai geometri dengan Z ke atas dan satu unit sama dengan 1 mm. Tiap dinding berupa prisma tertutup terpisah. |
+| `model-3d.obj` | Impor sebagai geometri dengan Z ke atas dan satu unit sama dengan 1 mm. Tiap dinding berupa prisma tertutup terpisah. Pertahankan pemisahan per objek dan matikan penggabungan titik antardinding saat memeriksa volume atau ketertutupan. |
 | `geometri.json` | Periksa ID asli, sumbu, panjang, tebal dan empat sudut dalam mm. Untuk 3D, cocokkan juga elevasi dan tinggi. |
 
 Pada contoh miring, hasil yang diharapkan adalah panjang 5000 mm, tebal 100 mm dan tinggi 2700 mm. Cocokkan dasar model dengan keempat sudut denah. Jika label di SVG saling menutupi, periksa angka di JSON dan buka DXF atau IFC untuk mengukur langsung. SVG memakai skala tampilan otomatis dan urutan kedalaman sederhana.

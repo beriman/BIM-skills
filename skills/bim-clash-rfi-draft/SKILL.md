@@ -21,5 +21,7 @@ Draf siap direview dengan pertanyaan jelas, konteks, dampak, lokasi, revisi dan 
 ## Kasus uji sintetis
 Ukuran bukaan beda di denah dan detail. Draf mencantumkan dua angka beserta kode/revisi dan meminta satu ukuran acuan, bukan memilih sendiri.
 
+Tautkan kedua sumber bukaan dan pertanyaan untuk perencana pada [contoh register](assets/register.csv) (`SIM-RFI-01` dan `SIM-RFI-02`).
+
 ## Rujukan
 - [Panduan resmi](https://help.autodesk.com/cloudhelp/2026/ENU/Navisworks-Clash-Detective/files/GUID-FCC9E5E1-2717-48D2-8DBE-2055CF2DC61E.htm)

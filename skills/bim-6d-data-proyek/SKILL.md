@@ -28,4 +28,6 @@ Tahan pengisian jika proyek belum mendefinisikan penggunaan atau atribut wajib, 
 
 ## Kasus uji sintetis
 
+Tautkan atribut, bukti nilai dan kebutuhan proyek melalui [contoh register](assets/register.csv) (`SIM-6D-01` dan `SIM-6D-02`).
+
 Profil contoh memilih 6D untuk kinerja/keberlanjutan. P1 memakai indeks peredaman udara 38 dB dari PERF-01, dengan daftar atribut pada EIR-01. Jalankan `node examples/contractor-package.mjs --stage 6D`.

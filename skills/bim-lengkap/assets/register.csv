@@ -1,0 +1,3 @@
+id,proyek,area,sumber,revisi,lokasi_bukti,tujuan,alur,persyaratan,keluaran,pemeriksa,pic,status,tindak_lanjut
+SIM-ALUR-01,SIM-GEDUNG,L02-A,ARS-101 dan ARS-301,R02,GRID-A dan potongan A,Tinjau P1,gambar,Tebal 100 mm dan elevasi 3400 hingga 6100 mm,Denah dan model P1,Koordinator BIM,Tim arsitektur,siap_ditinjau,Periksa silang ID dan tinggi 2700 mm
+SIM-ALUR-02,SIM-GEDUNG,L02-A,ARS-101,R02,GRID-A,Tinjau P1,gambar,Elevasi dasar dan puncak belum terverifikasi,Denah P1 saja,Koordinator BIM,Tim arsitektur,perlu_klarifikasi,Minta potongan dengan elevasi sebelum memodelkan P1

@@ -1,0 +1,3 @@
+id,proyek,area,sumber,revisi,lokasi_bukti,tanggal_tangkap,sampel_terukur,sampel_rencana,cakupan_persen,batas_cakupan_persen,residu_kontrol_maks_mm,batas_kontrol_mm,deviasi_model_maks_mm,batas_deviasi_mm,oklusi_kritis,pic,status,tindak_lanjut
+SIM-EKS-01,SIM-GEDUNG,L02-A,SCAN-REG-01,R02,potongan S02 dan kontrol CP-03,2026-05-11,98,100,98,95,8,10,12,15,tidak,Koordinator BIM,siap_ditinjau,Tinjau bukti potongan dan model bersama tim desain
+SIM-EKS-02,SIM-GEDUNG,L02-A,SCAN-REG-01,R02,potongan S03 di atas plafon koridor,2026-05-11,82,100,82,95,8,10,11,15,ya,Surveyor,perlu_klarifikasi,Minta akses plafon dan lengkapi cakupan lalu ulangi pemeriksaan

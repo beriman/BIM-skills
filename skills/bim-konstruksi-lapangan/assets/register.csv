@@ -1,0 +1,3 @@
+id,proyek,area,sumber,revisi,lokasi_bukti,elemen,lot,aktivitas,inspeksi,tanggal_ukur,rencana_y_mm,aktual_y_mm,toleransi_mm,bukti,temuan,pic,status,tindak_lanjut
+SIM-LAP-01,SIM-GEDUNG,L02-A,SD-ARS-021,R02,GRID-A / Detail 05 / muka utara,P1,LOT-P1,A220,ITP-ARS-02 titik 3 / hold,2026-10-16,50,52,5,FORM-QC-019 / foto F01 dan ukur U01,Selisih 2 mm memenuhi batas ukuran,Inspektur QA/QC,siap_ditinjau,Tinjau bukti ukur dan catat pelepasan hold point melalui ITP
+SIM-LAP-02,SIM-GEDUNG,L02-A,SD-ARS-021,R02,GRID-A / Detail 06 / muka utara,P2,LOT-P2,A230,ITP-ARS-02 titik 3 / hold,2026-10-16,50,68,5,FORM-QC-020 / foto F02 dan ukur U01,Selisih 18 mm melampaui batas 5 mm,Inspektur QA/QC,perlu_klarifikasi,Tahan lot terkait dan siapkan NCR untuk disposisi serta inspeksi ulang

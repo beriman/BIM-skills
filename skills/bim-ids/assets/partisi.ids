@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ids xmlns="http://standards.buildingsmart.org/IDS"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="http://standards.buildingsmart.org/IDS https://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <info>
+    <title>Partisi sintetis IFC4</title>
+    <version>R02</version>
+    <description>Contoh khusus tiga dinding dari examples/partitions.json.</description>
+  </info>
+  <specifications>
+    <specification name="Identitas dan tipe partisi" identifier="PARTISI-01" ifcVersion="IFC4">
+      <applicability minOccurs="1" maxOccurs="unbounded">
+        <entity>
+          <name><simpleValue>IFCWALL</simpleValue></name>
+        </entity>
+      </applicability>
+      <requirements>
+        <attribute cardinality="required">
+          <name><simpleValue>Tag</simpleValue></name>
+        </attribute>
+        <attribute cardinality="required">
+          <name><simpleValue>ObjectType</simpleValue></name>
+          <value><simpleValue>P-120</simpleValue></value>
+        </attribute>
+      </requirements>
+    </specification>
+  </specifications>
+</ids>

@@ -22,5 +22,7 @@ Laporan berisi revisi sumber, tes/set/toleransi, jumlah per status, viewpoint, d
 ## Kasus uji sintetis
 ARS Rev.02 dan MEP Rev.04, satu penetrasi dengan bukaan disetujui, satu bentrok nyata, satu set model bergeser. Federasi bergeser ditolak sebelum tes; bukaan tidak dianggap selesai otomatis ketika revisi berubah.
 
+Catat versi federasi, pasangan elemen, toleransi dan bukti triase pada [contoh register](assets/register.csv) (`SIM-NAV-01` dan `SIM-NAV-02`).
+
 ## Rujukan
 - [Panduan resmi](https://help.autodesk.com/cloudhelp/2027/ENU/Navisworks-Clash-Detective/files/GUID-B13377D4-8AFA-4E95-8435-C6DC4DF26AF4.htm)

@@ -28,4 +28,6 @@ Tahan pemetaan atau kesimpulan urutan bila model/QA belum siap, revisi model ata
 
 ## Kasus uji sintetis
 
+Rekam pemetaan elemen ke aktivitas dan status prasyarat 3D pada [contoh register](assets/register.csv) (`SIM-4D-01` dan `SIM-4D-02`).
+
 P1 → `L02.PARTISI` → `A220` pada baseline `BL-L2-R02`, setelah `A210`. Jika 3D belum siap, tahap 4D tetap tertahan. Jalankan `node examples/contractor-package.mjs --stage 4D`.

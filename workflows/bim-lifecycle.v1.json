@@ -1,0 +1,160 @@
+{
+  "id": "bim-lifecycle",
+  "version": 1,
+  "informationManagement": {
+    "reference": "ISO 19650",
+    "skill": "skills/bim-iso-19650/SKILL.md",
+    "guidance": "references/iso-19650-workflow.md"
+  },
+  "groups": [
+    {
+      "name": "Strategi dan tata kelola",
+      "skills": [
+        {"id":"bim-lengkap","title":"Mulai pekerjaan BIM","output":"Peta keputusan, lingkup dan hasil per tim","keywords":"pilih alur koordinator BIM manager rencana lengkap"},
+        {"id":"bim-iso-19650","title":"ISO 19650","output":"Matriks persyaratan, bukti dan keputusan","keywords":"standar BIM audit kepatuhan tata kelola CDE"},
+        {"id":"bim-kebutuhan-informasi","title":"Kebutuhan pemilik","output":"Matriks OIR, PIR, AIR dan EIR","keywords":"klien pemberi tugas persyaratan informasi penerimaan KAK TOR tender"},
+        {"id":"bim-bep-mobilisasi","title":"BEP dan mobilisasi","output":"Rencana pelaksanaan BIM dan hasil uji pertukaran","keywords":"BIM execution plan kickoff RACI tanggung jawab kapasitas tender"},
+        {"id":"bim-keamanan-informasi","title":"Keamanan informasi","output":"Daftar sensitivitas, akses dan batas distribusi","keywords":"privasi izin data sensitif redaksi ISO 19650-5"},
+        {"id":"bim-cde-revisi","title":"CDE dan kendali revisi","output":"Register kontainer, versi, status dan penggunaan","keywords":"common data environment penamaan kode WIP shared published arsip dokumen"},
+        {"id":"bim-loin-klasifikasi","title":"Kebutuhan informasi per objek","output":"Matriks geometri, atribut, dokumen dan klasifikasi","keywords":"LOIN level of information need LOD LOI kamus properti"},
+        {"id":"bim-kontraktor-paket-awal","title":"Penerimaan paket kontraktor","output":"Register sumber, batas lingkup dan klarifikasi","keywords":"tahap 0 intake pemahaman proyek PDF gambar kontrak spesifikasi"},
+        {"id":"tidp-task-information-delivery","title":"TIDP tiap tim","output":"Rencana kontainer, penanggung jawab dan tenggat tim","keywords":"task information delivery plan dependensi"},
+        {"id":"midp-master-information-delivery","title":"MIDP lintas tim","output":"Baseline penyerahan dan dependensi antartim","keywords":"master information delivery plan milestone jadwal"}
+      ]
+    },
+    {
+      "name": "Survei dan konteks",
+      "skills": [
+        {"id":"bim-survei-koordinat","title":"Survei dan koordinat","output":"Daftar titik kontrol, datum, transformasi dan selisih","keywords":"CRS georeferensi geodesi benchmark topografi shared coordinates GIS"},
+        {"id":"bim-kondisi-eksisting","title":"Kondisi eksisting","output":"Peta cakupan, akurasi dan area belum terukur","keywords":"scan to BIM point cloud laser LiDAR renovasi as-is"},
+        {"id":"bim-infrastruktur","title":"Infrastruktur dan GIS","output":"Register stasiun, profil dan elevasi jaringan","keywords":"Civil 3D jalan drainase koridor lahan utilitas alignment STA IFC 4.3"}
+      ]
+    },
+    {
+      "name": "Produksi 2D dan 3D",
+      "skills": [
+        {"id":"bim-pustaka-objek","title":"Pustaka objek","output":"Katalog tipe, parameter dan pengujian objek","keywords":"family Revit library komponen template penamaan"},
+        {"id":"bim-arsitektur","title":"Arsitektur","output":"Daftar ruang, luas, dinding dan bukaan","keywords":"arsitek denah desain bangunan gedung rumah zonasi pintu jendela luas bersih"},
+        {"id":"bim-struktur","title":"Struktur","output":"Register elemen, sumbu, elevasi dan antarmuka","keywords":"kolom balok pelat fondasi struktur baja beton grid"},
+        {"id":"bim-mep","title":"MEP dan sistem bangunan","output":"Daftar sistem, sambungan dan ruang bebas","keywords":"MEPF mekanikal elektrikal plumbing HVAC AHU duct pipa kabel listrik"},
+        {"id":"bim-2d-gambar-kerja","title":"Denah 2D","output":"Denah dinding berdimensi dalam SVG dan DXF","keywords":"gambar kerja CAD AutoCAD partisi denah drafting"},
+        {"id":"raka-revit-gambar-kerja","title":"Model 3D dari gambar kerja","output":"Usulan geometri, tipe, level dan bukti sumber","keywords":"pemodelan 3D Revit RVT IFC4 OBJ partisi dinding"},
+        {"id":"bim-dokumentasi-lembar","title":"Dokumentasi gambar","output":"Daftar lembar, tampilan, anotasi dan revisi","keywords":"sheet shop drawing denah potongan tampak detail skala title block PDF 2D"},
+        {"id":"bim-model-quality-check","title":"QA/QC model","output":"Daftar temuan model per objek dan bukti uji ulang","keywords":"cek kualitas kesehatan model audit duplikasi validasi QA QC"}
+      ]
+    },
+    {
+      "name": "Pertukaran dan koordinasi",
+      "skills": [
+        {"id":"bim-openbim-ifc","title":"Pertukaran IFC","output":"Peta ekspor dan laporan perbandingan IFC","keywords":"openBIM buildingSMART interoperabilitas import ekspor GlobalId Pset schema"},
+        {"id":"bim-ids","title":"Persyaratan IDS","output":"Spesifikasi IDS dan laporan atribut IFC per objek","keywords":"information delivery specification openBIM validasi XML properti aturan"},
+        {"id":"bim-federasi-model","title":"Federasi model","output":"Register model disiplin dan hasil cek posisi","keywords":"gabung model koordinasi transformasi overlay NWC NWD"},
+        {"id":"navisworks-clash-detection","title":"Deteksi benturan","output":"Matriks tes dan temuan clash dengan lokasi","keywords":"Navisworks Manage hard clash clearance interferensi koordinasi konflik"},
+        {"id":"bim-isu-bcf","title":"Pengelolaan isu BCF","output":"Register topik, sudut pandang dan bukti uji ulang","keywords":"openBIM issue viewpoint BIM collaboration format koordinasi GUID"},
+        {"id":"bim-clash-rfi-draft","title":"Klarifikasi RFI","output":"Draf pertanyaan, referensi isu dan dampak","keywords":"request for information konflik benturan desain keputusan teknis"}
+      ]
+    },
+    {
+      "name": "Waktu, biaya dan kinerja",
+      "skills": [
+        {"id":"bim-4d-konstruksi","title":"Penjadwalan 4D","output":"Pemetaan elemen ke aktivitas dan WBS","keywords":"jadwal konstruksi waktu urutan simulasi durasi baseline schedule"},
+        {"id":"material-quantity-takeoff","title":"Kuantitas material","output":"Rekap volume, luas, aturan ukur dan pengecualian","keywords":"quantity takeoff QTO MTO hitung material kuantitas volume"},
+        {"id":"bim-5d-kuantitas-biaya","title":"Estimasi biaya 5D","output":"Rekonsiliasi kuantitas, BoQ dan estimasi biaya","keywords":"RAB harga satuan anggaran biaya konstruksi AHSP estimator"},
+        {"id":"bim-6d-data-proyek","title":"Data 6D sesuai profil","output":"Register atribut 6D dengan sumber dan metode","keywords":"kinerja performa sustainability keberlanjutan profil EIR"},
+        {"id":"bim-karbon-energi","title":"Karbon dan energi","output":"Rekap emisi atau intensitas energi beserta batas hitung","keywords":"LCA EPD CO2e energi EUI sustainability keberlanjutan"}
+      ]
+    },
+    {
+      "name": "Pelaksanaan lapangan",
+      "skills": [
+        {"id":"bim-konstruksi-lapangan","title":"Paket kerja lapangan","output":"Daftar kesiapan zona dan bukti inspeksi","keywords":"konstruksi metode kerja ITP pekerjaan site hold point"},
+        {"id":"bim-perubahan-progres","title":"Perubahan dan progres","output":"Log perubahan dan rekonsiliasi progres terukur","keywords":"revisi pekerjaan kemajuan volume aktual addendum variation order 4D 5D"},
+        {"id":"bim-k3","title":"Informasi K3","output":"Register bahaya, pengendalian dan risiko sisa","keywords":"keselamatan kesehatan SMKK HSE ISO 19650-6 lapangan"},
+        {"id":"bim-as-built","title":"Rekaman as-built","output":"Rekonsiliasi perubahan dan kondisi terpasang","keywords":"redline asbuilt verifikasi lapangan gambar akhir"}
+      ]
+    },
+    {
+      "name": "Serah terima dan operasi",
+      "skills": [
+        {"id":"bim-commissioning","title":"Commissioning","output":"Catatan uji fungsi, defek, koreksi dan uji ulang","keywords":"pengujian performa testing T&C AHU penerimaan sistem"},
+        {"id":"bim-7d-data-proyek","title":"Data 7D sesuai profil","output":"Peta elemen, aset, atribut dan bukti 7D","keywords":"operasi pemeliharaan manual garansi EIR AIR"},
+        {"id":"bim-serah-terima","title":"Serah terima","output":"Indeks paket, hasil pemeriksaan dan bukti penerimaan","keywords":"handover PIM AIM COBie O&M penyerahan aset"},
+        {"id":"bim-operasi-aset","title":"Operasi aset","output":"Register perubahan AIM dan riwayat pemeliharaan","keywords":"facility management FM CMMS CAFM maintenance operasi aset AIR"}
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "strategi",
+      "title": "Tentukan kebutuhan pemilik",
+      "goal": "Tautkan keputusan pemilik ke EIR, kebutuhan tiap objek, hak akses dan uji mobilisasi.",
+      "steps": ["bim-lengkap","bim-iso-19650","bim-kebutuhan-informasi","bim-loin-klasifikasi","bim-keamanan-informasi","bim-cde-revisi","bim-bep-mobilisasi"]
+    },
+    {
+      "id": "kontraktor",
+      "title": "Terima paket dan susun rencana",
+      "goal": "Pilih sumber yang boleh digunakan dan selaraskan BEP, TIDP serta MIDP sebelum produksi.",
+      "steps": ["bim-kontraktor-paket-awal","bim-cde-revisi","bim-bep-mobilisasi","tidp-task-information-delivery","midp-master-information-delivery"]
+    },
+    {
+      "id": "tapak",
+      "title": "Ukur tapak dan infrastruktur",
+      "goal": "Cocokkan datum, kondisi terukur dan profil koridor dengan tujuan pertukaran.",
+      "steps": ["bim-survei-koordinat","bim-kondisi-eksisting","bim-infrastruktur","bim-openbim-ifc","bim-model-quality-check"]
+    },
+    {
+      "id": "gedung",
+      "title": "Modelkan gedung lintas disiplin",
+      "goal": "Satukan referensi arsitektur, struktur dan MEP lalu cek antarmuka model.",
+      "steps": ["bim-survei-koordinat","bim-loin-klasifikasi","bim-pustaka-objek","bim-arsitektur","bim-struktur","bim-mep","bim-model-quality-check","bim-federasi-model"]
+    },
+    {
+      "id": "gambar",
+      "title": "Buat gambar 2D dan model 3D",
+      "goal": "Periksa sumber, dimensi dan elevasi. Turunkan lembar dari versi yang sama.",
+      "steps": ["bim-kontraktor-paket-awal","bim-2d-gambar-kerja","raka-revit-gambar-kerja","bim-dokumentasi-lembar","bim-model-quality-check"]
+    },
+    {
+      "id": "openbim",
+      "title": "Tukar IFC dan periksa IDS",
+      "goal": "Petakan atribut yang diminta, uji pertukaran dan catat isu per GlobalId.",
+      "steps": ["bim-loin-klasifikasi","bim-openbim-ifc","bim-ids","bim-isu-bcf"]
+    },
+    {
+      "id": "koordinasi",
+      "title": "Selesaikan benturan",
+      "goal": "Verifikasi model, lokasi dan revisi. Uji ulang setiap koreksi dan ajukan RFI bila perlu.",
+      "steps": ["bim-model-quality-check","bim-federasi-model","navisworks-clash-detection","bim-isu-bcf","bim-clash-rfi-draft"]
+    },
+    {
+      "id": "waktu-biaya",
+      "title": "Hubungkan 4D dan 5D",
+      "goal": "Cocokkan objek ke WBS, aturan ukur, BoQ dan baseline sebelum mengukur perubahan.",
+      "steps": ["bim-model-quality-check","bim-4d-konstruksi","material-quantity-takeoff","bim-5d-kuantitas-biaya","bim-perubahan-progres"]
+    },
+    {
+      "id": "kinerja",
+      "title": "Evaluasi karbon dan energi",
+      "goal": "Periksa cakupan, faktor, metode serta data kinerja yang diminta proyek.",
+      "steps": ["bim-loin-klasifikasi","material-quantity-takeoff","bim-6d-data-proyek","bim-karbon-energi"]
+    },
+    {
+      "id": "lapangan",
+      "title": "Kendalikan pekerjaan lapangan",
+      "goal": "Konfirmasikan revisi, risiko, inspeksi dan perubahan sebelum merekam kondisi terpasang.",
+      "steps": ["bim-cde-revisi","bim-dokumentasi-lembar","bim-k3","bim-konstruksi-lapangan","bim-perubahan-progres","bim-as-built"]
+    },
+    {
+      "id": "serah-terima",
+      "title": "Siapkan serah terima aset",
+      "goal": "Rekonsiliasi AIR, redline, uji fungsi, bukti aset dan indeks paket sebelum ditinjau penerima.",
+      "steps": ["bim-kebutuhan-informasi","bim-as-built","bim-commissioning","bim-k3","bim-7d-data-proyek","bim-serah-terima"]
+    },
+    {
+      "id": "operasi",
+      "title": "Rawat dan perbarui informasi aset",
+      "goal": "Mulai dari AIR dan AIM terakhir yang diterima. Gunakan serah terima bila ada paket baru. Rekonsiliasi perubahan dengan CMMS.",
+      "steps": ["bim-kebutuhan-informasi","bim-keamanan-informasi","bim-serah-terima","bim-operasi-aset"]
+    }
+  ]
+}
