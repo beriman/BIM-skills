@@ -3,7 +3,9 @@ const sn=x=>typeof x==='string'&&!!x.trim();
 const records=x=>Array.isArray(x)?x:[];
 const same=(a,b)=>a?.projectId===b.projectId&&a?.scopeId===b.scopeId&&a?.purpose===b.purpose;
 const denied=reason=>({status:'blocked',reason,operations:[]});
-const essentials=['work_scope','applicable_revision','location_and_levels','grid_and_frame','units','acceptance_criteria'];
+export const requiredProjectTopics=Object.freeze([
+  'work_scope','applicable_revision','location_and_levels','grid_and_frame','units','acceptance_criteria',
+]);
 const makeKey=ref=>JSON.stringify([ref.id,ref.revision,ref.locator]);
 
 /**
@@ -19,7 +21,7 @@ export async function buildProjectUnderstanding(input,host) {
   }
   const context={projectId,scopeId,purpose};
   if((await host.authorizeContext(context))!==true) return denied('project_context_not_authorized');
-  const required=[...new Set([...essentials,...records(input.requiredTopics).filter(sn)])];
+  const required=[...new Set([...requiredProjectTopics,...records(input.requiredTopics).filter(sn)])];
   const previous=typeof host.loadPrivateDraft==='function'?await host.loadPrivateDraft(context):null;
   const carry=previous?.schemaVersion===1&&same(previous.context,context)
     ? [...records(previous.facts),...records(previous.open).flatMap(q=>records(q?.options))]

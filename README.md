@@ -27,6 +27,7 @@ Untuk memakai ukuran sendiri, salin [contoh JSON](examples/partitions.json), lal
 ## Pemeriksaan paket kontraktor
 
 - [Katalog skill dalam urutan kerja](skills/README.md)
+- [Subskill Tahap 0 untuk membaca dan memahami proyek](workflows/pemahaman-proyek.md)
 - [Workflow, manifest, dan contoh sintetis per tahap](workflows/kontraktor-paket-awal.md)
 - [Harness dengan adapter model dan alat](src/harness.mjs)
 
