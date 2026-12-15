@@ -5,15 +5,14 @@ import { renderPlanDxf } from './wall-dxf.mjs';
 import { wallMesh } from './wall-obj.mjs';
 import { renderModelIfc } from './wall-ifc.mjs';
 
-// Local drafting only. Never treat dimensions supplied here as reviewed project evidence.
-export function createWallFiles(input, mode = 'both', trace) {
+export function normalizeWalls(input, mode) {
   if (!['2D', '3D', 'both'].includes(mode)) throw new Error('Pilih mode 2D, 3D atau both.');
   const { frame, units, walls } = input ?? {};
   if (typeof frame !== 'string' || !frame.trim() || !hasUnit(units) || !Array.isArray(walls) || !walls.length) {
     throw new Error('Isi frame, units (mm, cm atau m) dan daftar walls.');
   }
   const ids = new Set();
-  const intents = walls.map((row, index) => {
+  return walls.map((row, index) => {
     const label = 'Dinding ' + (index + 1);
     if ((row?.frame !== undefined && row.frame !== frame) || (row?.units !== undefined && row.units !== units)) {
       throw new Error(label + ' harus memakai frame dan units yang sama dengan dokumen.');
@@ -28,7 +27,12 @@ export function createWallFiles(input, mode = 'both', trace) {
     ids.add(intent.wall.trim());
     return intent;
   });
+}
 
+// Local drafting only. Never treat dimensions supplied here as reviewed project evidence.
+export function createWallFiles(input, mode = 'both', trace) {
+  const intents = normalizeWalls(input, mode);
+  const { frame } = input;
   const files = {};
   if (mode !== '3D') {
     files['denah-2d.svg'] = renderPlanSvg(intents);

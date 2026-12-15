@@ -1,0 +1,735 @@
+{
+  "version": 1,
+  "project": {
+    "id": "SIM-GEDUNG",
+    "area": "L02-A",
+    "purpose": "Tinjauan internal koordinasi partisi",
+    "asOf": "2026-10-21",
+    "recipient": "Koordinator BIM",
+    "synthetic": true,
+    "eir": "EIR",
+    "bep": "BEP"
+  },
+  "policy": {
+    "id": "SIM-STD",
+    "revision": "R02",
+    "policyRef": "BEP-01 R02 tabel 4, penggunaan untuk tinjauan internal L02",
+    "allowed": [
+      {
+        "informationState": "Published",
+        "suitabilityCode": "SIM-TINJAU"
+      },
+      {
+        "informationState": "Shared",
+        "suitabilityCode": "SIM-KOORD"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "key": "EIR",
+      "id": "EIR-01",
+      "revision": "R02",
+      "locator": "Tabel penyerahan M1–M3 dan 6D butir 6",
+      "classification": "Persyaratan",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    },
+    {
+      "key": "BEP",
+      "id": "BEP-01",
+      "revision": "R02",
+      "locator": "Tabel 4 dan 7, koordinasi area L02",
+      "classification": "Metode",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    },
+    {
+      "key": "AIR",
+      "id": "AIR-01",
+      "revision": "R02",
+      "locator": "Baris 7D termasuk dokumen garansi partisi pada saat serah terima",
+      "classification": "Persyaratan",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    },
+    {
+      "key": "TIDP-ARS",
+      "id": "TIDP-ARS",
+      "revision": "R02",
+      "locator": "Kontainer tim ARS / L02-A",
+      "classification": "Rencana",
+      "informationState": "Shared",
+      "suitabilityCode": "SIM-KOORD",
+      "currentForPurpose": true
+    },
+    {
+      "key": "TIDP-PLN",
+      "id": "TIDP-PLN",
+      "revision": "R02",
+      "locator": "Kontainer tim PLN / L02-A",
+      "classification": "Rencana",
+      "informationState": "Shared",
+      "suitabilityCode": "SIM-KOORD",
+      "currentForPurpose": true
+    },
+    {
+      "key": "TIDP-QS",
+      "id": "TIDP-QS",
+      "revision": "R02",
+      "locator": "Kontainer tim QS / L02-A",
+      "classification": "Rencana",
+      "informationState": "Shared",
+      "suitabilityCode": "SIM-KOORD",
+      "currentForPurpose": true
+    },
+    {
+      "key": "TIDP-ENV",
+      "id": "TIDP-ENV",
+      "revision": "R02",
+      "locator": "Kontainer tim ENV / L02-A",
+      "classification": "Rencana",
+      "informationState": "Shared",
+      "suitabilityCode": "SIM-KOORD",
+      "currentForPurpose": true
+    },
+    {
+      "key": "TIDP-FM",
+      "id": "TIDP-FM",
+      "revision": "R02",
+      "locator": "Kontainer tim FM / L02-A",
+      "classification": "Rencana",
+      "informationState": "Shared",
+      "suitabilityCode": "SIM-KOORD",
+      "currentForPurpose": true
+    },
+    {
+      "key": "TR",
+      "id": "TR-21",
+      "revision": "R02",
+      "locator": "Riwayat pengiriman L02 sampai 21 Oktober 2026, baris 1–5",
+      "classification": "Pengiriman",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    },
+    {
+      "key": "MODEL",
+      "id": "ARS-MDL",
+      "revision": "R02",
+      "locator": "GRID-A, lantai L02, P1 sampai P3",
+      "classification": "Model",
+      "informationState": "Shared",
+      "suitabilityCode": "SIM-KOORD",
+      "currentForPurpose": true
+    },
+    {
+      "key": "QA",
+      "id": "QA-ARS",
+      "revision": "R02",
+      "locator": "Lembar ukur ARS-MDL R02, baris P1–P3",
+      "classification": "Pemeriksaan",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    },
+    {
+      "key": "SCH",
+      "id": "SCH-01",
+      "revision": "R02",
+      "locator": "BL-L2-R02, A210 sampai A240",
+      "classification": "Jadwal",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    },
+    {
+      "key": "SITE",
+      "id": "PROG-21",
+      "revision": "R02",
+      "locator": "Inspeksi tanggal 21 Oktober 2026, lot 1–3",
+      "classification": "Lapangan",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    },
+    {
+      "key": "BOQ",
+      "id": "BQ-01",
+      "revision": "R02",
+      "locator": "Item AR-014 dan AR-015",
+      "classification": "Kuantitas",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    },
+    {
+      "key": "QTO",
+      "id": "RKS-09",
+      "revision": "R02",
+      "locator": "Partisi §2, luas bruto satu sisi",
+      "classification": "Aturan ukur",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    },
+    {
+      "key": "RATE",
+      "id": "RATE-01",
+      "revision": "R02",
+      "locator": "Daftar harga 2 Oktober 2026, P-120",
+      "classification": "Biaya",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    },
+    {
+      "key": "EPD",
+      "id": "EPD-01",
+      "revision": "R02",
+      "locator": "EPD sintetis blok P-120, GWP A1–A3 per m³",
+      "classification": "Lingkungan",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    },
+    {
+      "key": "ENERGY",
+      "id": "SIM-EN-01",
+      "revision": "R02",
+      "locator": "Tabel simulasi energi tapak dan luas terkondisi L02",
+      "classification": "Kinerja",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    },
+    {
+      "key": "OM",
+      "id": "OM-01",
+      "revision": "R02",
+      "locator": "Inspeksi P-120 setiap tiga bulan, Bab 4",
+      "classification": "Pemeliharaan",
+      "informationState": "Published",
+      "suitabilityCode": "SIM-TINJAU",
+      "currentForPurpose": true
+    }
+  ],
+  "planning": {
+    "expectedTeams": [
+      "ARS",
+      "PLN",
+      "QS",
+      "ENV",
+      "FM"
+    ],
+    "milestones": [
+      {
+        "id": "M1",
+        "date": "2026-10-13"
+      },
+      {
+        "id": "M2",
+        "date": "2026-10-20"
+      },
+      {
+        "id": "M3",
+        "date": "2026-10-30"
+      }
+    ],
+    "plans": [
+      {
+        "team": "ARS",
+        "id": "TIDP-ARS",
+        "revision": "R02",
+        "source": "TIDP-ARS",
+        "rows": [
+          {
+            "id": "ARS-DRW",
+            "title": "Denah partisi L02",
+            "owner": "Drafter ARS",
+            "reviewer": "Arsitek zona",
+            "format": "DXF",
+            "purpose": "Kontrol posisi",
+            "acceptance": "ID, grid dan ukuran tiga partisi cocok",
+            "milestone": "M1",
+            "start": "2026-10-01",
+            "check": "2026-10-02",
+            "due": "2026-10-03",
+            "dependsOn": [],
+            "actual": "2026-10-03",
+            "actualSource": "TR",
+            "stage": "2D"
+          },
+          {
+            "id": "ARS-MDL",
+            "title": "Model partisi L02",
+            "owner": "Modeler ARS",
+            "reviewer": "Koordinator ARS",
+            "format": "IFC4",
+            "purpose": "Acuan lintas disiplin",
+            "acceptance": "P1 sampai P3 terpetakan ke denah dan elevasi desain",
+            "milestone": "M1",
+            "start": "2026-10-04",
+            "check": "2026-10-06",
+            "due": "2026-10-07",
+            "dependsOn": [
+              "ARS-DRW"
+            ],
+            "actual": "2026-10-07",
+            "actualSource": "TR",
+            "stage": "3D"
+          }
+        ]
+      },
+      {
+        "team": "PLN",
+        "id": "TIDP-PLN",
+        "revision": "R02",
+        "source": "TIDP-PLN",
+        "rows": [
+          {
+            "id": "PLN-4D",
+            "title": "Jadwal pemasangan",
+            "owner": "Planner",
+            "reviewer": "Koordinator pelaksanaan",
+            "format": "CSV",
+            "purpose": "Tinjauan urutan",
+            "acceptance": "Aktivitas, WBS dan elemen selaras",
+            "milestone": "M1",
+            "start": "2026-10-08",
+            "check": "2026-10-10",
+            "due": "2026-10-11",
+            "dependsOn": [
+              "ARS-MDL"
+            ],
+            "actual": "2026-10-11",
+            "actualSource": "TR",
+            "stage": "4D"
+          }
+        ]
+      },
+      {
+        "team": "QS",
+        "id": "TIDP-QS",
+        "revision": "R02",
+        "source": "TIDP-QS",
+        "rows": [
+          {
+            "id": "QS-5D",
+            "title": "Rekonsiliasi BoQ",
+            "owner": "Estimator",
+            "reviewer": "Lead QS",
+            "format": "CSV",
+            "purpose": "Tinjauan biaya",
+            "acceptance": "Setiap item memuat aturan ukur dan tarif bertanggal",
+            "milestone": "M1",
+            "start": "2026-10-08",
+            "check": "2026-10-11",
+            "due": "2026-10-12",
+            "dependsOn": [
+              "ARS-MDL"
+            ],
+            "actual": "2026-10-12",
+            "actualSource": "TR",
+            "stage": "5D"
+          }
+        ]
+      },
+      {
+        "team": "ENV",
+        "id": "TIDP-ENV",
+        "revision": "R02",
+        "source": "TIDP-ENV",
+        "rows": [
+          {
+            "id": "ENV-6D",
+            "title": "Karbon dan energi",
+            "owner": "Analis lingkungan",
+            "reviewer": "Lead lingkungan",
+            "format": "CSV",
+            "purpose": "Evaluasi kinerja",
+            "acceptance": "Faktor dan batas perhitungan dapat ditelusuri",
+            "milestone": "M2",
+            "start": "2026-10-13",
+            "check": "2026-10-15",
+            "due": "2026-10-16",
+            "dependsOn": [
+              "ARS-MDL",
+              "QS-5D"
+            ],
+            "actual": "2026-10-17",
+            "actualSource": "TR",
+            "stage": "6D"
+          }
+        ]
+      },
+      {
+        "team": "FM",
+        "id": "TIDP-FM",
+        "revision": "R02",
+        "source": "TIDP-FM",
+        "rows": [
+          {
+            "id": "FM-7D",
+            "title": "Data aset L02",
+            "owner": "Petugas aset",
+            "reviewer": "Pengelola fasilitas",
+            "format": "CSV",
+            "purpose": "Persiapan operasi",
+            "acceptance": "ID aset, dokumen dan jadwal inspeksi dapat ditelusuri",
+            "milestone": "M3",
+            "start": "2026-10-22",
+            "check": "2026-10-26",
+            "due": "2026-10-28",
+            "dependsOn": [
+              "ARS-MDL",
+              "PLN-4D"
+            ],
+            "stage": "7D"
+          }
+        ]
+      }
+    ],
+    "midp": {
+      "baseline": "MIDP-R02",
+      "sources": [
+        {
+          "id": "TIDP-ARS",
+          "revision": "R02"
+        },
+        {
+          "id": "TIDP-PLN",
+          "revision": "R02"
+        },
+        {
+          "id": "TIDP-QS",
+          "revision": "R02"
+        },
+        {
+          "id": "TIDP-ENV",
+          "revision": "R02"
+        },
+        {
+          "id": "TIDP-FM",
+          "revision": "R02"
+        }
+      ],
+      "changeReason": "Pembaruan koordinasi ARS dan pemindahan target FM dua hari sesuai risalah RK-02 butir 3.",
+      "previous": {
+        "baseline": "MIDP-R01",
+        "rows": [
+          {
+            "id": "ARS-DRW",
+            "due": "2026-10-03",
+            "tidpId": "TIDP-ARS",
+            "tidpRevision": "R01"
+          },
+          {
+            "id": "ARS-MDL",
+            "due": "2026-10-07",
+            "tidpId": "TIDP-ARS",
+            "tidpRevision": "R01"
+          },
+          {
+            "id": "PLN-4D",
+            "due": "2026-10-11",
+            "tidpId": "TIDP-PLN",
+            "tidpRevision": "R02"
+          },
+          {
+            "id": "QS-5D",
+            "due": "2026-10-12",
+            "tidpId": "TIDP-QS",
+            "tidpRevision": "R02"
+          },
+          {
+            "id": "ENV-6D",
+            "due": "2026-10-16",
+            "tidpId": "TIDP-ENV",
+            "tidpRevision": "R02"
+          },
+          {
+            "id": "FM-7D",
+            "due": "2026-10-26",
+            "tidpId": "TIDP-FM",
+            "tidpRevision": "R01"
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "mode": "walls",
+    "containerId": "ARS-MDL",
+    "revision": "R02",
+    "source": "MODEL",
+    "qaSource": "QA",
+    "frame": "GRID-A",
+    "units": "mm",
+    "walls": [
+      {
+        "wall": "P1",
+        "type": "P-120",
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          4800,
+          0
+        ],
+        "width": 120,
+        "base": 3400,
+        "top": 6100
+      },
+      {
+        "wall": "P2",
+        "type": "P-120",
+        "start": [
+          60,
+          60
+        ],
+        "end": [
+          60,
+          3260
+        ],
+        "width": 120,
+        "base": 3400,
+        "top": 6100
+      },
+      {
+        "wall": "P3",
+        "type": "P-120",
+        "start": [
+          4740,
+          60
+        ],
+        "end": [
+          4740,
+          2460
+        ],
+        "width": 120,
+        "base": 3400,
+        "top": 6100
+      }
+    ]
+  },
+  "schedule": {
+    "containerId": "PLN-4D",
+    "modelId": "ARS-MDL",
+    "modelRevision": "R02",
+    "baseline": "BL-L2-R02",
+    "source": "SCH",
+    "calendar": "calendar_days",
+    "activities": [
+      {
+        "id": "A210",
+        "title": "Pemeriksaan zona kerja",
+        "wbs": "L02.PERSIAPAN",
+        "start": "2026-10-15",
+        "finish": "2026-10-16",
+        "predecessors": [],
+        "elementIds": [],
+        "nonModelReason": "Inspeksi area sebelum pemasangan",
+        "actualSource": "SITE",
+        "actualPct": 100,
+        "actualStart": "2026-10-15",
+        "actualFinish": "2026-10-16"
+      },
+      {
+        "id": "A220",
+        "title": "Pemasangan partisi P1",
+        "wbs": "L02.PARTISI",
+        "start": "2026-10-17",
+        "finish": "2026-10-19",
+        "predecessors": [
+          {
+            "id": "A210",
+            "lagDays": 0
+          }
+        ],
+        "elementIds": [
+          "P1"
+        ],
+        "actualSource": "SITE",
+        "actualPct": 100,
+        "actualStart": "2026-10-17",
+        "actualFinish": "2026-10-19"
+      },
+      {
+        "id": "A230",
+        "title": "Pemasangan partisi P2",
+        "wbs": "L02.PARTISI",
+        "start": "2026-10-20",
+        "finish": "2026-10-23",
+        "predecessors": [
+          {
+            "id": "A220",
+            "lagDays": 0
+          }
+        ],
+        "elementIds": [
+          "P2"
+        ],
+        "actualSource": "SITE",
+        "actualPct": 40,
+        "actualStart": "2026-10-20"
+      },
+      {
+        "id": "A240",
+        "title": "Pemasangan partisi P3",
+        "wbs": "L02.PARTISI",
+        "start": "2026-10-25",
+        "finish": "2026-10-27",
+        "predecessors": [
+          {
+            "id": "A230",
+            "lagDays": 1
+          }
+        ],
+        "elementIds": [
+          "P3"
+        ],
+        "actualSource": "SITE",
+        "actualPct": 0
+      }
+    ]
+  },
+  "cost": {
+    "containerId": "QS-5D",
+    "modelId": "ARS-MDL",
+    "modelRevision": "R02",
+    "currency": "IDR",
+    "moneyDecimals": 0,
+    "measurementSource": "QTO",
+    "boqSource": "BOQ",
+    "items": [
+      {
+        "id": "AR-014",
+        "title": "Partisi sisi selatan dan barat",
+        "scope": "partisi",
+        "rule": "area_m2",
+        "unit": "m²",
+        "elementIds": [
+          "P1",
+          "P2"
+        ],
+        "quantity": 21.6,
+        "tolerance": 0.01,
+        "contractValue": 5184000,
+        "rate": {
+          "source": "RATE",
+          "unit": "m²",
+          "currency": "IDR",
+          "asOf": "2026-10-02",
+          "value": 250000
+        }
+      },
+      {
+        "id": "AR-015",
+        "title": "Partisi sisi timur",
+        "scope": "partisi",
+        "rule": "area_m2",
+        "unit": "m²",
+        "elementIds": [
+          "P3"
+        ],
+        "quantity": 6.48,
+        "tolerance": 0.01,
+        "contractValue": 1555200,
+        "rate": {
+          "source": "RATE",
+          "unit": "m²",
+          "currency": "IDR",
+          "asOf": "2026-10-02",
+          "value": 250000
+        }
+      }
+    ]
+  },
+  "performance": {
+    "containerId": "ENV-6D",
+    "modelId": "ARS-MDL",
+    "modelRevision": "R02",
+    "purpose": "Tinjauan karbon produk dan intensitas energi rancangan L02",
+    "requirementSource": "EIR",
+    "carbon": {
+      "module": "A1-A3",
+      "boundary": "Tiga partisi P-120 homogen tanpa bukaan, sambungan atau pelapis. Volume bruto dianggap volume neto satu produk.",
+      "entries": [
+        {
+          "elementIds": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "product": "Blok P-120 sintetis",
+          "source": "EPD",
+          "validFrom": "2025-01-01",
+          "validUntil": "2029-12-31",
+          "module": "A1-A3",
+          "unit": "m3",
+          "kgCO2ePerUnit": 180
+        }
+      ]
+    },
+    "energy": {
+      "method": "modelled",
+      "basis": "site",
+      "boundary": "Seluruh beban energi rancangan L02 pada area terkondisi 240 m² selama satu tahun simulasi.",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "source": "ENERGY",
+      "areaSource": "ENERGY",
+      "energyKwh": 27600,
+      "areaM2": 240
+    }
+  },
+  "assets": {
+    "containerId": "FM-7D",
+    "modelId": "ARS-MDL",
+    "modelRevision": "R02",
+    "purpose": "Rencana inspeksi partisi dan bukti serah terima untuk pengelola",
+    "air": "AIR",
+    "mode": "planning",
+    "requiredAtHandover": [
+      "warranty"
+    ],
+    "rows": [
+      {
+        "id": "PT-L02-01",
+        "elementId": "P1",
+        "room": "R-201",
+        "owner": "Tim fasilitas",
+        "task": "Inspeksi sambungan dan permukaan partisi",
+        "intervalMonths": 3,
+        "manualSource": "OM",
+        "plannedStart": "2026-11-30"
+      },
+      {
+        "id": "PT-L02-02",
+        "elementId": "P2",
+        "room": "R-202",
+        "owner": "Tim fasilitas",
+        "task": "Inspeksi sambungan dan permukaan partisi",
+        "intervalMonths": 3,
+        "manualSource": "OM",
+        "plannedStart": "2026-11-30"
+      },
+      {
+        "id": "PT-L02-03",
+        "elementId": "P3",
+        "room": "R-203",
+        "owner": "Tim fasilitas",
+        "task": "Inspeksi sambungan dan permukaan partisi",
+        "intervalMonths": 3,
+        "manualSource": "OM",
+        "plannedStart": "2026-11-30"
+      }
+    ],
+    "exclusions": []
+  }
+}

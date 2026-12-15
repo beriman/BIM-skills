@@ -21,7 +21,7 @@ workflows/bim-lifecycle.v1.json workflows/gambar-2d-3d.md
 workflows/kontraktor-paket-awal.md workflows/kontraktor-paket-awal.v1.json
 examples/bim-delivery.synthetic.mjs examples/contractor-package.mjs
 examples/drawing-2d-3d.mjs examples/drawing-to-3d.mjs examples/partitions.json
-examples/preview/denah-2d.svg examples/preview/model-3d.svg
+examples/preview/denah-2d.svg examples/preview/model-3d.svg examples/preview/tinjauan-4d.png
 examples/vector-pdf-fixture.mjs examples/vector-pdf-pilot.mjs
 skills/bim-ids/assets/partisi.ids skills/bim-ids/scripts/uji_partisi.py skills/bim-ids/scripts/periksa_ids.py
 skills/bim-isu-bcf/scripts/buat_bcf.py
@@ -33,6 +33,13 @@ src/furniture-placement.mjs src/harness.mjs src/information-use.mjs
 src/pdf-dimension-evidence.mjs src/project-understanding.mjs src/verify-wall-files.mjs
 src/wall-dxf.mjs src/wall-files.mjs src/wall-geometry.mjs src/wall-ifc.mjs
 src/wall-obj.mjs src/wall-svg.mjs scripts/bim.mjs templates/Register-BIM.xlsx
+workflows/proyek-bim.md examples/proyek-bim.json examples/proyek-aset.json
+templates/Proyek-BIM.xlsx scripts/read-project-xlsx.py
+src/project/assets.mjs src/project/common.mjs src/project/cost.mjs
+src/project/csv.mjs src/project/dashboard.mjs src/project/dependencies.mjs
+src/project/evaluate.mjs src/project/model.mjs src/project/performance.mjs
+src/project/plan.mjs src/project/report.mjs src/project/scene.mjs
+src/project/schedule.mjs src/project/view.css src/project/view.mjs src/project/workbook.mjs
 """.split()
 
 

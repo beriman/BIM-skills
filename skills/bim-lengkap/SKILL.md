@@ -1,6 +1,6 @@
 ---
 name: bim-lengkap
-description: "Kelola pekerjaan BIM dari kebutuhan pemilik sampai operasi aset dengan acuan ISO 19650. Pilih dan jalankan skill untuk survei, gedung dan infrastruktur, 2D–7D, IFC/IDS/BCF, koordinasi, lapangan, serah terima atau pemeliharaan. Hasilkan keluaran terukur dan daftar bukti yang masih kurang."
+description: "Kelola BIM dengan acuan ISO 19650 sejak kebutuhan pemilik sampai operasi aset. Susun TIDP dan MIDP, buat 2D dan 3D, hubungkan jadwal 4D dan biaya 5D dengan kinerja 6D dan aset 7D dari Excel atau JSON. Pilih skill survei, gedung, infrastruktur, IFC/IDS/BCF, koordinasi, lapangan atau serah terima."
 ---
 
 # Mulai pekerjaan BIM
@@ -21,6 +21,13 @@ Gunakan saat pekerjaan melibatkan beberapa peran atau ketika pengguna belum meny
 | Koordinasi dan pertukaran | [IFC](../bim-openbim-ifc/SKILL.md) dan [federasi](../bim-federasi-model/SKILL.md) | Pemetaan objek, versi, posisi dan keterlacakan isu |
 | Jadwal, biaya atau kinerja | [4D](../bim-4d-konstruksi/SKILL.md), [kuantitas](../material-quantity-takeoff/SKILL.md) atau [karbon](../bim-karbon-energi/SKILL.md) | Batas ukur, pemetaan, metode dan sumber harga atau faktor |
 | Pelaksanaan dan operasi | [Lapangan](../bim-konstruksi-lapangan/SKILL.md), [serah terima](../bim-serah-terima/SKILL.md) atau [aset](../bim-operasi-aset/SKILL.md) | Risiko, bukti terpasang, uji fungsi, penerimaan dan AIR |
+
+## Olah rencana dan data proyek
+
+1. Untuk [TIDP, MIDP dan 4D–7D](../../workflows/proyek-bim.md), petakan kontainer, revisi model, ID elemen, waktu dan kunci bukti dari masukan pengguna. Periksa arti 6D dan 7D pada EIR atau BEP. Gunakan perhitungan contoh bila profil proyek memang memakai karbon dan energi serta pemeliharaan aset.
+2. Jalankan `node scripts/bim.mjs proyek <berkas.json|berkas.xlsx> --out <folder-baru>` dari akar paket. Jika pengguna hanya memerlukan satu tahap, tambahkan `--tahap MIDP` atau ID tahap lain. Sebutkan batas pemeriksaan terpisah. Jika data belum tersedia, siapkan salinan [templat proyek](../../templates/Proyek-BIM.xlsx) dan tandai informasi yang masih perlu dikonfirmasi.
+3. Untuk draf denah dan model dari dinding lurus, tambahkan `--gambar` pada perintah proyek lengkap. Periksa hasil dengan `node scripts/bim.mjs verifikasi <folder-baru>/gambar`. Gunakan ID elemen yang sama dalam peninjauan 4D–7D.
+4. Telusuri `temuan.csv` ke tim dan revisi sumber. Buka `ringkasan.html`, bandingkan progres dan pengukuran menurut ID elemen, lalu periksa subtotal dan dependensi di `laporan.json`. Laporkan selisih beserta satuan dan tanggal data. Pertahankan status draf lokal serta pisahkan data latihan dari hasil proyek.
 
 ## Serahkan hasil yang dapat diperiksa
 

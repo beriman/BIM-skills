@@ -22,6 +22,21 @@ Tabel satu task team dengan ID yang tidak ganda, PIC, dependensi, rencana dan ak
 
 Dalam perencanaan menurut ISO 19650-2, tautkan baris kontainer ke ID dan revisi persyaratan pertukaran yang menjadi dasar rencananya. Cantumkan kriteria penerimaan pada tiap baris dan periksa apakah jadwal memberi waktu bagi pemeriksa dan task team untuk meninjau serta memperbaiki keluaran sebelum milestone. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
 
+## Jalankan TIDP beberapa tim
+
+Salin [contoh proyek](../../examples/proyek-bim.json) dan ikuti [panduan proyek](../../workflows/proyek-bim.md). Pemeriksaan rencana ini dapat dilakukan sebelum tersedia model 3D. Dari akar paket dengan Node.js 22+, jalankan pada folder hasil baru.
+
+```sh
+node scripts/bim.mjs proyek examples/proyek-bim.json --tahap TIDP --out ./hasil-tidp
+```
+
+1. Isi `planning.expectedTeams` dan `planning.milestones`. Pakai satu `planning.plans` per tim. Cocokkan `id` dan `revision` TIDP dengan entri register yang dirujuk `source`. Pertahankan kunci EIR dan BEP dari proyek agar pemeriksa bisa menelusuri revisinya.
+2. Isi `rows` dengan satu ID unik per kontainer, judul, PIC, pemeriksa, format, tujuan, kriteria penerimaan, milestone serta ID pendahulu di `dependsOn`. Urutan baris bebas. Gunakan `[]` bila tidak ada pendahulu.
+3. Pakai tanggal kalender `start ≤ check ≤ due ≤ milestoneDate`. Target pendahulu boleh bertepatan dengan awal produksi penerus pada pemeriksaan harian ini. Pastikan urutan dalam hari yang sama bersama tim. Durasi mencakup hari awal dan akhir. Jendela tinjauan dan sisa waktu ke milestone dihitung sebagai selisih tanggal.
+4. Isi `actual` hanya untuk penyerahan yang terbukti paling lambat pada `project.asOf`. Cantumkan kunci bukti pada `actualSource`. Bila target sudah lewat tanpa rekaman aktual, hasil `past_due_unconfirmed` meminta pemeriksaan pengendali dokumen. Status serah tetap terpisah dari keputusan penerimaan.
+
+Dalam contoh lima tim, `ENV-6D` diserahkan 17 Oktober 2026 dengan target 16 Oktober. Varians aktual +1 hari masih mendahului milestone M2. `FM-7D` belum memiliki tanggal serah aktual.
+
 ## Kondisi berhenti
 
 Tahan penyerahan TIDP ke MIDP bila ada kontainer tanpa PIC, input atau milestone yang belum jelas, atau konflik pada urutan pekerjaan. Catat siapa yang perlu mengonfirmasi.

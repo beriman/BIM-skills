@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "project": {
+    "id": "SIM-FASILITAS",
+    "area": "L01",
+    "purpose": "Tinjauan tahunan peralatan dan energi lantai 1",
+    "asOf": "2026-04-30",
+    "recipient": "Pengelola fasilitas",
+    "synthetic": true,
+    "eir": "EIR",
+    "bep": "BEP"
+  },
+  "policy": {
+    "id": "SIM-STD-FM",
+    "revision": "R03",
+    "policyRef": "BEP-FM R03 Bab 3",
+    "allowed": [
+      {
+        "informationState": "Published",
+        "suitabilityCode": "SIM-FM"
+      }
+    ]
+  },
+  "sources": [
+    {"key":"EIR","id":"EIR-FM","revision":"R03","locator":"Tabel M1 dan M2 serta syarat rekonsiliasi biaya dan kinerja","classification":"Persyaratan","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"BEP","id":"BEP-FM","revision":"R03","locator":"Bab 3, penggunaan sumber untuk tinjauan tahunan pengelola","classification":"Metode","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"AIR","id":"AIR-FM","revision":"R03","locator":"Matriks FCU, identitas, uji fungsi, garansi dan riwayat servis","classification":"Persyaratan","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"TIDP-MEP","id":"TIDP-MEP","revision":"R03","locator":"Paket verifikasi model, pemasangan dan biaya FCU","classification":"Rencana","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"TIDP-FM","id":"TIDP-FM","revision":"R03","locator":"Paket kinerja tahunan dan pemeliharaan FCU","classification":"Rencana","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"TR","id":"TR-FM","revision":"R03","locator":"Bukti pengiriman M1, baris 1–3, April 2026","classification":"Pengiriman","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"MODEL","id":"MEP-MDL","revision":"R03","locator":"Daftar peralatan MEP pada lantai 1, baris U01 dan U02","classification":"Model","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"QA","id":"QA-MEP","revision":"R03","locator":"Kontrol tag dan lokasi U01 dan U02 pada MEP-MDL R03","classification":"Pemeriksaan","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"SCH","id":"SCH-MEP","revision":"R03","locator":"Baseline BL-FCU, pemasangan Desember 2024","classification":"Jadwal","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"SITE","id":"SITE-MEP","revision":"R03","locator":"Laporan pemasangan FCU-01 dan FCU-02, tanggal dan nomor seri","classification":"Lapangan","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"QTO","id":"QTO-MEP","revision":"R03","locator":"Bab 1, satu fan coil unit lengkap per tag","classification":"Aturan ukur","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"BOQ","id":"BQ-FCU","revision":"R03","locator":"Item ME-21, dua unit dan nilai kontrak pengadaan","classification":"Kuantitas","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"RATE","id":"RATE-FCU","revision":"R03","locator":"Harga pengadaan per FCU-05 pada 1 April 2026","classification":"Biaya","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"EPD","id":"EPD-FCU","revision":"R03","locator":"Deklarasi sintetis FCU-05, A1–A3 per unit lengkap","classification":"Lingkungan","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"ENERGY","id":"METER-L01","revision":"R03","locator":"Rekap 12 bulan meter listrik lantai 1 tahun 2025","classification":"Pengukuran","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"AREA","id":"AREA-L01","revision":"R03","locator":"Daftar luas acuan semua ruang lantai 1 yang terukur pada meter L01","classification":"Pengukuran","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"OM","id":"OM-FCU","revision":"R03","locator":"Buku O&M FCU-05, inspeksi filter setiap tiga bulan","classification":"Pemeliharaan","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"CX","id":"CX-FCU","revision":"R03","locator":"Catatan uji fungsi tiap tag setelah pemasangan Desember 2024","classification":"Uji fungsi","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"WARRANTY","id":"GAR-FCU","revision":"R03","locator":"Daftar sesuai nomor seri, garansi FCU-01 satu tahun dan FCU-02 dua tahun","classification":"Garansi","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"WO","id":"WO-FCU","revision":"R03","locator":"Riwayat inspeksi 15 Januari untuk FCU-01 dan 31 Januari 2026 untuk FCU-02","classification":"Pemeliharaan","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true}
+  ],
+  "planning": {
+    "expectedTeams": [
+      "MEP",
+      "FM"
+    ],
+    "milestones": [
+      {
+        "id": "M1",
+        "date": "2026-04-10"
+      },
+      {
+        "id": "M2",
+        "date": "2026-05-06"
+      }
+    ],
+    "plans": [
+      {
+        "team": "MEP",
+        "id": "TIDP-MEP",
+        "source": "TIDP-MEP",
+        "revision": "R03",
+        "rows": [
+          {
+            "id": "MEP-MDL",
+            "stage": "3D",
+            "title": "Model peralatan terpasang",
+            "owner": "Pemodel MEP",
+            "reviewer": "Koordinator MEP",
+            "format": "IFC4",
+            "purpose": "Kontrol inventaris",
+            "acceptance": "Dua tag FCU cocok dengan nomor seri dan ruang",
+            "milestone": "M1",
+            "start": "2026-04-01",
+            "check": "2026-04-03",
+            "due": "2026-04-06",
+            "dependsOn": [],
+            "actual": "2026-04-06",
+            "actualSource": "TR"
+          },
+          {
+            "id": "MEP-4D",
+            "stage": "4D",
+            "title": "Riwayat pemasangan",
+            "owner": "Perencana jadwal",
+            "reviewer": "Koordinator MEP",
+            "format": "CSV",
+            "purpose": "Audit waktu pemasangan",
+            "acceptance": "Tanggal pemasangan per unit dapat ditelusuri ke laporan lapangan",
+            "milestone": "M1",
+            "start": "2026-04-07",
+            "check": "2026-04-09",
+            "due": "2026-04-10",
+            "dependsOn": [
+              "MEP-MDL"
+            ],
+            "actual": "2026-04-10",
+            "actualSource": "TR"
+          },
+          {
+            "id": "MEP-5D",
+            "stage": "5D",
+            "title": "Estimasi biaya pengadaan ulang",
+            "owner": "Estimator",
+            "reviewer": "Koordinator biaya",
+            "format": "CSV",
+            "purpose": "Perbandingan harga",
+            "acceptance": "Jumlah unit, harga acuan dan nilai kontrak tercatat terpisah",
+            "milestone": "M1",
+            "start": "2026-04-07",
+            "check": "2026-04-09",
+            "due": "2026-04-10",
+            "dependsOn": [
+              "MEP-MDL"
+            ],
+            "actual": "2026-04-10",
+            "actualSource": "TR"
+          }
+        ]
+      },
+      {
+        "team": "FM",
+        "id": "TIDP-FM",
+        "source": "TIDP-FM",
+        "revision": "R03",
+        "rows": [
+          {
+            "id": "FM-6D",
+            "stage": "6D",
+            "title": "Rekap kinerja lingkungan",
+            "owner": "Analis energi",
+            "reviewer": "Pengelola fasilitas",
+            "format": "CSV",
+            "purpose": "Evaluasi tahunan",
+            "acceptance": "Produk dan modul EPD sesuai. Meter dan luas mencakup lantai yang sama.",
+            "milestone": "M2",
+            "start": "2026-04-13",
+            "check": "2026-04-29",
+            "due": "2026-05-04",
+            "dependsOn": [
+              "MEP-MDL",
+              "MEP-5D"
+            ]
+          },
+          {
+            "id": "FM-7D",
+            "stage": "7D",
+            "title": "Register aset dan inspeksi",
+            "owner": "Teknisi fasilitas",
+            "reviewer": "Pengelola fasilitas",
+            "format": "CSV",
+            "purpose": "Tinjauan pemeliharaan",
+            "acceptance": "Tanggal pemasangan, bukti servis dan garansi dapat ditelusuri per tag",
+            "milestone": "M2",
+            "start": "2026-04-13",
+            "check": "2026-04-30",
+            "due": "2026-05-04",
+            "dependsOn": [
+              "MEP-MDL",
+              "MEP-4D"
+            ]
+          }
+        ]
+      }
+    ],
+    "midp": {
+      "baseline": "MIDP-FM-R03",
+      "sources": [
+        {
+          "id": "TIDP-MEP",
+          "revision": "R03"
+        },
+        {
+          "id": "TIDP-FM",
+          "revision": "R03"
+        }
+      ]
+    }
+  },
+  "model": {
+    "mode": "quantities",
+    "containerId": "MEP-MDL",
+    "revision": "R03",
+    "source": "MODEL",
+    "qaSource": "QA",
+    "frame": "L01",
+    "elements": [
+      {
+        "id": "U01",
+        "type": "FCU-05",
+        "locator": "Baris U01, ruang R-101"
+      },
+      {
+        "id": "U02",
+        "type": "FCU-05",
+        "locator": "Baris U02, ruang R-102"
+      }
+    ]
+  },
+  "schedule": {
+    "containerId": "MEP-4D",
+    "modelId": "MEP-MDL",
+    "modelRevision": "R03",
+    "baseline": "BL-FCU",
+    "source": "SCH",
+    "calendar": "calendar_days",
+    "activities": [
+      {
+        "id": "A10",
+        "title": "Pemasangan FCU-01",
+        "wbs": "L01.HVAC",
+        "start": "2024-12-09",
+        "finish": "2024-12-10",
+        "predecessors": [],
+        "elementIds": [
+          "U01"
+        ],
+        "actualSource": "SITE",
+        "actualPct": 100,
+        "actualStart": "2024-12-09",
+        "actualFinish": "2024-12-10"
+      },
+      {
+        "id": "A20",
+        "title": "Pemasangan FCU-02",
+        "wbs": "L01.HVAC",
+        "start": "2024-12-11",
+        "finish": "2024-12-12",
+        "predecessors": [
+          {
+            "id": "A10",
+            "lagDays": 0
+          }
+        ],
+        "elementIds": [
+          "U02"
+        ],
+        "actualSource": "SITE",
+        "actualPct": 100,
+        "actualStart": "2024-12-11",
+        "actualFinish": "2024-12-13"
+      }
+    ]
+  },
+  "cost": {
+    "containerId": "MEP-5D",
+    "modelId": "MEP-MDL",
+    "modelRevision": "R03",
+    "currency": "IDR",
+    "moneyDecimals": 0,
+    "measurementSource": "QTO",
+    "boqSource": "BOQ",
+    "items": [
+      {
+        "id": "ME-21",
+        "title": "Pengadaan FCU-05",
+        "scope": "pengadaan",
+        "rule": "count",
+        "unit": "unit",
+        "elementIds": [
+          "U01",
+          "U02"
+        ],
+        "quantity": 2,
+        "tolerance": 0,
+        "contractValue": 36000000,
+        "rate": {
+          "source": "RATE",
+          "unit": "unit",
+          "currency": "IDR",
+          "asOf": "2026-04-01",
+          "value": 18750000
+        }
+      }
+    ]
+  },
+  "performance": {
+    "containerId": "FM-6D",
+    "modelId": "MEP-MDL",
+    "modelRevision": "R03",
+    "purpose": "Karbon dua unit dan intensitas energi seluruh lantai 1",
+    "requirementSource": "EIR",
+    "carbon": {
+      "module": "A1-A3",
+      "boundary": "Produksi dua FCU-05 lengkap, tanpa jaringan distribusi dan pemasangan.",
+      "entries": [
+        {
+          "elementIds": [
+            "U01",
+            "U02"
+          ],
+          "product": "FCU-05 sintetis",
+          "source": "EPD",
+          "validFrom": "2024-01-01",
+          "validUntil": "2028-12-31",
+          "module": "A1-A3",
+          "unit": "unit",
+          "kgCO2ePerUnit": 475
+        }
+      ]
+    },
+    "energy": {
+      "method": "measured",
+      "basis": "site",
+      "boundary": "Seluruh beban listrik lantai 1 pada meter L01. Listrik merupakan satu-satunya energi tapak dalam contoh ini.",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "source": "ENERGY",
+      "areaSource": "AREA",
+      "energyKwh": 35400,
+      "areaM2": 300
+    }
+  },
+  "assets": {
+    "containerId": "FM-7D",
+    "modelId": "MEP-MDL",
+    "modelRevision": "R03",
+    "purpose": "Tinjauan inspeksi dan masa garansi aset terpasang",
+    "air": "AIR",
+    "mode": "installed",
+    "requiredAtHandover": [
+      "serial",
+      "commissioning",
+      "warranty"
+    ],
+    "rows": [
+      {
+        "id": "FCU-01",
+        "elementId": "U01",
+        "room": "R-101",
+        "owner": "Tim fasilitas",
+        "task": "Inspeksi filter",
+        "intervalMonths": 3,
+        "manualSource": "OM",
+        "installedOn": "2024-12-10",
+        "siteSource": "SITE",
+        "serial": "SIM-FCU-501",
+        "commissionedOn": "2024-12-16",
+        "commissioningSource": "CX",
+        "warrantyStart": "2024-12-16",
+        "warrantyEnd": "2025-12-15",
+        "warrantySource": "WARRANTY",
+        "lastServiceOn": "2026-01-15",
+        "serviceSource": "WO"
+      },
+      {
+        "id": "FCU-02",
+        "elementId": "U02",
+        "room": "R-102",
+        "owner": "Tim fasilitas",
+        "task": "Inspeksi filter",
+        "intervalMonths": 3,
+        "manualSource": "OM",
+        "installedOn": "2024-12-13",
+        "siteSource": "SITE",
+        "serial": "SIM-FCU-502",
+        "commissionedOn": "2024-12-16",
+        "commissioningSource": "CX",
+        "warrantyStart": "2024-12-16",
+        "warrantyEnd": "2026-12-15",
+        "warrantySource": "WARRANTY",
+        "lastServiceOn": "2026-01-31",
+        "serviceSource": "WO"
+      }
+    ],
+    "exclusions": []
+  }
+}

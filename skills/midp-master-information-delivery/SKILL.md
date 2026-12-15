@@ -22,6 +22,20 @@ Master berisi tautan ke TIDP asal, milestone, rencana/aktual, dan daftar konflik
 
 Dalam konsolidasi menurut ISO 19650-2, telusuri setiap milestone penyerahan di MIDP ke ID dan revisi TIDP beserta baris kontainer yang mendukungnya. Jika target berubah, catat dampaknya pada tim yang menunggu masukan dan tautkan keputusan pihak berwenang ke versi baseline yang ditinjau. Lihat [acuan ISO 19650](../../references/iso-19650-workflow.md).
 
+## Jalankan konsolidasi lintas tim
+
+Ikuti [panduan proyek](../../workflows/proyek-bim.md) dan salin [contoh proyek](../../examples/proyek-bim.json). Jalankan dari akar paket dengan Node.js 22+ dan pilih folder hasil baru.
+
+```sh
+node scripts/bim.mjs proyek examples/proyek-bim.json --tahap MIDP --out ./hasil-midp
+```
+
+- Tetapkan `planning.midp.baseline` dan isi `planning.midp.sources` dengan tepat satu pasangan `id` dan `revision` untuk setiap TIDP. Perintah memeriksa ulang TIDP dan menyusun master dari baris asal. Jika satu sumber hilang, ganda atau berbeda versi, perbaiki referensinya sebelum melakukan konsolidasi.
+- Untuk pembandingan, isi `planning.midp.previous` dengan ID `baseline` lama serta daftar lengkap `rows` dari master terdahulu. Setiap baris memerlukan `id`, `due`, `tidpId` dan `tidpRevision`. Arsipkan master lama. Isi `changeReason` pada `planning.midp` bila tanggal, versi sumber atau cakupan berubah. Periksa bukti keputusan secara terpisah.
+- Baca `changes` untuk melihat penambahan, penghapusan dan perubahan sumber atau target. Nilai `shiftDays` positif berarti mundur. Nilai kosong pada baris baru atau dihapus berarti tidak ada pasangan tanggal. Pastikan perubahan target memakai revisi TIDP yang dapat ditelusuri. Telusuri pengaruhnya terhadap tim penerus dan milestone sebelum mengusulkan baseline kepada koordinator.
+
+Pada contoh, `MIDP-R02` merangkum enam kontainer. Dua kontainer ARS berpindah revisi dengan tanggal tetap. Target `FM-7D` bergeser dari 26 ke 28 Oktober 2026 sehingga `shiftDays` bernilai 2. Tinjau alasan perubahan pada risalah yang dirujuk.
+
 ## Kondisi berhenti
 
 Tahan baseline bila TIDP belum lengkap, versi atau baris MIDP tidak cocok dengan sumbernya, atau dependensi lintas tim dan milestone belum selaras.

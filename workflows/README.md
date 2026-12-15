@@ -2,6 +2,8 @@
 
 Gunakan [acuan ISO 19650](../references/iso-19650-workflow.md) untuk menentukan tujuan pertukaran, tanggung jawab, kelayakan sumber dan kriteria penerimaan. Pastikan penunjukan proyek menetapkan siapa yang mengotorisasi penyerahan dan siapa yang menerima.
 
+Untuk mengolah [rencana TIDP dan MIDP bersama data 4D–7D](proyek-bim.md), mulai dari register tim, tautkan versi model dan periksa laporan lokal sebelum mengajukan bukti ke alur penyerahan ini.
+
 | Tahap | Masuk → keluar | Gerbang |
 |---|---|---|
 | Rencana | Kebutuhan informasi → TIDP tim → MIDP terkoordinasi | Identitas, penanggung jawab, tenggat, dan syarat penerimaan cocok. |

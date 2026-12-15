@@ -63,7 +63,7 @@ function regenerate(geometry, errors) {
   return null;
 }
 
-async function inspectWallFiles(dir) {
+export async function inspectWallFiles(dir) {
   const report = { ok: false, mode: null, checked: [], errors: [] };
   const { errors, checked } = report;
   if (typeof dir !== 'string' || !dir.trim()) {
@@ -150,7 +150,11 @@ function footprintKey(wall, hasHeight) {
 }
 
 export async function measureWallFiles(dir) {
-  const { ok, mode, errors, geometry, manifestHash } = await inspectWallFiles(dir);
+  return measureInspectedWalls(await inspectWallFiles(dir));
+}
+
+// Reuse the same in-memory geometry when evaluating quantities for a project.
+export function measureInspectedWalls({ ok, mode, errors, geometry, manifestHash }) {
   const result = {
     ok: false, mode, errors, rows: [], totals: null,
     source: ok ? { file: manifestName, sha256: manifestHash } : null,
