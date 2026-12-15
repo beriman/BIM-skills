@@ -21,7 +21,7 @@ function installedDetails(row, required, asOf, evidence, report) {
   if (row.plannedStart != null || !date(installedOn) || !date(asOf) || installedOn > asOf || !evidence(row.siteSource)) {
     report('installation_evidence_missing', 'Periksa tanggal pemasangan aktual dan sumber lapangan. Pisahkan tanggal rencana.');
   }
-  if ((required.includes('serial') || row.serial != null) && !text(row.serial)) {
+  if ((required.includes('serial') || row.serial != null) && (!text(row.serial) || /^n\/a$/i.test(row.serial))) {
     report('asset_serial_missing', 'Lengkapi nomor seri dari bukti unit terpasang.');
   }
   if (required.includes('commissioning') || commissionedOn != null || row.commissioningSource != null) {

@@ -12,6 +12,6 @@
     {"id":"model","skills":["bim-survei-koordinat","bim-2d-gambar-kerja","raka-revit-gambar-kerja","bim-model-quality-check"]},
     {"id":"coordinate","skills":["bim-openbim-ifc","bim-ids","bim-federasi-model","navisworks-clash-detection","bim-isu-bcf","bim-clash-rfi-draft"]},
     {"id":"quantity","skills":["material-quantity-takeoff","bim-5d-kuantitas-biaya"]},
-    {"id":"handoff","skills":["bim-as-built","bim-commissioning","bim-serah-terima"]}
+    {"id":"handoff","skills":["bim-as-built","bim-commissioning","bim-7d-data-proyek","bim-cobie","bim-serah-terima"]}
   ]
 }

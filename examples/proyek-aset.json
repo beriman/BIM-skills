@@ -41,6 +41,7 @@
     {"key":"OM","id":"OM-FCU","revision":"R03","locator":"Buku O&M FCU-05, inspeksi filter setiap tiga bulan","classification":"Pemeliharaan","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
     {"key":"CX","id":"CX-FCU","revision":"R03","locator":"Catatan uji fungsi tiap tag setelah pemasangan Desember 2024","classification":"Uji fungsi","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
     {"key":"WARRANTY","id":"GAR-FCU","revision":"R03","locator":"Daftar sesuai nomor seri, garansi FCU-01 satu tahun dan FCU-02 dua tahun","classification":"Garansi","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
+    {"key":"COB","id":"DATA-COBIE","revision":"R03","locator":"Lampiran AIR-FM R03. Profil COBie V3, ruang, sistem, tipe, dokumen dan penanggung jawab","classification":"Data aset","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true},
     {"key":"WO","id":"WO-FCU","revision":"R03","locator":"Riwayat inspeksi 15 Januari untuk FCU-01 dan 31 Januari 2026 untuk FCU-02","classification":"Pemeliharaan","informationState":"Published","suitabilityCode":"SIM-FM","currentForPurpose":true}
   ],
   "planning": {
@@ -149,12 +150,12 @@
           {
             "id": "FM-7D",
             "stage": "7D",
-            "title": "Register aset dan inspeksi",
+            "title": "Pertukaran aset dan inspeksi COBie",
             "owner": "Teknisi fasilitas",
             "reviewer": "Pengelola fasilitas",
-            "format": "CSV",
+            "format": "COBie V3 XLSX",
             "purpose": "Tinjauan pemeliharaan",
-            "acceptance": "Tanggal pemasangan, bukti servis dan garansi dapat ditelusuri per tag",
+            "acceptance": "Tipe, ruang, sistem, tanggal pemasangan, bukti servis dan garansi tertaut per tag. Uji impor di lingkungan penerima.",
             "milestone": "M2",
             "start": "2026-04-13",
             "check": "2026-04-30",
@@ -368,5 +369,226 @@
       }
     ],
     "exclusions": []
+  },
+  "cobie": {
+    "version": 3,
+    "release": 1,
+    "containerId": "FM-7D",
+    "modelId": "MEP-MDL",
+    "modelRevision": "R03",
+    "metadataSource": "COB",
+    "metadataRevision": "R03",
+    "instruction": {
+      "Status": "IFC4",
+      "Region": "id-ID",
+      "ExportDateTime": "2026-04-30",
+      "OriginatingCompany": "SIM-FM",
+      "AreaUnit": "Square Meters",
+      "CurrencyUnit": "IDR",
+      "DurationUnit": "Month",
+      "LinearUnit": "Meters",
+      "VolumeUnit": "Cubic Meters",
+      "WeightUnit": "Kilograms",
+      "AreaMeasurementStandard": "AIR-FM R03 - luas lantai bersih",
+      "CoordinateSystemDescription": "WGS 84 untuk lokasi dan koordinat lokal L01 untuk ruang",
+      "CoordinateSystemOrigin": "Perpotongan grid A-1 di lantai 1",
+      "ClassificationSystem.Company": "SIM-FM organisasi R03",
+      "ClassificationSystem.Facility": "SIM-FM fasilitas R03",
+      "ClassificationSystem.SpaceType": "SIM-FM fungsi ruang R03",
+      "ClassificationSystem.Type": "SIM-FM jenis peralatan R03",
+      "ClassificationSystem.System": "SIM-FM sistem R03"
+    },
+    "lists": {
+      "Company.Category": [
+        "Pengelola",
+        "Pemasok"
+      ],
+      "Facility.Category": [
+        "Gedung kantor"
+      ],
+      "SpaceType.Category": [
+        "Perkantoran"
+      ],
+      "Type.Category": [
+        "Unit pengondisian udara"
+      ],
+      "System.Category": [
+        "Sistem tata udara"
+      ],
+      "Units.Currency": [
+        "IDR"
+      ]
+    },
+    "tables": {
+      "Company": [
+        {
+          "Name": "SIM-FM",
+          "Phone": "000-000-0001",
+          "Category": "Pengelola",
+          "Country": "Indonesia"
+        },
+        {
+          "Name": "SIM-PROD",
+          "Phone": "000-000-0002",
+          "Category": "Pemasok",
+          "Country": "Indonesia"
+        }
+      ],
+      "Facility": [
+        {
+          "Name": "SIM-FASILITAS",
+          "Description": "Kantor contoh untuk latihan COBie",
+          "Type": "Facility",
+          "Category": "Gedung kantor",
+          "Address": "Jalan Simulasi 01, lokasi fiktif",
+          "Latitude": -6.2,
+          "Longitude": 106.8,
+          "Elevation": 8
+        }
+      ],
+      "Level": [
+        {
+          "Name": "L01",
+          "Description": "Lantai satu",
+          "Category": "Floor",
+          "Elevation": 0,
+          "Height": 3.6
+        }
+      ],
+      "SpaceType": [
+        {
+          "Name": "KANTOR",
+          "Description": "Ruang kerja",
+          "Category": "Perkantoran"
+        }
+      ],
+      "Space": [
+        {
+          "Name": "R-101",
+          "Description": "Kantor barat",
+          "RoomTag": "101",
+          "SpaceType.Name": "KANTOR",
+          "Level.Name": "L01",
+          "GrossArea": 158,
+          "NetArea": 150,
+          "UsableHeight": 3
+        },
+        {
+          "Name": "R-102",
+          "Description": "Kantor timur",
+          "RoomTag": "102",
+          "SpaceType.Name": "KANTOR",
+          "Level.Name": "L01",
+          "GrossArea": 158,
+          "NetArea": 150,
+          "UsableHeight": 3
+        }
+      ],
+      "Zone": [
+        {
+          "Name": "Z-VEN-01",
+          "Description": "Area layanan lantai 1",
+          "Category": "Ventilation Zone",
+          "Space.Name": "R-101, R-102"
+        }
+      ],
+      "Type": [
+        {
+          "Name": "FCU-05",
+          "Description": "Unit fan coil untuk ruang kerja",
+          "Category": "Unit pengondisian udara",
+          "AssetType": "Fixed",
+          "Manufacturer": "SIM-PROD",
+          "ModelNumber": "SIM-FCU-05",
+          "WarrantyGuarantorParts": "SIM-PROD",
+          "WarrantyDurationParts": "12",
+          "WarrantyGuarantorLabor": "SIM-PROD",
+          "WarrantyDurationLabor": "12",
+          "WarrantyDurationUnit": "Month",
+          "WarrantyDescription": "Garansi dasar 12 bulan. Perpanjangan FCU-02 tercatat di GAR-FCU R03 dan atribut tiap unit."
+        }
+      ],
+      "System": [
+        {
+          "Name": "HVAC-01",
+          "Description": "Tata udara L01",
+          "Category": "Sistem tata udara",
+          "Component.Name": "FCU-01, FCU-02"
+        }
+      ],
+      "Resource": [
+        {
+          "Name": "Teknisi-FM",
+          "Description": "Teknisi fasilitas",
+          "Category": "Labor"
+        }
+      ]
+    },
+    "bindings": [
+      {
+        "assetId": "FCU-01",
+        "elementId": "U01",
+        "assetIdentifier": "AIM-FCU-01",
+        "tagNumber": "FCU-01",
+        "taskNumber": "101",
+        "jobCategory": "Inspection",
+        "durationMinutes": 30,
+        "company": "SIM-FM",
+        "resource": "Teknisi-FM"
+      },
+      {
+        "assetId": "FCU-02",
+        "elementId": "U02",
+        "assetIdentifier": "AIM-FCU-02",
+        "tagNumber": "FCU-02",
+        "taskNumber": "102",
+        "jobCategory": "Inspection",
+        "durationMinutes": 30,
+        "company": "SIM-FM",
+        "resource": "Teknisi-FM"
+      }
+    ],
+    "documents": [
+      {
+        "source": "OM",
+        "revision": "R03",
+        "category": "Operation and Maintenance",
+        "stage": "As Built",
+        "path": "OM/",
+        "file": "Manual-FCU-05.pdf"
+      },
+      {
+        "source": "SITE",
+        "revision": "R03",
+        "category": "Manufacturer Field Reports",
+        "stage": "As Built",
+        "path": "Lapangan/",
+        "file": "Pemasangan-FCU.pdf"
+      },
+      {
+        "source": "CX",
+        "revision": "R03",
+        "category": "Test Reports",
+        "stage": "As Built",
+        "path": "Uji/",
+        "file": "Uji-FCU.pdf"
+      },
+      {
+        "source": "WARRANTY",
+        "revision": "R03",
+        "category": "Certificates",
+        "stage": "As Built",
+        "path": "Garansi/",
+        "file": "Garansi-FCU.pdf"
+      },
+      {
+        "source": "WO",
+        "revision": "R03",
+        "category": "Test Reports",
+        "stage": "As Built",
+        "path": "Servis/",
+        "file": "Servis-Januari-2026.pdf"
+      }
+    ]
   }
 }

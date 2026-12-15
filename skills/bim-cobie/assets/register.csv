@@ -1,0 +1,3 @@
+id,proyek,area,sumber,revisi,lokasi_bukti,versi,aset,elemen,tipe,ruang,sistem,dokumen,hasil_relasi,pic,status,tindak_lanjut
+SIM-COB-01,SIM-FASILITAS,L01,MEP-MDL,R03,Component baris 2,V3 Release 1,FCU-01,U01,FCU-05,R-101,HVAC-01,OM-FCU,Sesuai dengan 7D,Pengelola fasilitas,siap_ditinjau,Uji impor dan cocokkan nomor seri di lingkungan uji
+SIM-COB-02,SIM-FASILITAS,L01,MEP-MDL,R03,Component baris 3,V3 Release 1,FCU-02,U02,FCU-05,R-999,HVAC-01,OM-FCU,Ruang tidak terdaftar,Koordinator MEP,perlu_klarifikasi,Verifikasi ruang terhadap bukti lapangan dan periksa ulang tautan

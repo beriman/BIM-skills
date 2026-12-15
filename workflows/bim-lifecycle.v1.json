@@ -78,6 +78,7 @@
       "skills": [
         {"id":"bim-commissioning","title":"Commissioning","output":"Catatan uji fungsi, defek, koreksi dan uji ulang","keywords":"pengujian performa testing T&C AHU penerimaan sistem"},
         {"id":"bim-7d-data-proyek","title":"Data 7D sesuai profil","output":"Peta elemen, aset, atribut dan bukti 7D","keywords":"operasi pemeliharaan manual garansi EIR AIR"},
+        {"id":"bim-cobie","title":"Pertukaran aset COBie","output":"Tabel aset, pemeriksaan relasi dan rekonsiliasi 7D","keywords":"COBie V3 2.4 Construction to Operations Building information exchange spreadsheet facility component document system handover serah terima AIR pemeliharaan"},
         {"id":"bim-serah-terima","title":"Serah terima","output":"Indeks paket, hasil pemeriksaan dan bukti penerimaan","keywords":"handover PIM AIM COBie O&M penyerahan aset"},
         {"id":"bim-operasi-aset","title":"Operasi aset","output":"Register perubahan AIM dan riwayat pemeliharaan","keywords":"facility management FM CMMS CAFM maintenance operasi aset AIR"}
       ]
@@ -149,6 +150,12 @@
       "title": "Siapkan serah terima aset",
       "goal": "Rekonsiliasi AIR, redline, uji fungsi, bukti aset dan indeks paket sebelum ditinjau penerima.",
       "steps": ["bim-kebutuhan-informasi","bim-as-built","bim-commissioning","bim-k3","bim-7d-data-proyek","bim-serah-terima"]
+    },
+    {
+      "id": "cobie",
+      "title": "Siapkan pertukaran aset COBie",
+      "goal": "Tentukan versi dan AIR, periksa hubungan aset 7D dengan dokumen, lalu siapkan pengujian impor penerima.",
+      "steps": ["bim-iso-19650","bim-kebutuhan-informasi","tidp-task-information-delivery","midp-master-information-delivery","bim-as-built","bim-commissioning","bim-7d-data-proyek","bim-cobie","bim-serah-terima","bim-operasi-aset"]
     },
     {
       "id": "operasi",

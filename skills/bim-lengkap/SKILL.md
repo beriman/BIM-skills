@@ -1,6 +1,6 @@
 ---
 name: bim-lengkap
-description: "Kelola BIM dengan acuan ISO 19650 sejak kebutuhan pemilik sampai operasi aset. Susun TIDP dan MIDP, buat 2D dan 3D, hubungkan jadwal 4D dan biaya 5D dengan kinerja 6D dan aset 7D dari Excel atau JSON. Pilih skill survei, gedung, infrastruktur, IFC/IDS/BCF, koordinasi, lapangan atau serah terima."
+description: "Kelola BIM dengan acuan ISO 19650 sejak kebutuhan pemilik sampai operasi aset. Susun TIDP dan MIDP, buat 2D dan 3D, hubungkan jadwal 4D dan biaya 5D dengan kinerja 6D dan aset 7D dari Excel atau JSON. Pilih skill survei, gedung, infrastruktur, IFC/IDS/BCF, COBie, koordinasi, lapangan atau serah terima."
 ---
 
 # Mulai pekerjaan BIM
@@ -11,7 +11,7 @@ Gunakan saat pekerjaan melibatkan beberapa peran atau ketika pengguna belum meny
 
 1. Nyatakan keputusan yang ingin diambil, proyek, area, disiplin, penerima, milestone dan format keluaran. Baca data yang telah diberikan sebelum meminta informasi tambahan.
 2. Cari persyaratan dan revisi yang berlaku, tujuan penggunaan dan hak akses. Gunakan [kendali CDE](../bim-cde-revisi/SKILL.md) untuk memisahkan sumber berlaku dari versi yang diganti. Catat ID, revisi dan lokasi bukti untuk setiap keputusan. Lindungi data sensitif.
-3. Pilih satu atau beberapa skill dari [katalog](../README.md) atau [12 alur kerja](../../workflows/bim-lifecycle.md). Jalankan bagian yang didukung data dan alat. Untuk pekerjaan proyek, tahan hanya keluaran yang bergantung pada bukti yang kurang. Sebutkan data yang diperlukan, dampak dan penanggung jawab klarifikasi. Untuk latihan, pisahkan data sintetis dari register proyek.
+3. Pilih satu atau beberapa skill dari [katalog](../README.md) atau [13 alur kerja](../../workflows/bim-lifecycle.md). Jalankan bagian yang didukung data dan alat. Untuk pekerjaan proyek, tahan hanya keluaran yang bergantung pada bukti yang kurang. Sebutkan data yang diperlukan, dampak dan penanggung jawab klarifikasi. Untuk latihan, pisahkan data sintetis dari register proyek.
 
 | Kebutuhan | Mulai di sini | Periksa sebelum melanjutkan |
 | --- | --- | --- |
@@ -20,6 +20,7 @@ Gunakan saat pekerjaan melibatkan beberapa peran atau ketika pengguna belum meny
 | Denah, model atau lembar | [Panduan 2D/3D](../../workflows/gambar-2d-3d.md) | Konsistensi ID, posisi, tebal dan level |
 | Koordinasi dan pertukaran | [IFC](../bim-openbim-ifc/SKILL.md) dan [federasi](../bim-federasi-model/SKILL.md) | Pemetaan objek, versi, posisi dan keterlacakan isu |
 | Jadwal, biaya atau kinerja | [4D](../bim-4d-konstruksi/SKILL.md), [kuantitas](../material-quantity-takeoff/SKILL.md) atau [karbon](../bim-karbon-energi/SKILL.md) | Batas ukur, pemetaan, metode dan sumber harga atau faktor |
+| Pertukaran COBie | [Skill COBie](../bim-cobie/SKILL.md) dan [panduan tabel](../../workflows/cobie.md) | Versi, AIR, keterkaitan ruang dan tipe aset, bukti O&M serta uji impor |
 | Pelaksanaan dan operasi | [Lapangan](../bim-konstruksi-lapangan/SKILL.md), [serah terima](../bim-serah-terima/SKILL.md) atau [aset](../bim-operasi-aset/SKILL.md) | Risiko, bukti terpasang, uji fungsi, penerimaan dan AIR |
 
 ## Olah rencana dan data proyek

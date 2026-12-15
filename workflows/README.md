@@ -4,13 +4,15 @@ Gunakan [acuan ISO 19650](../references/iso-19650-workflow.md) untuk menentukan 
 
 Untuk mengolah [rencana TIDP dan MIDP bersama data 4D–7D](proyek-bim.md), mulai dari register tim, tautkan versi model dan periksa laporan lokal sebelum mengajukan bukti ke alur penyerahan ini.
 
+Jika penyerahan mencakup data fasilitas, ikuti [alur COBie](cobie.md) dari profil 7D ke pemeriksaan tabel dan uji impor penerima.
+
 | Tahap | Masuk → keluar | Gerbang |
 |---|---|---|
 | Rencana | Kebutuhan informasi → TIDP tim → MIDP terkoordinasi | Identitas, penanggung jawab, tenggat, dan syarat penerimaan cocok. |
 | Model | Gambar terbit → rencana pemodelan → paket model dan QA/QC | Revisi, izin, kerangka koordinat dan satuan dipastikan; tidak ada temuan blokir terbuka. |
 | Koordinasi | Federasi model → laporan clash → penyelesaian atau draf RFI | Clash memakai revisi model yang sama. Keputusan dan pengecualian harus punya dasar dan pemeriksa. |
 | Kuantitas | Model terkoordinasi → takeoff | Cantumkan aturan ukur, pengecualian, sampel pemeriksaan dan revisi sumber. |
-| Serah terima | Paket bukti → siap diserahkan | Paket persis merujuk bukti terdahulu dan diperiksa manusia; workflow tidak mengirim apa pun. |
+| Serah terima | Paket bukti → siap diserahkan | Periksa bukti terdahulu dan hasil COBie bila disyaratkan. Pihak yang berwenang memutuskan penyerahan. |
 
 Pada tahap model, gunakan [alur 2D dan 3D](gambar-2d-3d.md) untuk meninjau posisi dan tebal dinding pada denah, lalu periksa elevasi model. Draf lokal tetap perlu melalui QA dan pemeriksaan sumber yang berlaku sebelum dipakai sebagai bukti penyerahan.
 

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/read-project-xlsx.py"
 REGISTER = ROOT / "templates/Register-BIM.xlsx"
 PROJECT = ROOT / "templates/Proyek-BIM.xlsx"
+COBIE = ROOT / "templates/COBie-V3.xlsx"
 reader = runpy.run_path(str(SCRIPT))
 HEADER = '<row r="5"><c r="B5" t="str"><v>ID</v></c><c r="C5" t="str"><v>Nilai</v></c></row>'
 
@@ -24,6 +25,13 @@ def parse_rows(contents, header=HEADER, *, cells=1000, text=1000):
         '<sheetData><row r="3"><c r="B3"><f>1+1</f></c></row>'
         f'{header}{contents}</sheetData></worksheet>')
     return reader["table"](sheet, "Data", ["P-01"], {"cells": cells, "text": text})
+
+
+def cobie_rows(contents, cells=1000):
+    sheet = ET.fromstring(
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        f'<sheetData>{contents}</sheetData></worksheet>')
+    return reader["table"](sheet, "Instruction", ["COBie"], {"cells": cells, "text": 1000}, cobie=True)
 
 
 class InputTest(unittest.TestCase):
@@ -100,7 +108,9 @@ class InputTest(unittest.TestCase):
         with ZipFile(REGISTER) as book:
             cat = reader["xml"](book, "xl/worksheets/sheet2.xml", reader["MAIN"] + "worksheet")
             rows = reader["table"](cat, "Katalog", [], {"text": 100000, "cells": 500})
-            self.assertEqual(len(rows), 41)
+            manifest = json.loads((ROOT / "workflows/bim-lifecycle.v1.json").read_text(encoding="utf-8"))
+            expected = [skill["id"] for group in manifest["groups"] for skill in group["skills"]]
+            self.assertCountEqual([row[-1] for row in rows[1:]], expected)
             self.assertEqual(rows[1][-1], "bim-lengkap")
         result = subprocess.run([sys.executable, SCRIPT, REGISTER], capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)
@@ -115,6 +125,51 @@ class InputTest(unittest.TestCase):
         self.assertTrue(tables)
         for name, rows in tables.items():
             self.assertTrue(all(len(row) == len(rows[0]) for row in rows), name)
+
+    def test_cobie_preserves_instruction_coordinates_and_sparse_rows(self):
+        rows = cobie_rows(
+            '<row r="1"><c r="A1" t="str"><v>Title</v></c><c r="B1" t="s"><v>0</v></c></row>'
+            '<row r="2"><c r="A2" t="str"><v>Version</v></c><c r="B2"><v>3</v></c></row>'
+            '<row r="4"><c r="A4" t="str"><v>Region</v></c><c r="C4" t="str"><v>ISO-639-1</v></c></row>'
+            '<row r="5"/><row r="6"><c r="B6" t="str"><v>Legend</v></c></row>')
+        self.assertEqual(rows[:2], [["Title", "COBie"], ["Version", 3]])
+        self.assertTrue(all(v is None for i in [2, 4] for v in rows[i]))
+        self.assertEqual(rows[3], ["Region", None, "ISO-639-1"])
+        self.assertEqual(rows[5], [None, "Legend"])
+        self.assertEqual(cobie_rows(""), [])
+        self.assertEqual(cobie_rows('<row r="2"><c r="A2"><v>0</v></c></row>'), [[], [0]])
+
+    def test_cobie_preserves_iso_timestamps_without_time_shift(self):
+        for timestamp in ["2026-03-27T12:04:52Z", "2026-03-27T12:04:52.123+07:00", "2024-02-29"]:
+            row = f'<row r="1"><c r="A1" t="d"><v>{timestamp}</v></c></row>'
+            self.assertEqual(cobie_rows(row), [[timestamp]])
+        with self.assertRaisesRegex(ValueError, "Instruction!A1"):
+            cobie_rows('<row r="1"><c r="A1" t="d"><v>2026-02-29T12:04:52Z</v></c></row>')
+
+    def test_cobie_uses_raw_headers_and_keeps_reader_guards(self):
+        rows = cobie_rows(
+            '<row r="1"><c r="A1" t="str"><v>Name</v></c><c r="B1" t="str"><v>Name</v></c></row>'
+            '<row r="2"><c r="AE2" t="str"><v> </v></c></row>')
+        self.assertEqual(rows[0], ["Name", "Name"])
+        self.assertEqual(rows[1], [None] * 30 + [" "])
+        with self.assertRaisesRegex(ValueError, "Instruction!A1 berisi formula"):
+            cobie_rows('<row r="1"><c r="A1"><f>1+2</f><v>3</v></c></row>')
+        with self.assertRaisesRegex(ValueError, "500.000"):
+            cobie_rows('<row r="20"><c r="A20"><v>2</v></c></row>', cells=10)
+        with self.assertRaisesRegex(ValueError, "64 kolom"):
+            cobie_rows('<row r="1"><c r="BM1"><v>2</v></c></row>')
+        result = subprocess.run([sys.executable, SCRIPT, "--cobie", REGISTER], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("Register!B5 berisi formula", result.stderr)
+
+    def test_cobie_v3_template_cli(self):
+        result = subprocess.run([sys.executable, SCRIPT, "--cobie", COBIE], capture_output=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        tables = json.loads(result.stdout)
+        self.assertEqual(tables["Instruction"][0][:2], ["Title", "COBie"])
+        self.assertEqual(tables["Component"][0][0], "Name")
+        self.assertIn("Type.Name", tables["Component"][0])
 
 
 if __name__ == "__main__":

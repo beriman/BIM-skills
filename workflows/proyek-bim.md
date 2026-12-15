@@ -39,6 +39,8 @@ node scripts/bim.mjs proyek examples/proyek-aset.json --out hasil-aset
 
 [Contoh fasilitas](../examples/proyek-aset.json) memakai register kuantitas dua unit pendingin dengan bukti pemasangan. Buka tab **7D Aset**. Pada 30 April 2026, servis FCU-01 terlambat sejak 15 April dan garansinya sudah berakhir. FCU-02 perlu diservis pada tanggal data. Interval tiga bulan dari 31 Januari dihitung sampai 30 April.
 
+Untuk [pertukaran aset COBie](cobie.md), gunakan bagian `cobie` pada JSON fasilitas tersebut. Jalankan `node scripts/bim.mjs cobie examples/proyek-aset.json --out hasil-cobie`. Perintah terpisah ini menghubungkan `FM-7D`, milestone dan bukti aset dengan buku pertukaran. Profil COBie memiliki kolom tambahan di luar 11 lembar proyek.
+
 Di **5D Biaya**, dua unit dengan harga Rp18.750.000 menghasilkan estimasi Rp37.500.000. Di **6D Kinerja**, perhatikan batas dua metrik yang berbeda. Karbon kedua unit tercatat 950 kgCO₂e pada A1–A3. Intensitas energi 118 kWh/m² per tahun diperoleh dari konsumsi terukur seluruh lantai tahun 2025 sebesar 35.400 kWh untuk 300 m².
 
 ## Pilih cakupan pemeriksaan

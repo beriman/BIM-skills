@@ -10,7 +10,7 @@ function cell(value) {
   return /[",;\t\r\n]|^\s|\s$/u.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
 }
 
-const line = values => values.map(cell).join(',') + '\r\n';
+export const line = values => values.map(cell).join(',') + '\r\n';
 const ready = stage => stage?.status === 'ready_for_review';
 const planFields = {
   team: 'Tim', tidpId: 'ID TIDP', tidpRevision: 'Revisi TIDP', source: 'Sumber TIDP',
