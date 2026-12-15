@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
-import { lstat, mkdir, readFile, readdir, realpath, writeFile } from 'node:fs/promises';
-import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { lstat, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { extname, join } from 'node:path';
+import { destination } from './output.mjs';
 import { createWallFiles } from '../wall-files.mjs';
 import { evaluateProject, projectStages } from './evaluate.mjs';
 import { readProjectWorkbook } from './workbook.mjs';
@@ -55,36 +56,6 @@ async function loadInput(file) {
     input = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw));
   }
   return { input, identity: { type, sha256 } };
-}
-
-// Resolve the nearest existing parent first so a new subdirectory cannot alter the model under review.
-async function canonical(folder) {
-  let cursor = resolve(folder);
-  const rest = [];
-  for (;;) {
-    try {
-      return join(await realpath(cursor), ...rest.reverse());
-    } catch (e) {
-      if (e.code !== 'ENOENT' || dirname(cursor) === cursor) throw e;
-      rest.push(basename(cursor));
-      cursor = dirname(cursor);
-    }
-  }
-}
-
-async function destination(folder, modelFolder) {
-  const directory = resolve(folder);
-  if (modelFolder) {
-    const path = relative(await canonical(modelFolder), await canonical(directory));
-    if (!path || (!isAbsolute(path) && path !== '..' && !path.startsWith('..' + sep))) {
-      throw new Error('Simpan hasil proyek di luar folder ekspor model.');
-    }
-  }
-  await mkdir(directory, { recursive: true });
-  if (!(await lstat(directory)).isDirectory() || (await readdir(directory)).length) {
-    throw new Error('Gunakan folder keluaran baru atau kosong tanpa tautan simbolik.');
-  }
-  return directory;
 }
 
 function drawWalls(report, input) {

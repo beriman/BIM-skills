@@ -33,8 +33,12 @@ src/furniture-placement.mjs src/harness.mjs src/information-use.mjs
 src/pdf-dimension-evidence.mjs src/project-understanding.mjs src/verify-wall-files.mjs
 src/wall-dxf.mjs src/wall-files.mjs src/wall-geometry.mjs src/wall-ifc.mjs
 src/wall-obj.mjs src/wall-svg.mjs scripts/bim.mjs templates/Register-BIM.xlsx
-workflows/proyek-bim.md examples/proyek-bim.json examples/proyek-aset.json
-templates/Proyek-BIM.xlsx scripts/read-project-xlsx.py
+workflows/proyek-bim.md examples/proyek-bim.json examples/proyek-aset.json examples/hasil-impor-fm.csv
+templates/Proyek-BIM.xlsx scripts/read-project-xlsx.py src/project/output.mjs
+templates/COBie-V3.xlsx workflows/cobie.md scripts/write-cobie-xlsx.mjs examples/preview/tinjauan-cobie.png
+src/cobie/cli.mjs src/cobie/input.mjs src/cobie/legacy.mjs src/cobie/project.mjs
+src/cobie/receipt.mjs src/cobie/relations.mjs src/cobie/review.mjs src/cobie/schema.mjs src/cobie/validate.mjs
+src/cobie/view.mjs src/cobie/workbook.mjs
 src/project/assets.mjs src/project/common.mjs src/project/cost.mjs
 src/project/csv.mjs src/project/dashboard.mjs src/project/dependencies.mjs
 src/project/evaluate.mjs src/project/model.mjs src/project/performance.mjs

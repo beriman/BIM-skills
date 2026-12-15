@@ -11,6 +11,8 @@ Gunakan ketika inspeksi, pekerjaan berkala, kerusakan, modifikasi, atau penggant
 
 Siapkan AIR yang berlaku, AIM atau register aset terakhir yang diterima, ekspor CMMS (sistem pengelolaan pemeliharaan), manual O&M, dan bukti kejadian seperti perintah kerja, inspeksi, tag, nomor seri atau foto pelat nama. Konfirmasi pemilik setiap data, hak akses, dan sistem pencatat yang berwenang untuk identitas, lokasi, histori dan status pekerjaan.
 
+Bila data awal atau pembaruannya memakai [COBie](../bim-cobie/SKILL.md), cocokkan edisi, ID unit, tag, ruang, kegiatan dan dokumen dengan versi yang diterima. Pertahankan riwayat penggantian unit serta hasil uji impor di lingkungan terpisah.
+
 ## Langkah kerja
 
 1. Buka rekaman kejadian dengan ID unik, tanggal kejadian serta tanggal efektif perubahan bila sudah ditetapkan. Catat pemicu dan keputusan yang membutuhkan pembaruan. Kaitkan lokasi, tag aset dan komponen, ID AIM, ID CMMS serta perintah kerja. Periksa padanan pada versi terakhir yang diterima.

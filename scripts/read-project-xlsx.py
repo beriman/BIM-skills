@@ -6,7 +6,7 @@ import posixpath
 import re
 import sys
 import zlib
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import BadZipFile, ZipFile
@@ -64,7 +64,7 @@ def string_value(node):
     )
 
 
-def cell_value(cell, strings, location):
+def cell_value(cell, strings, location, *, cobie=False):
     if cell.find(MAIN + "f") is not None:
         raise ValueError(f"{location} berisi formula. Tempel nilai saja di tabel masukan.")
     kind = cell.get("t", "n")
@@ -76,7 +76,17 @@ def cell_value(cell, strings, location):
         return string_value(inline) or None
     if kind == "str":
         return raw or None
-    # OOXML may use an ISO date instead of a 1900-calendar serial. We handle days only.
+    # COBie timestamps (e.g. CreatedOn) must retain their supplied offset and time.
+    if cobie and kind == "d" and raw and re.fullmatch(
+        r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(?::[0-9]{2}(?:\.[0-9]+)?)?(?:Z|[+-][0-9]{2}:[0-5][0-9])?",
+        raw,
+    ):
+        try:
+            datetime.fromisoformat(raw.removesuffix("Z"))
+            return raw
+        except ValueError:
+            pass
+    # The project template handles calendar days only.
     if kind == "d" and raw and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:T00:00:00(?:\.0+)?Z?)?", raw):
         try:
             return date.fromisoformat(raw[:10]).isoformat()
@@ -96,7 +106,10 @@ def cell_value(cell, strings, location):
     raise ValueError(f"{location} tidak valid. Gunakan teks, angka, tanggal Excel atau nilai logis.")
 
 
-def table(sheet, name, strings, budget):
+def table(sheet, name, strings, budget, *, cobie=False):
+    # COBie starts at A1 and includes a key/value Instruction sheet with a legend.
+    # Retain raw coordinates and let the COBie profile validate its own headers.
+    first_row, first_col = (1, 1) if cobie else (5, 2)
     rows = []
     previous = width = 0
     for row in sheet.iterfind(f"{MAIN}sheetData/{MAIN}row"):
@@ -106,7 +119,7 @@ def table(sheet, name, strings, budget):
         if number <= previous:
             raise ValueError(f"{name} memiliki nomor baris berulang atau tidak berurutan.")
         previous = number
-        if number < 5:
+        if number < first_row:
             continue
         fields = {}
         seen = set()
@@ -116,38 +129,43 @@ def table(sheet, name, strings, budget):
             if not match or int(match[2]) != number or ref in seen:
                 raise ValueError(f"Alamat sel tidak valid atau berulang di {name} baris {number}.")
             seen.add(ref)
-            if match[1] == "A":
+            if not cobie and match[1] == "A":
                 continue
-            value = cell_value(cell, strings, f"{name}!{ref}")
+            value = cell_value(cell, strings, f"{name}!{ref}", cobie=cobie)
             if value is None:
                 continue
             index = 0
             for letter in match[1]:
                 index = 26 * index + ord(letter) - 64
-            if index > 65 or number > 10005:
+            if index >= first_col + 64 or number > first_row + 10000:
                 raise ValueError(f"{name}!{ref} melewati batas 64 kolom atau 10.000 baris data.")
             if isinstance(value, str):
                 budget["text"] -= len(value.encode())
                 if budget["text"] < 0:
                     raise ValueError("Teks masukan melebihi 8 MiB. Pisahkan paket proyek.")
-            fields[index - 2] = value
+            fields[index - first_col] = value
         if not fields:
             continue
-        if number == 5:
+        if cobie:
+            width = max(fields) + 1
+        elif number == first_row:
             width = max(fields) + 1
             if (len(fields) != width or not all(isinstance(v, str) and v.strip() for v in fields.values())
                     or len({v.casefold() for v in fields.values()}) != width):
                 raise ValueError(f"Lengkapi judul kolom {name} mulai B5.")
         elif not rows or max(fields) >= width:
             raise ValueError(f"Periksa judul kolom {name} di B5 dan data pada baris {number}.")
-        count = number - 4 - len(rows)
-        budget["cells"] -= count * width
+        count = number - first_row + 1 - len(rows)
+        # Empty COBie rows have no fixed width. Still count a slot per skipped row.
+        padding = 0 if cobie else width
+        budget["cells"] -= width + (count - 1) * max(1, padding)
         if budget["cells"] < 0:
             raise ValueError("Tabel melebihi 500.000 sel. Pisahkan paket proyek.")
-        rows.extend([None] * width for _ in range(count))
+        rows.extend([None] * padding for _ in range(count - 1))
+        rows.append([None] * width)
         for col, value in fields.items():
             rows[-1][col] = value
-    if not rows:
+    if not cobie and not rows:
         raise ValueError(f"{name} tidak memiliki judul kolom di B5.")
     return rows
 
@@ -171,7 +189,7 @@ def sheet_targets(workbook, rels):
     return targets
 
 
-def read_tables(path):
+def read_tables(path, *, cobie=False):
     if path.suffix.lower() != ".xlsx" or path.is_symlink() or not path.is_file() or path.stat().st_size > 16 * MB:
         raise ValueError("Pilih berkas .xlsx lokal biasa berukuran maksimal 16 MiB.")
     with ZipFile(path) as book:
@@ -191,7 +209,7 @@ def read_tables(path):
             raise ValueError("Tabel teks XLSX berulang.")
         strings = [string_value(t) for t in xml(book, shared[0], MAIN + "sst").iterfind(MAIN + "si")] if shared else []
         budget = {"cells": 500_000, "text": 8 * MB}
-        return {name: table(xml(book, part, MAIN + "worksheet"), name, strings, budget)
+        return {name: table(xml(book, part, MAIN + "worksheet"), name, strings, budget, cobie=cobie)
                 for name, part in targets.items()}
 
 
@@ -199,9 +217,10 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
     try:
-        if len(sys.argv) != 2:
-            raise ValueError("Jalankan python scripts/read-project-xlsx.py proyek.xlsx")
-        result = read_tables(Path(sys.argv[1]))
+        cobie = sys.argv[1:2] == ["--cobie"]
+        if len(sys.argv) != (3 if cobie else 2):
+            raise ValueError("Jalankan python scripts/read-project-xlsx.py [--cobie] berkas.xlsx")
+        result = read_tables(Path(sys.argv[-1]), cobie=cobie)
         print(json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")))
     except ValueError as exc:
         print(str(exc), file=sys.stderr)

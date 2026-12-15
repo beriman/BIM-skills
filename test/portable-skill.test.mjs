@@ -66,7 +66,21 @@ test('portable bundle resolves references and runs offline independently of the 
     assert.equal(JSON.parse(runCli('proyek', join(installed, 'examples/proyek-aset.json'), '--json'))
       .stages['7D'].summary.overdueCount, 1);
     assert.ok(readFileSync(join(installed, 'templates/Proyek-BIM.xlsx')).equals(readFileSync(join(root, 'templates/Proyek-BIM.xlsx'))));
+    const facility = join(installed, 'examples/proyek-aset.json');
+    const exchange = JSON.parse(runCli('cobie', facility, '--out', 'hasil-cobie', '--json'));
+    assert.equal(exchange.status, 'ready_for_review');
+    assert.equal(exchange.assets.length, 2);
+    const checked = JSON.parse(runCli('cobie', 'hasil-cobie/tabel', '--proyek', facility, '--json'));
+    assert.deepEqual(checked.assets, exchange.assets);
+    assert.equal(checked.comparison, true);
+    assert.equal(checked.status, 'ready_for_review');
+    const mismatch = JSON.parse(run(dir,process.execPath,[join(installed,'scripts/bim.mjs'),'cobie','hasil-cobie/tabel',
+      '--hasil-impor',join(installed,'examples/hasil-impor-fm.csv'),'--json'],1));
+    assert.deepEqual(mismatch.importCheck, { expected:2, received:2, matched:1 });
     if (process.platform !== 'win32' || spawnSync('py', ['-3', '--version']).status === 0) {
+      const xlsx = JSON.parse(runCli('cobie', join(installed,'templates/COBie-V3.xlsx'), '--proyek', facility, '--json'));
+      assert.deepEqual(xlsx.assets, exchange.assets);
+      assert.equal(xlsx.status, 'ready_for_review');
       const workbook = JSON.parse(runCli('proyek', join(installed, 'templates/Proyek-BIM.xlsx'), '--gambar', '--out', 'excel', '--json'));
       assert.deepEqual(workbook, project);
       assert.equal(JSON.parse(runCli('verifikasi', 'excel/gambar', '--json')).ok, true);

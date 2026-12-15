@@ -1,6 +1,6 @@
 # BIM-skills
 
-**40 skill BIM berbahasa Indonesia, 12 alur kerja dan 80 kasus sintetis.** Gunakan [BIM lengkap](skills/bim-lengkap/SKILL.md) untuk memilih pekerjaan, [katalog skill](skills/README.md) untuk membuka satu panduan, atau [alur lintas tim](workflows/bim-lifecycle.md) untuk menyiapkan paket proyek. Setiap panduan memuat masukan, langkah kerja, kriteria lulus dan contoh register.
+**41 skill BIM berbahasa Indonesia, 13 alur kerja dan 82 kasus sintetis.** Gunakan [BIM lengkap](skills/bim-lengkap/SKILL.md) untuk memilih pekerjaan, [katalog skill](skills/README.md) untuk membuka satu panduan, atau [alur lintas tim](workflows/bim-lifecycle.md) untuk menyiapkan paket proyek. Setiap panduan memuat masukan, langkah kerja, kriteria lulus dan contoh register.
 
 ## Jalankan TIDP, MIDP dan 4D–7D
 
@@ -29,6 +29,17 @@ node scripts/bim.mjs proyek examples/proyek-aset.json --out hasil-aset
 
 Tetapkan arti 6D dan 7D dalam EIR atau BEP. Contoh memilih karbon dan energi untuk 6D serta operasi aset untuk 7D. [ISO 19650](references/iso-19650-workflow.md) menjadi acuan pengelolaan informasi. Hasil pemeriksaan lokal tetap memerlukan verifikasi bukti, izin penggunaan dan keputusan penanggung jawab proyek.
 
+## Siapkan COBie untuk pengelola fasilitas
+
+Gunakan [skill COBie](skills/bim-cobie/SKILL.md) untuk menghubungkan data 7D dengan ruang, tipe aset, sistem, dokumen O&M, garansi dan jadwal servis. Coba [buku latihan COBie V3 Release 1](templates/COBie-V3.xlsx) berisi 19 lembar atau buat tabel dari register proyek.
+
+```sh
+node scripts/bim.mjs cobie examples/proyek-aset.json --out hasil-cobie
+node scripts/bim.mjs cobie templates/COBie-V3.xlsx --proyek examples/proyek-aset.json --out cek-cobie
+```
+
+Buka `cek-cobie/ringkasan.html` untuk menelusuri dua unit pendingin dan memeriksa perbedaan dengan proyek. Membaca XLSX memerlukan Python 3.10+. Impor dan ekspor tabel CSV cukup dengan Node.js 22+. Opsi `--xlsx` untuk menulis buku kerja membutuhkan runtime spreadsheet Codex. Gunakan `--hasil-impor ekspor.csv` untuk memeriksa hasil uji impor pengelola fasilitas. Lihat [panduan COBie](workflows/cobie.md) untuk contoh pemetaan dan batas pemeriksaan 2.4.
+
 ## Mulai bekerja
 
 | Saya perlu | Buka |
@@ -37,7 +48,7 @@ Tetapkan arti 6D dan 7D dalam EIR atau BEP. Contoh memilih karbon dan energi unt
 | Mengoordinasikan survei, gedung atau jalan | [Acuan koordinat](skills/bim-survei-koordinat/SKILL.md) · [Arsitektur](skills/bim-arsitektur/SKILL.md) · [Struktur](skills/bim-struktur/SKILL.md) · [MEP](skills/bim-mep/SKILL.md) · [Infrastruktur](skills/bim-infrastruktur/SKILL.md) |
 | Menggambar, memodelkan dan memeriksa pertukaran | [2D dan 3D](workflows/gambar-2d-3d.md) · [IFC](skills/bim-openbim-ifc/SKILL.md) · [IDS](skills/bim-ids/SKILL.md) · [BCF](skills/bim-isu-bcf/SKILL.md) |
 | Mengolah jadwal, volume, biaya dan kinerja | [4D](skills/bim-4d-konstruksi/SKILL.md) · [Kuantitas](skills/material-quantity-takeoff/SKILL.md) · [5D](skills/bim-5d-kuantitas-biaya/SKILL.md) · [Karbon dan energi](skills/bim-karbon-energi/SKILL.md) |
-| Meninjau pelaksanaan dan operasi | [Lapangan](skills/bim-konstruksi-lapangan/SKILL.md) · [K3](skills/bim-k3/SKILL.md) · [As-built](skills/bim-as-built/SKILL.md) · [Commissioning](skills/bim-commissioning/SKILL.md) · [Serah terima](skills/bim-serah-terima/SKILL.md) · [Operasi aset](skills/bim-operasi-aset/SKILL.md) |
+| Meninjau pelaksanaan dan operasi | [Lapangan](skills/bim-konstruksi-lapangan/SKILL.md) · [K3](skills/bim-k3/SKILL.md) · [As-built](skills/bim-as-built/SKILL.md) · [Commissioning](skills/bim-commissioning/SKILL.md) · [COBie](skills/bim-cobie/SKILL.md) · [Serah terima](skills/bim-serah-terima/SKILL.md) · [Operasi aset](skills/bim-operasi-aset/SKILL.md) |
 
 **Dengan agen.** Gunakan panduan utama bersama dokumen yang boleh diakses. Contoh permintaan yang dapat diberikan ke agen yang mendukung skill ini.
 
@@ -65,7 +76,7 @@ python3 scripts/package-skill.py --out bim-lengkap.zip
 
 Ekstrak folder `bim-lengkap` ke `.agents/skills/` pada proyek tujuan atau ke `$HOME/.agents/skills/` untuk pemakaian pribadi. Pastikan terdapat `bim-lengkap/SKILL.md`. Panggil `$bim-lengkap` dari proyek tersebut. Lihat [dokumentasi skill Codex](https://developers.openai.com/codex/skills/) untuk lokasi dan penemuan skill. Agen lain dapat membaca panduan utama dan mengikuti tautan relatif.
 
-ZIP mempunyai satu titik masuk. Seluruh panduan teknis disertakan sebagai `panduan.md`, bersama contoh, alat, buku kerja dan 40 CSV kosong di `templates/register-kosong/`. Jalankan perintah contoh dari folder `bim-lengkap` hasil ekstraksi. Gunakan repositori sumber untuk membuat ZIP baru atau menjalankan seluruh tes.
+ZIP mempunyai satu titik masuk. Seluruh panduan teknis disertakan sebagai `panduan.md`, bersama contoh, alat, buku kerja dan 41 CSV kosong di `templates/register-kosong/`. Jalankan perintah contoh dari folder `bim-lengkap` hasil ekstraksi. Gunakan repositori sumber untuk membuat ZIP baru atau menjalankan seluruh tes.
 
 ## Acuan BIM
 

@@ -19,7 +19,7 @@ const block = (...issues) => ({ status: 'blocked', issues, rows: [] });
 const result = data => ({ ...data, status: data.issues.length ? 'needs_clarification' : 'ready_for_review' });
 
 // This local register checks declared metadata only. No project account or host permissions are granted.
-function context(input, errors) {
+export function projectContext(input, errors) {
   const { project, policy } = input ?? {};
   if (input?.version !== 1 || ![project?.id, project?.area, project?.purpose, project?.recipient].every(text) ||
       !date(project?.asOf) || typeof project?.synthetic !== 'boolean') {
@@ -182,7 +182,7 @@ export async function evaluateProject(input, { stage, modelFolder } = {}) {
   if (stage !== undefined && !projectStages.includes(stage)) throw new Error('Pilih tahap ' + projectStages.join(', ') + '.');
   const selected = stage === 'MIDP' ? ['TIDP', 'MIDP'] : stage ? [stage] : [...projectStages];
   const issues = [], stages = {};
-  const ctx = context(input, issues);
+  const ctx = projectContext(input, issues);
   const report = { version: 1, status: 'needs_clarification', selected, project: null, stages, issues, sources: [],
     informationManagement: { reference: 'ISO 19650', mode: 'local_declaration', cdeState: null }, operations: [] };
   if (ctx) {

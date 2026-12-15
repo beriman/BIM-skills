@@ -82,3 +82,9 @@ Gunakan persyaratan pertukaran dan kebutuhan operasi untuk menetapkan lingkup 4D
 Mode `local_declaration` menilai kecocokan metadata yang diberikan dengan aturan penggunaan setempat. Periksa identitas, keberlakuan, akses dan isi bukti lewat CDE yang berwenang. Setiap salinan HTML, JSON dan CSV dapat memuat tarif atau informasi aset. Batasi distribusi seluruh paket sesuai klasifikasi. Manifest SHA-256 membantu memeriksa perubahan berkas, sedangkan autentikasi dan keputusan penerimaan tetap memerlukan bukti dari pihak berwenang.
 
 Pengujian sintetis ini tidak membuktikan pemenuhan seluruh klausul ISO, sertifikasi organisasi, integrasi CDE produksi, atau persetujuan konstruksi.
+
+## COBie pada pertukaran informasi aset
+
+Gunakan [alur COBie](../workflows/cobie.md) bila penunjukan atau kesepakatan pertukaran menetapkan format ini. Turunkan lingkup, klasifikasi dan atribut dari AIR serta EIR. Tentukan peran, tahapan, format, rilis dan kriteria di BEP atau dokumen yang berlaku. Kaitkan kontainer TIDP dan MIDP dengan revisi sumber dan tujuan penggunaan. ISO 19650 menjadi acuan proses pengelolaan informasi. Pemilihan COBie dan versinya mengikuti kesepakatan proyek.
+
+Catat hasil pemeriksaan data, otorisasi, uji pemindahan PIM ke AIM dan keputusan penerimaan secara terpisah. Pada COBie V3, `Instruction.Status` menerangkan versi IFC. Keadaan CDE, kesesuaian untuk tujuan tertentu, persetujuan penyerahan dan penerimaan tetap memerlukan bukti dari prosedur proyek. Batasi distribusi lokasi aset, identitas, kontak dan jalur dokumen sesuai penilaian sensitivitas.

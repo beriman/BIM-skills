@@ -1,6 +1,6 @@
 # Katalog skill BIM
 
-Mulai dengan [BIM lengkap](bim-lengkap/SKILL.md) untuk memilih pekerjaan. Untuk menyiapkan register proyek, gunakan [panduan 12 alur](../workflows/bim-lifecycle.md) atau jalankan `node scripts/bim.mjs cari` dari akar paket. Setiap skill memiliki dua contoh sintetis di `assets/register.csv`.
+Mulai dengan [BIM lengkap](bim-lengkap/SKILL.md) untuk memilih pekerjaan. Untuk menyiapkan register proyek, gunakan [panduan 13 alur](../workflows/bim-lifecycle.md) atau jalankan `node scripts/bim.mjs cari` dari akar paket. Setiap skill memiliki dua contoh sintetis di `assets/register.csv`.
 
 Terapkan [Pengelolaan informasi BIM dengan ISO 19650](bim-iso-19650/SKILL.md) di setiap tahap. [Panduan lintas tahap](../references/iso-19650-workflow.md) memetakan bagian 1–6, peran dan keputusan yang perlu dicatat.
 
@@ -11,6 +11,8 @@ Mulai dengan [templat Excel](../templates/Proyek-BIM.xlsx) atau [contoh JSON](..
 | Rencana penyerahan | Model dan pelaksanaan | Kinerja dan operasi |
 | --- | --- | --- |
 | [TIDP](tidp-task-information-delivery/SKILL.md) per tim dan [MIDP](midp-master-information-delivery/SKILL.md) lintas tim | [2D dan 3D](../workflows/gambar-2d-3d.md), [4D jadwal](bim-4d-konstruksi/SKILL.md) dan [5D biaya](bim-5d-kuantitas-biaya/SKILL.md) | [6D karbon dan energi](bim-6d-data-proyek/SKILL.md) dan [7D aset](bim-7d-data-proyek/SKILL.md) sesuai profil contoh |
+
+Untuk aset terpasang, gunakan [pemetaan dan pemeriksaan COBie](../workflows/cobie.md). Cocokkan [contoh V3](../templates/COBie-V3.xlsx) dengan [sumber 7D](../examples/proyek-aset.json) sebelum uji impor.
 
 ## Strategi dan tata kelola
 
@@ -84,6 +86,7 @@ Mulai dengan [templat Excel](../templates/Proyek-BIM.xlsx) atau [contoh JSON](..
 | --- | --- | --- |
 | [Commissioning](bim-commissioning/SKILL.md) | Catatan uji fungsi, defek, koreksi dan uji ulang | [CSV](bim-commissioning/assets/register.csv) |
 | [Data 7D sesuai profil](bim-7d-data-proyek/SKILL.md) | Peta elemen, aset, atribut dan bukti 7D | [CSV](bim-7d-data-proyek/assets/register.csv) |
+| [Pertukaran aset COBie](bim-cobie/SKILL.md) | Tabel aset, pemeriksaan relasi dan rekonsiliasi 7D | [CSV](bim-cobie/assets/register.csv) |
 | [Serah terima](bim-serah-terima/SKILL.md) | Indeks paket, hasil pemeriksaan dan bukti penerimaan | [CSV](bim-serah-terima/assets/register.csv) |
 | [Operasi aset](bim-operasi-aset/SKILL.md) | Register perubahan AIM dan riwayat pemeliharaan | [CSV](bim-operasi-aset/assets/register.csv) |
 

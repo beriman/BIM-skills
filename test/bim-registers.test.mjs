@@ -37,9 +37,9 @@ test('lifecycle covers the catalog exactly and keeps routes, evidence, docs and 
   const folders = readdirSync(join(root, 'skills'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
   const ids = skills.map(s => s.id);
   assert.deepEqual([...ids].sort(), folders.sort());
-  assert.equal(skills.length, 40);
+  assert.equal(skills.length, 41);
   assert.deepEqual(lifecycle.informationManagement, delivery.informationManagement);
-  assert.equal(routes.length, 12);
+  assert.equal(routes.length, 13);
   assert.equal(new Set([...ids, ...routes.map(r => r.id), 'semua']).size, ids.length + routes.length + 1);
   assert.deepEqual(new Set(routes.flatMap(r => r.steps)), new Set(ids));
   assert.ok(delivery.stages.flatMap(s => s.skills).every(id => ids.includes(id)));
@@ -93,7 +93,7 @@ test('all relative documentation links resolve without leaving the package', () 
 
 test('the search recognizes domain terms and ranks exact intents first', () => {
   for (const [query, expected] of [['buat denah 2D', 'bim-2d-gambar-kerja'], ['RAB', 'bim-5d-kuantitas-biaya'],
-    ['BCF', 'bim-isu-bcf'], ['ISO 19650', 'bim-iso-19650'], ['CMMS', 'bim-operasi-aset']]) {
+    ['BCF', 'bim-isu-bcf'], ['COBie', 'bim-cobie'], ['ISO 19650', 'bim-iso-19650'], ['CMMS', 'bim-operasi-aset']]) {
     assert.equal(searchSkills(query)[0].id, expected);
   }
   assert.deepEqual(searchSkills('tidakadahasil'), []);

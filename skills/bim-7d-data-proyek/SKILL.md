@@ -46,6 +46,8 @@ Tahan baris yang belum memiliki definisi atribut, identitas atau bukti sesuai ve
 
 Coba `node scripts/bim.mjs proyek examples/proyek-aset.json --out hasil-aset` dengan [dua unit pendingin terpasang](../../examples/proyek-aset.json). Di tab **7D Aset**, telusuri ID ruang dan manual, bukti pemasangan serta tanggal uji fungsi. Bandingkan servis FCU-01 yang terlambat dan FCU-02 yang jatuh tempo pada 30 April 2026. Keputusan pemeliharaan mengikuti pemeriksaan pengelola fasilitas.
 
+Bila pengelola meminta COBie, lanjutkan dengan [pertukaran aset](../bim-cobie/SKILL.md). Jalankan `node scripts/bim.mjs cobie examples/proyek-aset.json --out hasil-cobie` dan tinjau tautan bukti di `Document`, kegiatan di `Job` serta rencana di `Event`.
+
 ## Kasus uji sintetis
 
 Periksa rujukan manual terhadap bukti dan kebutuhan proyek melalui [contoh register](assets/register.csv) (`SIM-7D-01` dan `SIM-7D-02`).

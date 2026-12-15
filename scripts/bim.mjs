@@ -10,6 +10,11 @@ const help = `BIM-skills · Node.js 22+
   node scripts/bim.mjs periksa <folder>            Periksa struktur dan status register
   node scripts/bim.mjs verifikasi <folder>         Periksa integritas ekspor dinding 2D/3D
   node scripts/bim.mjs kuantitas <folder> [--out rekap.csv]   Rekap ukuran bruto dinding
+  node scripts/bim.mjs cobie <proyek.json|buku.xlsx|folder-CSV> [--out folder] [--xlsx]
+      Petakan aset terpasang ke COBie V3 atau periksa tabel dan bandingkan dengan --proyek data.json.
+      Gunakan --hasil-impor ekspor.csv untuk membandingkan data penerima dengan acuan V3.
+      Pilih --versi 3 atau --versi 2.4 (relasi terbatas). Gunakan --model untuk ekspor 3D.
+      Membaca XLSX memerlukan Python 3.10+. Menulis XLSX memerlukan runtime spreadsheet Codex.
   node scripts/bim.mjs proyek <data.json|data.xlsx> [--out folder] [--tahap ID] [--model folder | --gambar]
       Tinjau TIDP, MIDP dan 4D–7D bersama atau pilih TIDP, MIDP, 4D, 5D, 6D, 7D.
       Excel memerlukan Python 3.10+. Pakai --model untuk sumber ekspor 3D
@@ -50,9 +55,10 @@ function exportMeasurements(dir, path, report) {
 async function main() {
   if (!command || ['--help', '-h', 'bantuan'].includes(command)) {
     console.log(help);
-  } else if (command === 'proyek') {
-    const { runProject } = await import('../src/project/report.mjs');
-    const { report, lines } = await runProject(args);
+  } else if (command === 'proyek' || command === 'cobie') {
+    const run = command === 'cobie' ? (await import('../src/cobie/cli.mjs')).runCobie :
+      (await import('../src/project/report.mjs')).runProject;
+    const { report, lines } = await run(args);
     show(report, lines);
     if (report.status !== 'ready_for_review') process.exitCode = 1;
   } else if (command === 'cari') {
